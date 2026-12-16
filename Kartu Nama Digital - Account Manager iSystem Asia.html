@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a3c6a">
+<title>Meet Raihan | iSystem Asia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{
+    --bg:#f3f6fa; --ink:#14233a; --muted:#64748b; --line:#e2e8f0;
+    --navy:#0a3c6a; --blue:#2169a2; --orange:#fe6302; --soft:#eaf2fa; --wa:#1fa855;
+    --sans:'Inter',system-ui,sans-serif;
+    --sh:0 1px 2px rgba(10,60,106,.06),0 8px 24px rgba(10,60,106,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:460px;margin:0 auto;min-height:100vh;background:#fff;box-shadow:0 0 50px rgba(10,60,106,.08);padding-bottom:36px}
+
+  .hero{background:linear-gradient(155deg,var(--navy),var(--blue));color:#fff;padding:max(20px,env(safe-area-inset-top)) 22px 78px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:var(--orange);opacity:.16}
+  .hero::after{content:"";position:absolute;left:-50px;bottom:-90px;width:200px;height:200px;border-radius:50%;background:#fff;opacity:.06}
+  .top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+  .brand .mark{width:30px;height:30px;border-radius:8px;background:var(--orange);display:grid;place-items:center;font-weight:800}
+  .status{font-size:11.5px;font-weight:500;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px}
+  .dot{width:7px;height:7px;border-radius:50%;background:#4ade80}
+
+  .card{margin:-52px 18px 0;background:#fff;border-radius:20px;box-shadow:var(--sh);padding:0 20px 22px;position:relative;z-index:2;text-align:center;border:1px solid var(--line)}
+  .avatar{width:96px;height:96px;border-radius:50%;margin:-48px auto 12px;background:linear-gradient(135deg,var(--navy),var(--blue));border:4px solid #fff;box-shadow:0 6px 18px rgba(10,60,106,.25);display:grid;place-items:center;color:#fff;font-weight:700;font-size:30px;letter-spacing:1px}
+  .hello{font-size:13px;color:var(--muted);font-weight:500}
+  h1{font-size:23px;line-height:1.2;font-weight:800;color:var(--navy);letter-spacing:-.3px;margin-top:2px}
+  .role{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--orange);background:#fff1e8;padding:4px 14px;border-radius:999px}
+  .about{margin-top:14px;font-size:13.5px;color:#475569}
+  .typing{margin-top:10px;font-size:13px;color:var(--muted)}
+  .typing em{font-style:normal;color:var(--blue);font-weight:600}
+  .caret{display:inline-block;width:2px;height:1em;background:var(--blue);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  .topics{margin-top:12px}
+  .topics .tl{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
+  .marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .track{display:flex;gap:8px;width:max-content;animation:marq 32s linear infinite}
+  .marq:hover .track{animation-play-state:paused}
+  .track span{white-space:nowrap;font-size:12.5px;font-weight:600;color:var(--blue);background:var(--soft);border:1px solid #d3e3f3;border-radius:999px;padding:6px 14px}
+  @keyframes marq{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.marq{overflow-x:auto}}
+  .actions{display:grid;gap:10px;margin-top:20px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px 14px;border-radius:12px;font:600 14px var(--sans);text-decoration:none;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:transform .12s,box-shadow .2s,background .2s}
+  .btn:hover{background:var(--soft)}
+  .btn:active{transform:scale(.98)}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn.wa{background:var(--wa);border-color:var(--wa);color:#fff;font-size:15px;padding:15px;box-shadow:0 6px 16px rgba(31,168,85,.28)}
+  .btn.wa:hover{background:#198f48}
+  .btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn.pri:hover{background:#082f54}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+  .qrpanel{display:none;margin-top:16px;text-align:center;border-top:1px dashed var(--line);padding-top:16px}
+  .qrpanel.open{display:block}
+  .qrpanel input,.intro input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:500 13.5px var(--sans);margin-bottom:10px;background:#fff;color:var(--ink)}
+  .qrpanel input:focus,.intro input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(33,105,162,.15)}
+  #qrSmall{display:inline-block;padding:10px;background:#fff;border:1px solid var(--line);border-radius:12px}
+  .hint{font-size:11px;color:var(--muted);margin-top:8px}
+
+  section{padding:30px 18px 0}
+  h2{font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.2px}
+  h2::before{content:"";display:inline-block;width:4px;height:16px;border-radius:2px;background:var(--orange);margin-right:9px;vertical-align:-2px}
+  .sub{font-size:12.5px;color:var(--muted);margin:4px 0 14px 13px}
+
+  .skills{display:grid;gap:10px}
+  .skill{display:flex;gap:13px;align-items:flex-start;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+  .skill .n{flex:none;width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:13px}
+  .skill b{display:block;font-size:13.5px;color:var(--navy);line-height:1.3}
+  .skill span{font-size:12.5px;color:var(--muted)}
+  .platforms{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .platforms span,.platforms a,.mini a{font-size:11.5px;font-weight:600;background:var(--soft);color:var(--navy);border-radius:999px;padding:5px 12px;text-decoration:none;transition:background .2s,color .2s}
+  .platforms a:hover,.mini a:hover,.tags a:hover{background:var(--navy);color:#fff}
+  .mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .mini span{font-size:11px;font-weight:600;background:#fff1e8;color:var(--orange);border-radius:999px;padding:3px 10px}
+  .tags a{font-size:12px;font-weight:600;background:var(--soft);border:1px solid #d3e3f3;border-radius:8px;padding:3px 10px;color:var(--blue);text-decoration:none}
+
+  .pcards{display:grid;gap:12px}
+  .pc{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--sh);overflow:hidden;border-left:4px solid var(--c)}
+  .pc-head{width:100%;display:flex;align-items:center;gap:13px;padding:15px 14px;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+  .pc-ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+  .pc-t{flex:1}
+  .pc-t b{display:block;font-size:14.5px;color:var(--navy);line-height:1.25}
+  .pc-t small{font-size:12px;color:var(--muted)}
+  .chev{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-size:13px;font-weight:700;transition:transform .3s}
+  .pc.open .chev{transform:rotate(180deg)}
+  .pc-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  .pc-in{padding:2px 16px 18px}
+  .pc-in h4{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:12px 0 8px;font-weight:700}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:12px;font-weight:500;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 10px;color:var(--ink)}
+  .pc-in ul{list-style:none;display:grid;gap:6px}
+  .pc-in li{font-size:13px;padding-left:18px;position:relative;color:#334155}
+  .pc-in li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--c)}
+  .tap{font-size:11.5px;text-align:center;margin-top:12px;color:var(--muted)}
+
+  .intro{padding:18px;border-radius:16px;background:var(--soft);border:1px solid #d3e3f3}
+  .intro p{font-size:13px;color:#475569;margin-bottom:12px}
+
+  .office{padding:16px;border:1px solid var(--line);border-radius:16px;font-size:13px;display:grid;gap:7px;color:#475569}
+  .office b{color:var(--navy)}
+  .office a{color:var(--blue);font-weight:600;text-decoration:none}
+  .links{display:flex;gap:16px;flex-wrap:wrap}
+  footer{margin-top:30px;text-align:center;font-size:11px;color:#94a3b8}
+
+  .overlay{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff;background:linear-gradient(155deg,var(--navy),var(--blue))}
+  .overlay.open{display:flex}
+  .overlay .lbl{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.8;margin-bottom:16px;font-weight:600}
+  .qrbox{background:#fff;padding:18px;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  .overlay h3{margin-top:22px;font-size:24px;font-weight:800}
+  .overlay p{font-size:13px;opacity:.85;margin-top:2px}
+  .overlay .btn{margin-top:24px;padding:12px 32px;background:var(--orange);border-color:var(--orange);color:#fff}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:12.5px;font-weight:500;opacity:0;transition:.3s;z-index:60}
+  .toast.show{transform:translateX(-50%);opacity:1}
+
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="top">
+      <div class="brand"><div class="mark">i</div>iSystem Asia</div>
+      <div class="status"><span class="dot"></span>Open to a conversation</div>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <div class="avatar" id="avatar">MR</div>
+    <div class="hello">Hi, great to meet you</div>
+    <h1 id="name">Muhammad Raihan Rosihan</h1>
+    <div class="role" id="role">Account Manager</div>
+    <p class="about">I help businesses streamline their CRM, customer experience, and AI Agents that genuinely work for your operations.</p>
+    <div class="topics"><div class="tl">Topics I enjoy</div><div class="marq"><div class="track" id="track"></div></div></div>
+
+    <div class="actions">
+      <a class="btn wa" id="btnWa" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+        Chat on WhatsApp
+      </a>
+      <div class="row2">
+        <button class="btn pri" id="btnVcf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+          Save Contact
+        </button>
+        <a class="btn" id="btnMail" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          Email
+        </a>
+      </div>
+      <div class="row2">
+        <a class="btn" id="btnLi" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.5H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05v5.9h-4v-5.23c0-1.25-.02-2.85-1.74-2.85-1.74 0-2 1.36-2 2.76v5.32h-4z"/></svg>
+          LinkedIn
+        </a>
+        <button class="btn" id="btnQrOpen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3m4 0v4h-4m0-7v.01"/></svg>
+          My QR
+        </button>
+      </div>
+    </div>
+
+    <div class="qrpanel" id="qrPanel">
+      <input id="urlInput" type="url" placeholder="https://final-address-of-this-page">
+      <div id="qrSmall"></div>
+      <p class="hint">Enter this page's final URL above and the QR updates automatically.</p>
+    </div>
+  </div>
+
+  <section class="rv">
+    <h2>Core Expertise</h2>
+    <div class="sub">A summary of the areas I work on</div>
+    <div class="skills">
+      <div class="skill"><div class="n">01</div><div><b>AI Product Strategy</b><span>Identifying high-impact AI use cases across Sales, Customer Service, HR, and Finance.</span></div></div>
+      <div class="skill"><div class="n">02</div><div><b>Agentic AI Implementation</b><span>Designing workflows where AI acts as an autonomous partner, executing complex tasks rather than just giving answers.</span></div></div>
+      <div class="skill"><div class="n">03</div><div><b>System Integration</b><span>Bridging legacy CRM/ERP systems with modern AI and cloud capabilities. Comfortable connecting across the stack:</span><div class="mini"><span>ERP</span><span>WMS</span><span>OMS</span><span>PMS</span><span>OTA</span><span>Social Listening</span></div></div></div>
+      <div class="skill"><div class="n">04</div><div><b>Secure Data Architecture</b><span>Ensuring technology adoption aligns with rigorous enterprise privacy and security standards.</span></div></div>
+      <div class="skill"><div class="n">05</div><div><b>Cloud Architecture Strategy</b><span>Guiding public, private, and multicloud transitions for high availability, compliance, and no vendor lock-in.</span></div></div>
+      <div class="skill"><div class="n">06</div><div><b>Dedicated &amp; Secure Deployments</b><span>Dedicated services for heavy computing workloads with strict data sovereignty for B2B and B2G clients.</span></div></div>
+    </div>
+    <div class="platforms">
+      <a href="https://www.salesforce.com" target="_blank" rel="noopener">Salesforce ↗</a><a href="https://www.zendesk.com" target="_blank" rel="noopener">Zendesk ↗</a><a href="https://www.zoho.com" target="_blank" rel="noopener">Zoho ↗</a><a href="https://www.hubspot.com" target="_blank" rel="noopener">HubSpot ↗</a><a href="https://www.bitrix24.com" target="_blank" rel="noopener">Bitrix24 ↗</a><a href="https://sunny.co.id/" target="_blank" rel="noopener">Sunny ↗</a><a href="https://www.servicenow.com" target="_blank" rel="noopener">ServiceNow ↗</a><a href="https://www.pega.com" target="_blank" rel="noopener">Pega ↗</a><a href="https://www.sap.com" target="_blank" rel="noopener">SAP ↗</a><a href="https://www.odoo.com" target="_blank" rel="noopener">Odoo ↗</a><a href="https://www.creatio.com" target="_blank" rel="noopener">Creatio ↗</a><a href="https://www.microsoft.com/dynamics-365" target="_blank" rel="noopener">MS Dynamics 365 ↗</a>
+    </div>
+  </section>
+
+  <section class="rv">
+    <h2>Interactive Portfolio</h2>
+    <div class="sub">Products and services I have worked with. Tap a card for details.</div>
+    <div class="pcards" id="pcards"></div>
+    <div class="tap">Tap a card to open or close its details</div>
+  </section>
+
+  <section class="rv">
+    <h2>Let's Connect</h2>
+    <div class="sub">Add your name and the WhatsApp message fills itself in</div>
+    <div class="intro">
+      <p>Optional. You can still message me directly without filling this in.</p>
+      <input id="vName" type="text" placeholder="Your name" autocomplete="name">
+      <input id="vCompany" type="text" placeholder="Company / title (optional)" autocomplete="organization">
+      <a class="btn wa" id="btnWa2" href="#" target="_blank" rel="noopener">Send a message on WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="rv">
+    <h2>Office</h2>
+    <div class="sub">Feel free to visit by appointment</div>
+    <div class="office">
+      <div><b>PT Inter Sistem Asia (iSystem Asia)</b></div>
+      <div>Arkadia Green Park Estate, Tower C, 12th Floor, Jl. TB Simatupang Kav. 88, Jakarta 12520</div>
+      <div>Hotline: <b>+62 21-7883 3022</b></div>
+      <div class="links">
+        <a href="https://i-systemasia.com" target="_blank" rel="noopener">i-systemasia.com ↗</a>
+        <a id="mapLink" href="#" target="_blank" rel="noopener">Open map ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© iSystem Asia · Digital business card</footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="lbl">Scan to connect</div>
+  <div class="qrbox"><div id="qrBig"></div></div>
+  <h3 id="ovName">Raihan</h3>
+  <p>Account Manager · iSystem Asia</p>
+  <button class="btn" id="btnQrClose">Close</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ====== EDIT THIS SECTION ====== */
+const CONFIG = {
+  name:    "Muhammad Raihan Rosihan",
+  nick:    "Raihan",
+  role:    "Account Manager",
+  company: "iSystem Asia (PT Inter Sistem Asia)",
+  phoneWa: "6285121363606",                // REPLACE: format 628xxx, no + or spaces
+  email:   "raihan@i-systemasia.com",
+  website: "https://i-systemasia.com",
+  linkedin:"https://www.linkedin.com/in/muhammad-raihan-rosihan-38073a209/",
+  office:  "Arkadia Green Park Estate, Tower C, 12th Floor, Jl. TB Simatupang Kav. 88, Jakarta 12520",
+  pageUrl: ""                              // final URL of this page after hosting
+};
+
+const PORTFOLIO = [
+  { code:"CX", color:"#fe6302", title:"CRM, CX & AI Solutions", sub:"Product-led, and fluent in Salesforce, Zendesk, Zoho & more",
+    products:["Sunny CRM","Creatio No-Code","Contact Center Suite","Dashboard & Analytics","AI","Salesforce","Zendesk","Zoho","HubSpot","Bitrix24","ServiceNow","Pega","Google Workspace"],
+    services:["CX Strategy & Design","BPM Process Excellence","CRM Implementation, Enhancement & Customization","CRM Health Check / System Audit","System Integration (API & Middleware)","Data Migration","Application Support","Training & Workshop","Sales, service & marketing in one connected flow"] },
+  { code:"DM", color:"#7c3aed", title:"Digital Marketing & Web", sub:"Helping businesses get found more easily",
+    products:["SEO","Local SEO","Google Ads","Meta Ads","Website"],
+    services:["Lead Generation","SEO for AI, e-commerce & B2B","Performance Ads Management","Web Design & Development"] },
+  { code:"CI", color:"#0f9d7a", title:"Cloud & Infrastructure", sub:"A secure foundation for every business system",
+    products:["Public Cloud","Private Cloud","Hybrid Cloud","Load Balancer","Colocation","AI Infrastructure"],
+    services:["24/7 Managed Services","Security Services","Backup & Disaster Recovery","Network Services","Infrastructure Consulting"] }
+];
+const LINKS = {
+  "Salesforce":"https://www.salesforce.com", "Zendesk":"https://www.zendesk.com", "Zoho":"https://www.zoho.com",
+  "HubSpot":"https://www.hubspot.com", "Bitrix24":"https://www.bitrix24.com", "ServiceNow":"https://www.servicenow.com",
+  "Pega":"https://www.pega.com", "Creatio No-Code":"https://www.creatio.com", "Sunny CRM":"https://sunny.co.id/",
+  "Google Workspace":"https://workspace.google.com"
+};
+/* =============================== */
+
+const $ = id => document.getElementById(id);
+const parts0 = CONFIG.name.split(' ').filter(Boolean);
+$('name').textContent = CONFIG.name;
+$('ovName').textContent = CONFIG.nick;
+$('role').textContent = CONFIG.role + " · iSystem Asia";
+$('avatar').textContent = (parts0[0][0] + (parts0.length>1 ? parts0[parts0.length-1][0] : "")).toUpperCase();
+$('btnMail').href = "mailto:" + CONFIG.email;
+$('btnLi').href = CONFIG.linkedin;
+$('mapLink').href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Arkadia Green Park Tower C Jakarta");
+
+$('pcards').innerHTML = PORTFOLIO.map(p => `
+  <div class="pc" style="--c:${p.color}">
+    <button class="pc-head" aria-expanded="false">
+      <div class="pc-ic">${p.code}</div>
+      <div class="pc-t"><b>${p.title}</b><small>${p.sub}</small></div>
+      <div class="chev">▾</div>
+    </button>
+    <div class="pc-body"><div class="pc-in">
+      <h4>Products</h4><div class="tags">${p.products.map(x=>LINKS[x]?`<a href="${LINKS[x]}" target="_blank" rel="noopener">${x} ↗</a>`:`<span>${x}</span>`).join("")}</div>
+      <h4>Services</h4><ul>${p.services.map(x=>`<li>${x}</li>`).join("")}</ul>
+    </div></div>
+  </div>`).join("");
+document.querySelectorAll('.pc').forEach(card => {
+  const head = card.querySelector('.pc-head'), body = card.querySelector('.pc-body');
+  head.addEventListener('click', () => {
+    const open = card.classList.toggle('open');
+    head.setAttribute('aria-expanded', open);
+    body.style.maxHeight = open ? body.scrollHeight + "px" : "0";
+  });
+});
+
+function waLink(){
+  const vn = $('vName').value.trim(), vc = $('vCompany').value.trim();
+  let msg = "Hi " + CONFIG.nick + ", we just met earlier. ";
+  msg += vn ? "I'm " + vn + (vc ? " from " + vc : "") + "." : "I'd like to continue our conversation.";
+  return "https://wa.me/" + CONFIG.phoneWa + "?text=" + encodeURIComponent(msg);
+}
+function refreshWa(){ $('btnWa').href = waLink(); $('btnWa2').href = waLink(); }
+['vName','vCompany'].forEach(id => $(id).addEventListener('input', refreshWa));
+refreshWa();
+
+function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2200); }
+
+$('btnVcf').addEventListener('click', async () => {
+  const parts = CONFIG.name.split(' ');
+  const last = parts.length>1 ? parts.slice(-1)[0] : "";
+  const first = parts.length>1 ? parts.slice(0,-1).join(' ') : parts[0];
+  const vcf = ["BEGIN:VCARD","VERSION:3.0",`N:${last};${first};;;`,`FN:${CONFIG.name}`,`ORG:${CONFIG.company}`,`TITLE:${CONFIG.role}`,
+    `TEL;TYPE=CELL:+${CONFIG.phoneWa}`,`TEL;TYPE=WORK:+622178833022`,`EMAIL;TYPE=WORK:${CONFIG.email}`,`URL:${CONFIG.website}`,
+    `ADR;TYPE=WORK:;;${CONFIG.office};;;;`,"END:VCARD"].join("\r\n");
+  const filename = CONFIG.name.replace(/\s+/g,'_') + ".vcf";
+  try {
+    if (window.claude && window.claude.use) {
+      const d = await window.claude.use("downloads");
+      if (d && d.save) { await d.save({ filename, data: vcf }); toast("Contact saved"); return; }
+    }
+  } catch(e){}
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([vcf], {type:"text/vcard"})); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  toast("Contact file downloaded");
+});
+
+function currentUrl(){ return $('urlInput').value.trim() || CONFIG.pageUrl || location.href; }
+function drawQr(el, size){
+  el.innerHTML = "";
+  if (typeof QRCode === "undefined") { el.textContent = "QR not loaded. Check your connection."; return; }
+  new QRCode(el, { text: currentUrl(), width: size, height: size, colorDark:"#0a3c6a", colorLight:"#ffffff", correctLevel: QRCode.CorrectLevel.M });
+}
+$('urlInput').value = CONFIG.pageUrl;
+$('urlInput').addEventListener('input', () => drawQr($('qrSmall'), 180));
+$('btnQrOpen').addEventListener('click', () => {
+  $('qrPanel').classList.add('open');
+  drawQr($('qrSmall'), 180);
+  drawQr($('qrBig'), Math.min(260, window.innerWidth - 110));
+  $('overlay').classList.add('open');
+});
+$('btnQrClose').addEventListener('click', () => $('overlay').classList.remove('open'));
+
+const words = ["Agentic AI", "CRM & CX", "Cloud Services", "SFA & WFM", "Cybersecurity", "Process Automation", "System Integration"];
+const chips = words.map(w => `<span>${w}</span>`).join("");
+$('track').innerHTML = chips + chips;
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
