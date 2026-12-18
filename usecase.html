@@ -109,14 +109,8 @@ function show(key){
   else { load(ind); }
 }
 
-const SRCDOC = {
-  hospitality: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hospitality CRM</title><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Inter',system-ui,sans-serif;background:#f3f5f8;color:#14233a;padding:24px}h1{font-size:22px;font-weight:800;color:#0b2a4a;margin-bottom:4px}p.sub{color:#64748b;font-size:14px;margin-bottom:24px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(11,42,74,.07)}.card h3{font-size:14px;font-weight:700;color:#0b2a4a;margin-bottom:8px}.card .val{font-size:28px;font-weight:800;color:#f7931e}.card .lbl{font-size:12px;color:#64748b;margin-top:2px}.section{margin-top:28px}.section h2{font-size:16px;font-weight:700;color:#0b2a4a;margin-bottom:12px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(11,42,74,.07)}th{background:#0b2a4a;color:#fff;font-size:12px;font-weight:600;padding:10px 14px;text-align:left}td{font-size:13px;padding:10px 14px;border-bottom:1px solid #f1f5f9}.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600}.green{background:#dcfce7;color:#15803d}.yellow{background:#fef9c3;color:#a16207}.blue{background:#dbeafe;color:#1d4ed8}</style></head><body><h1>Hospitality CRM</h1><p class="sub">Hotel &amp; Resort — Live Dashboard Demo</p><div class="grid"><div class="card"><div class="val">3</div><div class="lbl">Occupied Rooms</div></div><div class="card"><div class="val">12</div><div class="lbl">Upcoming Reservations</div></div><div class="card"><div class="val">Rp 48 M</div><div class="lbl">Revenue This Month</div></div><div class="card"><div class="val">94%</div><div class="lbl">Guest Satisfaction</div></div></div><div class="section"><h2>Recent Reservations</h2><table><thead><tr><th>Guest</th><th>Room</th><th>Check-In</th><th>Check-Out</th><th>Status</th></tr></thead><tbody><tr><td>Budi Santoso</td><td>Deluxe 201</td><td>2025-07-10</td><td>2025-07-14</td><td><span class="badge green">Confirmed</span></td></tr><tr><td>Sarah Lee</td><td>Suite 301</td><td>2025-07-12</td><td>2025-07-15</td><td><span class="badge yellow">Pending</span></td></tr><tr><td>Reza Firmansyah</td><td>Standard 105</td><td>2025-07-13</td><td>2025-07-16</td><td><span class="badge blue">Checked In</span></td></tr></tbody></table></div></body></html>`,
-
-  logistik: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Logistics CRM</title><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Inter',system-ui,sans-serif;background:#f3f5f8;color:#14233a;padding:24px}h1{font-size:22px;font-weight:800;color:#0b2a4a;margin-bottom:4px}p.sub{color:#64748b;font-size:14px;margin-bottom:24px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(11,42,74,.07)}.card h3{font-size:14px;font-weight:700;color:#0b2a4a;margin-bottom:8px}.card .val{font-size:28px;font-weight:800;color:#f7931e}.card .lbl{font-size:12px;color:#64748b;margin-top:2px}.section{margin-top:28px}.section h2{font-size:16px;font-weight:700;color:#0b2a4a;margin-bottom:12px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(11,42,74,.07)}th{background:#0b2a4a;color:#fff;font-size:12px;font-weight:600;padding:10px 14px;text-align:left}td{font-size:13px;padding:10px 14px;border-bottom:1px solid #f1f5f9}.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600}.green{background:#dcfce7;color:#15803d}.yellow{background:#fef9c3;color:#a16207}.red{background:#fee2e2;color:#b91c1c}</style></head><body><h1>Logistics CRM</h1><p class="sub">Freight &amp; Distribution — Live Dashboard Demo</p><div class="grid"><div class="card"><div class="val">27</div><div class="lbl">Active Shipments</div></div><div class="card"><div class="val">5</div><div class="lbl">Pending Pickups</div></div><div class="card"><div class="val">Rp 120 M</div><div class="lbl">Freight Value This Month</div></div><div class="card"><div class="val">98%</div><div class="lbl">On-Time Delivery Rate</div></div></div><div class="section"><h2>Shipment Tracker</h2><table><thead><tr><th>AWB</th><th>Origin</th><th>Destination</th><th>ETA</th><th>Status</th></tr></thead><tbody><tr><td>JKT-20250710-001</td><td>Jakarta</td><td>Surabaya</td><td>2025-07-11</td><td><span class="badge green">Delivered</span></td></tr><tr><td>BDG-20250711-004</td><td>Bandung</td><td>Medan</td><td>2025-07-13</td><td><span class="badge yellow">In Transit</span></td></tr><tr><td>SBY-20250712-009</td><td>Surabaya</td><td>Makassar</td><td>2025-07-14</td><td><span class="badge red">Delayed</span></td></tr></tbody></table></div></body></html>`
-};
-
 function load(ind){
-  showMsg('<h3>Loading ' + ind.label + ' demo\u2026</h3>', true);
+  showMsg('<h3>Loading ' + ind.label + ' demo…</h3>', true);
 
   const f = document.createElement('iframe');
   f.title = ind.label + ' CRM demo';
@@ -126,12 +120,7 @@ function load(ind){
     if (current === ind.key){ hideMsg(); f.classList.add('on'); }
   });
   stage.appendChild(f);
-
-  if (SRCDOC[ind.key]) {
-    f.srcdoc = SRCDOC[ind.key];
-  } else {
-    f.src = ind.url;
-  }
+  f.src = ind.url;
 }
 
 // a demo can switch tabs with: parent.postMessage({industry:'logistik'}, '*')
