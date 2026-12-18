@@ -2,87 +2,145 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>[NamaCRM] – Interactive Demos by Industry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[NamaCRM] Demo | Industry Use Cases</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0B2545;--navy2:#13315C;--or:#F28C28;--bg:#F4F6F8;--bd:#DDE3EA;--mu:#586877}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;background:var(--bg);display:flex;flex-direction:column}
-.bar{background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:0 20px;height:56px;flex-shrink:0}
-.bar b{font-size:17px;white-space:nowrap}.bar b i{color:var(--or);font-style:normal}
-.back{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px;white-space:nowrap;transition:background .2s}
-.back:hover{background:rgba(255,255,255,.15)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-left:4px}
-.tab{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:20px;padding:6px 16px;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer;transition:all .2s}
-.tab:hover:not(:disabled){background:rgba(255,255,255,.15)}
-.tab.on{background:var(--or);color:var(--navy);border-color:var(--or)}
-.tab:disabled{opacity:.55;cursor:not-allowed}
-.tab em{font-style:normal;font-size:11px;background:var(--or);color:var(--navy);padding:1px 6px;border-radius:10px;margin-left:5px}
-.cta{margin-left:auto;background:var(--or);color:var(--navy);text-decoration:none;font-weight:700;border-radius:8px;padding:8px 14px;font-size:14px;white-space:nowrap}
-.stage{flex:1;position:relative;min-height:0}
-iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:none}
-iframe.on{display:block}
-.load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mu);background:var(--bg);z-index:1;transition:opacity .3s;text-align:center;padding:20px}
-.load.off{opacity:0;pointer-events:none}
-@media(max-width:768px){.bar{height:auto;padding:10px 12px;flex-wrap:wrap}.cta{margin-left:0}.bar b{display:none}}
+  :root{--navy:#0b2a4a;--navy2:#123a63;--orange:#f7931e;--bg:#f3f5f8;--ink:#14233a;--muted:#64748b}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{display:flex;flex-direction:column;height:100dvh;font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+
+  .bar{flex:none;display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--navy);overflow-x:auto;scrollbar-width:none}
+  .bar::-webkit-scrollbar{display:none}
+  .back{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid rgba(255,255,255,.35);border-radius:8px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+  .back:hover{background:rgba(255,255,255,.1)}
+  .brand{flex:none;color:#fff;font-weight:800;font-size:17px;margin:0 6px;white-space:nowrap}
+  .brand span{color:var(--orange)}
+  .tabs{display:flex;gap:8px}
+  .tab{flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:600 14px 'Inter',system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s}
+  .tab:hover:not(:disabled){background:rgba(255,255,255,.1)}
+  .tab.active{background:var(--orange);border-color:var(--orange)}
+  .tab:disabled{cursor:not-allowed;color:rgba(255,255,255,.55);border-color:rgba(255,255,255,.15)}
+  .soon{font-size:11px;font-weight:600;background:rgba(247,147,30,.25);color:#ffb866;padding:2px 8px;border-radius:999px}
+
+  .stage{flex:1;position:relative;min-height:0}
+  .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#fff}
+  .stage iframe.on{display:block}
+
+  .msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px}
+  .msg.on{display:flex}
+  .msg-box{max-width:460px;background:#fff;border-radius:16px;padding:28px;text-align:center;box-shadow:0 8px 30px rgba(11,42,74,.1)}
+  .msg-box h3{margin:0 0 8px;color:var(--navy);font-size:18px}
+  .msg-box p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+  .msg-box code{background:var(--bg);padding:2px 6px;border-radius:5px;color:var(--ink)}
+  .spin{width:34px;height:34px;margin:0 auto 14px;border:3px solid #e2e8f0;border-top-color:var(--orange);border-radius:50%;animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
+
 <header class="bar">
-  <a class="back" href="index.html">← Business Card</a>
-  <b>[NamaCRM]<i> Demo</i></b>
+  <a class="back" href="index.html" target="_top">&larr; Business Card</a>
+  <div class="brand"><span>Demo</span></div>
   <nav class="tabs" id="tabs"></nav>
 </header>
-<div class="stage">
-  <div class="load" id="load">Loading demo…</div>
-  <iframe id="f-hospitality" title="Hospitality CRM Demo"></iframe>
-  <iframe id="f-logistik" title="Logistics CRM Demo"></iframe>
-</div>
+
+<main class="stage" id="stage">
+  <div class="msg" id="msg"><div class="msg-box" id="msgBox"></div></div>
+</main>
 
 <script>
-var DEMOS={
-  hospitality:"<!DOCTYPE html><html><head><meta charset='UTF-8'><style>body{font-family:Inter,system-ui,sans-serif;margin:0;background:#F4F6F8;display:flex;align-items:center;justify-content:center;min-height:100vh}.card{background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(11,37,69,.1);padding:48px 40px;max-width:480px;width:90%;text-align:center}h1{color:#0B2545;margin:0 0 12px}p{color:#586877;line-height:1.6}.badge{display:inline-block;background:#F28C28;color:#0B2545;font-weight:700;border-radius:20px;padding:6px 18px;margin-top:24px}</style></head><body><div class='card'><h1>🏨 Hospitality CRM</h1><p>Manage guest profiles, reservations, housekeeping tasks, and loyalty programs in one unified dashboard.</p><div class='badge'>Demo Preview</div></div></body></html>",
-  logistik:"<!DOCTYPE html><html><head><meta charset='UTF-8'><style>body{font-family:Inter,system-ui,sans-serif;margin:0;background:#F4F6F8;display:flex;align-items:center;justify-content:center;min-height:100vh}.card{background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(11,37,69,.1);padding:48px 40px;max-width:480px;width:90%;text-align:center}h1{color:#0B2545;margin:0 0 12px}p{color:#586877;line-height:1.6}.badge{display:inline-block;background:#F28C28;color:#0B2545;font-weight:700;border-radius:20px;padding:6px 18px;margin-top:24px}</style></head><body><div class='card'><h1>🚚 Logistics CRM</h1><p>Track shipments, manage carrier relationships, monitor delivery SLAs, and automate dispatch workflows.</p><div class='badge'>Demo Preview</div></div></body></html>"
-};
-var INDUSTRIES=[
-  {key:'hospitality',label:'Hospitality'},
-  {key:'logistik',label:'Logistics'},
-  {key:'healthcare',label:'Healthcare',soon:true},
-  {key:'property',label:'Property',soon:true},
-  {key:'education',label:'Education',soon:true},
-  {key:'automotive',label:'Automotive',soon:true}
+/* ====== EDIT HERE ====== */
+const INDUSTRIES = [
+  { key:'hospitality', label:'Hospitality', url:'hospitality.html' },
+  { key:'logistik',    label:'Logistics',   url:'logistik.html' },
+  { key:'healthcare',  label:'Healthcare',  soon:true },
+  { key:'property',    label:'Property',    soon:true },
+  { key:'education',   label:'Education',   soon:true },
+  { key:'automotive',  label:'Automotive',  soon:true }
 ];
-var DEFAULT='hospitality';
+const DEFAULT = 'hospitality';
+/* ======================= */
 
-var tabs=document.getElementById('tabs'),loaded={},ld=document.getElementById('load');
-INDUSTRIES.forEach(function(x){
-  var b=document.createElement('button');b.className='tab';b.dataset.k=x.key;
-  b.innerHTML=x.label+(x.soon?' <em>Coming Soon</em>':'');
-  if(x.soon)b.disabled=true;else b.onclick=function(){show(x.key,true)};
-  tabs.appendChild(b);
-});
+const tabsEl = document.getElementById('tabs');
+const stage  = document.getElementById('stage');
+const msg    = document.getElementById('msg');
+const msgBox = document.getElementById('msgBox');
+const frames = {};          // key -> { el, loaded }
+let current = null;
 
-function show(key,push){
-  var ind=INDUSTRIES.filter(function(x){return x.key===key})[0];
-  if(!ind||ind.soon){ind=INDUSTRIES[0];key=ind.key}
-  Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(t){t.classList.toggle('on',t.dataset.k===key)});
-  Array.prototype.forEach.call(document.querySelectorAll('iframe'),function(f){f.classList.remove('on')});
-  var f=document.getElementById('f-'+key);
-  if(!loaded[key]){
-    loaded[key]=true;
-    ld.textContent='Loading demo…';ld.classList.remove('off');
-    f.onload=function(){ld.classList.add('off')};
-    f.srcdoc=DEMOS[key]||'<p style="font-family:sans-serif;padding:40px;color:#586877">Demo coming soon.</p>';
-  }else ld.classList.add('off');
-  f.classList.add('on');
-  if(push)history.replaceState(null,'','#'+key);
+function showMsg(html, loading){
+  msgBox.innerHTML = (loading ? '<div class="spin"></div>' : '') + html;
+  msg.classList.add('on');
 }
-show((location.hash||'').slice(1)||DEFAULT);
+function hideMsg(){ msg.classList.remove('on'); }
 
-window.addEventListener('message',function(e){
-  if(e.data&&e.data.industry)show(e.data.industry,true);
+INDUSTRIES.forEach(ind => {
+  const b = document.createElement('button');
+  b.className = 'tab';
+  b.type = 'button';
+  b.dataset.key = ind.key;
+  if (ind.soon){
+    b.disabled = true;
+    b.innerHTML = ind.label + ' <span class="soon">Coming Soon</span>';
+  } else {
+    b.textContent = ind.label;
+    b.addEventListener('click', () => show(ind.key));
+  }
+  tabsEl.appendChild(b);
 });
+
+function show(key){
+  const ind = INDUSTRIES.find(i => i.key === key && !i.soon)
+           || INDUSTRIES.find(i => i.key === DEFAULT);
+  current = ind.key;
+
+  tabsEl.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.key === ind.key));
+  Object.values(frames).forEach(f => f.el.classList.remove('on'));
+
+  if (location.hash !== '#' + ind.key) history.replaceState(null, '', '#' + ind.key);
+
+  const entry = frames[ind.key];
+  if (entry && entry.loaded){ hideMsg(); entry.el.classList.add('on'); }
+  else if (entry){ showMsg('<h3>Loading ' + ind.label + ' demo…</h3>', true); }
+  else { load(ind); }
+}
+
+const SRCDOC = {
+  hospitality: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hospitality CRM</title><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Inter',system-ui,sans-serif;background:#f3f5f8;color:#14233a;padding:24px}h1{font-size:22px;font-weight:800;color:#0b2a4a;margin-bottom:4px}p.sub{color:#64748b;font-size:14px;margin-bottom:24px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(11,42,74,.07)}.card h3{font-size:14px;font-weight:700;color:#0b2a4a;margin-bottom:8px}.card .val{font-size:28px;font-weight:800;color:#f7931e}.card .lbl{font-size:12px;color:#64748b;margin-top:2px}.section{margin-top:28px}.section h2{font-size:16px;font-weight:700;color:#0b2a4a;margin-bottom:12px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(11,42,74,.07)}th{background:#0b2a4a;color:#fff;font-size:12px;font-weight:600;padding:10px 14px;text-align:left}td{font-size:13px;padding:10px 14px;border-bottom:1px solid #f1f5f9}.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600}.green{background:#dcfce7;color:#15803d}.yellow{background:#fef9c3;color:#a16207}.blue{background:#dbeafe;color:#1d4ed8}</style></head><body><h1>Hospitality CRM</h1><p class="sub">Hotel &amp; Resort — Live Dashboard Demo</p><div class="grid"><div class="card"><div class="val">3</div><div class="lbl">Occupied Rooms</div></div><div class="card"><div class="val">12</div><div class="lbl">Upcoming Reservations</div></div><div class="card"><div class="val">Rp 48 M</div><div class="lbl">Revenue This Month</div></div><div class="card"><div class="val">94%</div><div class="lbl">Guest Satisfaction</div></div></div><div class="section"><h2>Recent Reservations</h2><table><thead><tr><th>Guest</th><th>Room</th><th>Check-In</th><th>Check-Out</th><th>Status</th></tr></thead><tbody><tr><td>Budi Santoso</td><td>Deluxe 201</td><td>2025-07-10</td><td>2025-07-14</td><td><span class="badge green">Confirmed</span></td></tr><tr><td>Sarah Lee</td><td>Suite 301</td><td>2025-07-12</td><td>2025-07-15</td><td><span class="badge yellow">Pending</span></td></tr><tr><td>Reza Firmansyah</td><td>Standard 105</td><td>2025-07-13</td><td>2025-07-16</td><td><span class="badge blue">Checked In</span></td></tr></tbody></table></div></body></html>`,
+
+  logistik: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Logistics CRM</title><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Inter',system-ui,sans-serif;background:#f3f5f8;color:#14233a;padding:24px}h1{font-size:22px;font-weight:800;color:#0b2a4a;margin-bottom:4px}p.sub{color:#64748b;font-size:14px;margin-bottom:24px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(11,42,74,.07)}.card h3{font-size:14px;font-weight:700;color:#0b2a4a;margin-bottom:8px}.card .val{font-size:28px;font-weight:800;color:#f7931e}.card .lbl{font-size:12px;color:#64748b;margin-top:2px}.section{margin-top:28px}.section h2{font-size:16px;font-weight:700;color:#0b2a4a;margin-bottom:12px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(11,42,74,.07)}th{background:#0b2a4a;color:#fff;font-size:12px;font-weight:600;padding:10px 14px;text-align:left}td{font-size:13px;padding:10px 14px;border-bottom:1px solid #f1f5f9}.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600}.green{background:#dcfce7;color:#15803d}.yellow{background:#fef9c3;color:#a16207}.red{background:#fee2e2;color:#b91c1c}</style></head><body><h1>Logistics CRM</h1><p class="sub">Freight &amp; Distribution — Live Dashboard Demo</p><div class="grid"><div class="card"><div class="val">27</div><div class="lbl">Active Shipments</div></div><div class="card"><div class="val">5</div><div class="lbl">Pending Pickups</div></div><div class="card"><div class="val">Rp 120 M</div><div class="lbl">Freight Value This Month</div></div><div class="card"><div class="val">98%</div><div class="lbl">On-Time Delivery Rate</div></div></div><div class="section"><h2>Shipment Tracker</h2><table><thead><tr><th>AWB</th><th>Origin</th><th>Destination</th><th>ETA</th><th>Status</th></tr></thead><tbody><tr><td>JKT-20250710-001</td><td>Jakarta</td><td>Surabaya</td><td>2025-07-11</td><td><span class="badge green">Delivered</span></td></tr><tr><td>BDG-20250711-004</td><td>Bandung</td><td>Medan</td><td>2025-07-13</td><td><span class="badge yellow">In Transit</span></td></tr><tr><td>SBY-20250712-009</td><td>Surabaya</td><td>Makassar</td><td>2025-07-14</td><td><span class="badge red">Delayed</span></td></tr></tbody></table></div></body></html>`
+};
+
+function load(ind){
+  showMsg('<h3>Loading ' + ind.label + ' demo\u2026</h3>', true);
+
+  const f = document.createElement('iframe');
+  f.title = ind.label + ' CRM demo';
+  frames[ind.key] = { el:f, loaded:false };
+  f.addEventListener('load', () => {
+    frames[ind.key].loaded = true;
+    if (current === ind.key){ hideMsg(); f.classList.add('on'); }
+  });
+  stage.appendChild(f);
+
+  if (SRCDOC[ind.key]) {
+    f.srcdoc = SRCDOC[ind.key];
+  } else {
+    f.src = ind.url;
+  }
+}
+
+// a demo can switch tabs with: parent.postMessage({industry:'logistik'}, '*')
+window.addEventListener('message', e => {
+  if (e.data && typeof e.data.industry === 'string') show(e.data.industry);
+});
+window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+
+show(location.hash.slice(1) || DEFAULT);
 </script>
 </body>
 </html>
