@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Use Case CRM Logistik – Demo Interaktif</title>
+<style>
+/* ===== Variabel & dasar ===== */
+:root{--navy:#0F2D52;--navy2:#16407a;--or:#C9933A;--teal:#2E8B8B;--bg:#F4F6F8;--bd:#DDE3EA;--tx:#1B2733;--mu:#586877;--gr:#1B8A50;--yl:#B07A00;--rd:#C93C3C;--bl:#2F6FDE;--pu:#7B4FD1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;color:var(--tx);background:var(--bg);line-height:1.5}
+a{color:inherit}
+h1,h2,h3,h4,h5{margin:0 0 8px;color:var(--navy)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+section.blk{padding:56px 0}
+.btn{display:inline-block;border:0;border-radius:8px;padding:9px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer;background:var(--or);color:var(--navy);text-decoration:none;transition:all .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.btn.sec{background:#fff;border:1px solid var(--bd);color:var(--navy)}
+.btn.nv{background:var(--navy);color:#fff}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+/* ===== Topbar & hero ===== */
+.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50}
+.top .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.top b{font-size:18px}.top b i{color:var(--or);font-style:normal}
+.top nav{margin-left:auto;display:flex;gap:16px;align-items:center}
+.top nav a{text-decoration:none;font-size:14px;opacity:.9}
+.mbanner{display:none;background:var(--or);color:var(--navy);padding:8px 16px;font-weight:600;text-align:center}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:72px 0 64px}
+.hero h1{color:#fff;font-size:38px;line-height:1.2;max-width:900px}
+.hero p{max-width:720px;font-size:17px;opacity:.92}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.12);padding:4px 12px;border-radius:20px;font-size:13px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px;transition:all .25s}
+.card:hover{box-shadow:0 6px 18px rgba(15,45,82,.08)}
+.stat b{display:block;font-size:30px;color:var(--navy)}
+.stat small{color:var(--mu)}
+.pain .ic{font-size:26px}
+.ind{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.ind-tab{border:1px solid var(--bd);background:#fff;border-radius:20px;padding:7px 16px;font:600 14px inherit;font-family:inherit;color:var(--navy);text-decoration:none;cursor:pointer}
+.ind-tab.on{background:var(--navy);color:#fff}
+.ind-tab:disabled{color:var(--mu);cursor:not-allowed;background:#EEF1F4}
+.ind-tab em{font-style:normal;font-size:12px;background:var(--or);color:var(--navy);padding:1px 7px;border-radius:10px;margin-left:6px}
+/* ===== Demo shell ===== */
+.ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;background:#E6EBF0;border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 16px;border-radius:8px;font:600 14px inherit;font-family:inherit;cursor:pointer;color:var(--navy);transition:all .2s}
+.seg button.on{background:var(--navy);color:#fff}
+select,input[type=text],input[type=number],input[type=email],input[type=date],textarea{font:14px inherit;font-family:inherit;padding:7px 9px;border:1px solid #B9C4CF;border-radius:7px;background:#fff;color:var(--tx);max-width:100%}
+textarea{width:100%;min-height:60px}
+label{font-size:13px;color:var(--mu);display:block;margin-bottom:2px}
+.stp{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.stp button{border:1px solid var(--bd);background:#fff;border-radius:20px;padding:5px 12px;font:13px inherit;font-family:inherit;cursor:pointer;color:var(--navy);transition:all .25s}
+.stp button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.demo{overflow-x:auto}
+.frame{min-width:980px;border:1px solid #B9C4CF;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 12px 40px rgba(15,45,82,.15)}
+.fbar{background:#E3E8EE;padding:8px 14px;display:flex;gap:6px;align-items:center}
+.fbar i{width:11px;height:11px;border-radius:50%;background:#C5CED8;display:block}
+.fbar span{margin-left:12px;background:#fff;border-radius:6px;padding:2px 14px;font-size:13px;color:var(--mu);flex:1}
+.app{display:flex;min-height:640px}
+.side{width:230px;background:var(--navy);color:#fff;padding:12px 8px;flex-shrink:0}
+.side .br{font-weight:700;padding:6px 10px 12px;font-size:16px}.side .br i{color:var(--or);font-style:normal}
+.side button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#D5DEE8;padding:8px 10px;border-radius:7px;font:14px inherit;font-family:inherit;cursor:pointer;transition:all .2s}
+.side button:hover{background:var(--navy2)}
+.side button.on{background:var(--or);color:var(--navy);font-weight:700}
+.side button.rec::after{content:" ★";color:var(--or)}
+.side button.on.rec::after{color:var(--navy)}
+.main{flex:1;padding:18px;background:var(--bg);overflow:auto;max-height:760px}
+.mt{margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px}
+.kpi small{color:var(--mu)}.kpi b{display:block;font-size:22px;color:var(--navy)}
+.kpi span{font-size:13px}
+.chw{position:relative;height:230px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--bd);border-radius:10px;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:#EEF2F6;text-align:left;padding:8px 10px;color:var(--navy);cursor:pointer;white-space:nowrap;user-select:none}
+td{padding:8px 10px;border-top:1px solid var(--bd);vertical-align:middle}
+tr:hover td{background:#FAFCFE}
+.bd{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.bd.gr{background:#DDF3E6;color:#14683A}.bd.yl{background:#FFF1CC;color:#7A5600}.bd.rd{background:#FBE0E0;color:#9B2525}
+.bd.bl{background:#DDE9FC;color:#1D4DA3}.bd.pu{background:#EADFFA;color:#5B35A5}.bd.gy{background:#E5E9ED;color:#44525F}.bd.or{background:#FDE6CB;color:#8A4B00}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.row>div{min-width:120px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.pad{padding:14px;background:#fff;border:1px solid var(--bd);border-radius:10px;margin-bottom:12px}
+.note{font-size:13px;color:var(--mu)}
+.kb{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
+.kcol{min-width:170px;flex:1;background:#E9EEF3;border-radius:10px;padding:8px;min-height:200px;transition:background .2s}
+.kcol.ov{background:#D3E4F7}
+.kcol h5{font-size:13px;display:flex;justify-content:space-between}
+.kcard{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:8px;margin-bottom:6px;cursor:grab;font-size:13px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.kcard:active{cursor:grabbing}
+/* matriks armada */
+.mx{overflow-x:auto;background:#fff;border:1px solid var(--bd);border-radius:10px;margin-bottom:12px}
+.mx table{font-size:12px}.mx td,.mx th{padding:3px 4px;text-align:center;border:1px solid #fff}
+.mx td.u{text-align:left;white-space:nowrap;padding:3px 8px;font-size:13px}
+.cl{width:34px;height:24px;border-radius:4px;display:block;margin:auto;transition:all .25s}
+.cl.f{background:#BFE8CF}.cl.t{background:#F2B1B1}.cl.s{background:#FBE39A}.cl.m{background:#C9CFD6}.cl.h{background:#B5CFF7}.cl.b{background:#CDB6F0}
+.lg span{display:inline-block;margin-right:12px;font-size:13px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.pill{display:inline-block;padding:3px 10px;border-radius:12px;background:#E3F6F4;color:#0B6E67;font-size:13px;font-weight:600;margin-right:6px}
+.pill::before{content:"● ";color:var(--teal)}
+.log{background:#0F2D52;color:#CFE3F5;border-radius:8px;padding:10px;font:13px ui-monospace,Menlo,monospace;max-height:170px;overflow:auto}
+.split{display:grid;grid-template-columns:300px 1fr;gap:12px}
+.list .it{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin-bottom:6px;cursor:pointer;transition:all .2s}
+.list .it:hover{border-color:var(--teal)}.list .it.on{border-color:var(--navy);background:#EAF1FA}
+.msg{padding:8px 12px;border-radius:10px;margin:6px 0;max-width:80%;font-size:14px}
+.msg.c{background:#E6EBF0}.msg.a{background:#DDF3E6;margin-left:auto}.msg.b{background:#FDE6CB;margin-left:auto}
+.bar{height:10px;border-radius:6px;background:#E1E7ED;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);transition:width .5s}
+.map{background:#EAF2F8;border:1px solid var(--bd);border-radius:10px}
+.jc{position:relative;height:340px;background:#fff;border:1px dashed #B9C4CF;border-radius:10px;overflow:hidden;margin-bottom:12px}
+.jn{position:absolute;width:150px;height:54px;border-radius:9px;padding:6px 8px;font-size:13px;cursor:move;user-select:none;border:2px solid;background:#fff;transition:box-shadow .2s}
+.jn.trigger{border-color:var(--bl)}.jn.condition{border-color:var(--yl)}.jn.action{border-color:var(--gr)}
+.jn.act{box-shadow:0 0 0 4px rgba(201,147,58,.6)}
+.jc svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sw{position:relative;display:inline-block;width:40px;height:22px}
+.sw input{opacity:0;width:0;height:0}.sw span{position:absolute;inset:0;background:#B9C4CF;border-radius:22px;transition:.2s;cursor:pointer}
+.sw span::before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--teal)}.sw input:checked+span::before{transform:translateX(18px)}
+/* integrasi */
+.int{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:20px;text-align:center}
+.crm{background:var(--navy);color:#fff;border-radius:10px;padding:14px;font-weight:700;margin-bottom:8px}
+.arr{color:var(--teal);font-size:22px;letter-spacing:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{background:#EEF2F6;border:1px solid var(--bd);border-radius:8px;padding:6px 12px;font-size:13.5px;cursor:pointer;transition:all .2s}
+.chip:hover{background:var(--teal);color:#fff}
+.chip.l2{background:#FDE6CB}
+/* modal, toast, tour */
+.ov{position:fixed;inset:0;background:rgba(15,45,82,.55);z-index:200;display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.mdl{background:#fff;border-radius:12px;max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:20px;animation:pop .25s}
+@keyframes pop{from{transform:scale(.95);opacity:0}to{transform:none;opacity:1}}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:300;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.3);animation:pop .25s;max-width:340px;font-size:14px}
+#tour{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:250;background:var(--navy);color:#fff;border-radius:12px;padding:14px 18px;width:min(720px,94vw);display:none;box-shadow:0 10px 40px rgba(0,0,0,.4);border:2px solid var(--or)}
+#tour.on{display:block}
+.quote{background:#fff;border:1px solid var(--bd);padding:18px;font-size:14px}
+.qh{display:flex;justify-content:space-between;border-bottom:2px solid var(--navy);padding-bottom:8px;margin-bottom:8px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form .full{grid-column:1/-1}
+.form input,.form select{width:100%}
+footer{background:var(--navy);color:#C5D2E0;padding:28px 0;font-size:14px}
+.ok{background:#DDF3E6;color:#14683A;padding:12px;border-radius:8px;font-weight:600}
+@media(max-width:900px){.g3,.g4,.g2,.grid2{grid-template-columns:1fr}.hero h1{font-size:28px}}
+@media(max-width:768px){.mbanner{display:block}}
+/* ===== UI disamakan dengan demo Hospitality ===== */
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--bd:#e2e6ed}
+.hero{padding:76px 0 90px;background:linear-gradient(135deg,#0F2D52,#163a66 60%,#0a1f3d);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(201,147,58,.28),transparent 70%)}
+.hero-inner{position:relative;z-index:2;max-width:780px;margin:0 auto}
+.hero h1{font-size:40px;font-weight:800;line-height:1.25;margin-bottom:16px}
+.hero p{font-size:18px;color:#d5e0f1;opacity:1}
+.hbtn{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.btn{color:#1b1200}.btn.nv,.btn.sec{color:#fff}.btn.sec{color:#0F2D52}
+.btn.out{background:transparent;color:#fff;border:1.5px solid #fff}
+.btn.ghost{background:#eef1f5;color:#0F2D52}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.badges span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:14px}
+section.blk{padding:60px 0}section.alt{background:#fff}
+.sec-head{text-align:center;max-width:700px;margin:0 auto 34px}
+.eyebrow{color:#8a5f12;font-weight:700;font-size:13px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+.sec-head h2{font-size:28px;color:#0F2D52}.sec-head p{color:#556275}
+.card{box-shadow:0 2px 10px rgba(15,45,82,.08)}
+.card.pain{border-top:4px solid #c0392b}.pain .ic{width:42px;height:42px;border-radius:10px;background:#fdeceb;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:10px}
+.stat{text-align:center}.stat b{font-size:32px;font-weight:800}.stat .lbl{font-weight:600;color:#556275}
+.ind{justify-content:center;margin:0}
+.ind-tab{border-radius:10px;border:1.5px solid #e2e6ed;padding:12px 20px;color:#556275}
+.ind-tab.on{background:#0F2D52;border-color:#C9933A;color:#fff}
+.ctl{justify-content:center}
+.stp{justify-content:center}
+.frame{background:#dfe4ec;border:0;border-radius:18px;padding:14px;box-shadow:0 12px 32px rgba(15,45,82,.18)}
+.fbar{background:transparent;padding:6px 12px 10px}.fbar i:nth-child(1){background:#ff5f56}.fbar i:nth-child(2){background:#ffbd2e}.fbar i:nth-child(3){background:#27c93f}
+.fbar span{border-radius:7px;padding:5px 14px}
+.app{height:820px;min-height:0;border:1px solid #c9d0de;border-radius:12px;overflow:hidden;background:#f6f7fb}
+.sidewrap{width:236px;background:#0F2D52;color:#fff;display:flex;flex-direction:column;flex-shrink:0}
+.logo{padding:16px 18px 10px;font-weight:800;font-size:18px;color:#e3b05f}
+.sidewrap .seg{display:flex;background:rgba(255,255,255,.1);margin:0 12px 12px;border-radius:9px}
+.sidewrap .seg button{flex:1;color:#dbe5f5;font-size:12.5px;font-weight:700;padding:7px 2px}
+.sidewrap .seg button.on{background:#C9933A;color:#1b1200}
+.side{width:auto;flex:1;overflow-y:auto;padding:0 8px 10px;background:transparent}.side .br{display:none}
+.side button{padding:9px 12px;border-radius:8px;color:#dbe5f5;margin-bottom:2px}
+.side button:hover{background:rgba(255,255,255,.1)}
+.side button.on{background:#C9933A;color:#1b1200}
+.sfoot{padding:10px;border-top:1px solid rgba(255,255,255,.15);display:flex;flex-direction:column;gap:8px}
+.col{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{height:58px;background:#fff;border-bottom:1px solid #e2e6ed;display:flex;align-items:center;padding:0 16px;gap:12px;flex-shrink:0}
+.topbar .search{flex:1;max-width:340px;background:#f1f3f7;border:0;border-radius:8px;padding:8px 12px}.sp{flex:1}
+.topbar select{font-weight:600;color:#0F2D52}
+.bell{width:36px;height:36px;border:0;border-radius:8px;background:#f1f3f7;cursor:pointer}
+.avatar{width:34px;height:34px;border-radius:50%;background:#2E8B8B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.main{max-height:none;padding:20px;background:#f6f7fb;min-height:0}
+.hubmap{position:relative;height:600px;background:#fff;border-radius:14px;border:1px solid #e2e6ed;overflow:hidden}
+.hubmap svg{position:absolute;inset:0;width:100%;height:100%}.hubmap line{stroke:#c3cddd;stroke-width:1.5;stroke-dasharray:5 4}
+.hubmap .hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,#0F2D52,#163a66);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;box-shadow:0 12px 32px rgba(15,45,82,.18)}
+.hubmap .chip{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1.5px solid #c3cddd;border-radius:10px;font:700 13px inherit;font-family:inherit;color:#0F2D52;white-space:nowrap;box-shadow:0 2px 10px rgba(15,45,82,.08)}
+.hubmap .chip:hover,.hubmap .chip.on{background:#fff8ea;border-color:#C9933A;color:#0F2D52}
+.fcta{background:#0F2D52;color:#fff;border-radius:18px;padding:40px}.fcta h2{color:#fff}.fcta p{color:#d5e0f1}
+.fcta .form{gap:14px;margin-top:18px}.fcta .form input{padding:12px 14px;border:0;border-radius:8px;font-size:15px}
+.fcta .btn.sec{background:transparent;color:#fff;border:1.5px solid #fff}
+footer{background:transparent;color:#556275;text-align:center;padding:26px}
+@media(max-width:900px){.hero h1{font-size:28px}}
+@media(max-width:700px){.hubmap .chip{font-size:11px;padding:4px 6px}}
+</style>
+</head>
+<body>
+<div class="mbanner">Demo ini paling nyaman dibuka di desktop. Di layar kecil, geser tabel dan demo secara horizontal.</div>
+<header class="hero"><div class="wrap"><div class="hero-inner">
+<h1>Quotation dengan margin yang terlihat, armada tanpa bentrok, pelanggan yang tidak perlu menelepon untuk tahu kirimannya di mana</h1>
+<p>CRM ini menjadi lapisan pelanggan di atas TMS, WMS, dan GPS Anda: dari RFQ sampai klaim, dari kapasitas armada sampai loyalty. Coba demo interaktifnya, 5–10 menit, tanpa instalasi.</p>
+<p class="hbtn"><a class="btn" href="#demo">▶ Coba Demo Interaktif</a><a class="btn out" href="[LINK_JADWAL]" target="_blank" rel="noopener">📅 Jadwalkan Presentasi</a></p>
+<div class="badges"><span>🚚 Freight Forwarding &amp; Trucking B2B</span><span>🔗 Terhubung TMS / WMS / GPS</span><span>⚡ Demo interaktif, data dummy</span></div>
+</div></div></header>
+<div class="wrap" style="margin-top:24px"><div role="note" style="background:#fff7ed;border:1px solid #f0b47a;border-left:5px solid #e0862b;border-radius:10px;padding:14px 18px;color:#0f2744"><b>Catatan:</b> Demo ini merupakan gambaran umum fitur CRM yang lazim dibutuhkan di industri logistik. Ruang lingkup, fitur, dan alurnya perlu disesuaikan dengan requirement dan posibilitas integrasi dari existing system, serta disesuaikan kembali dengan produk dari iSystem Asia.</div></div>
+
+<section class="blk" id="konteks"><div class="wrap">
+<div class="sec-head"><div class="eyebrow">Masalah yang sering terjadi</div><h2>Kenapa perusahaan logistik butuh CRM yang terhubung?</h2><p>Empat masalah ini berulang di tim Sales, Operasional, dan Customer Service.</p></div>
+<div class="g4">
+<div class="card pain"><div class="ic">🚚</div><h4>Backhaul kosong &amp; jadwal bentrok</h4><p class="note">Unit pulang tanpa muatan, sementara dispatcher dan sales memakai kapasitas yang sama.</p></div>
+<div class="card pain"><div class="ic">⏱️</div><h4>Quotation lambat, margin telat terlihat</h4><p class="note">Rate vendor dikumpulkan manual, margin baru diketahui setelah deal.</p></div>
+<div class="card pain"><div class="ic">📞</div><h4>CS kewalahan WISMO &amp; klaim berlarut</h4><p class="note">Pertanyaan "barang saya di mana?" menumpuk, klaim tanpa SLA jelas.</p></div>
+<div class="card pain"><div class="ic">📉</div><h4>Pelanggan korporat pergi diam-diam</h4><p class="note">Volume turun pelan-pelan, tidak ada alarm sebelum kontrak tidak diperpanjang.</p></div>
+</div>
+</div></section>
+<section class="blk alt"><div class="wrap">
+<div class="sec-head"><div class="eyebrow">Pilih Industri</div><h2>Demo ini dirancang untuk industri Logistik</h2><p>Alur, modul, dan istilah mengikuti konteks freight forwarding &amp; trucking B2B.</p></div>
+<div class="ind">
+<button class="ind-tab on">Logistik</button>
+<a class="ind-tab" href="[URL_HOSPITALITY]" target="_blank" rel="noopener">Hospitality</a>
+<button class="ind-tab" disabled>Healthcare <em>Segera Hadir</em></button>
+<button class="ind-tab" disabled>Property <em>Segera Hadir</em></button>
+<button class="ind-tab" disabled>Education <em>Segera Hadir</em></button>
+<button class="ind-tab" disabled>Automotive <em>Segera Hadir</em></button>
+</div>
+</div></section>
+<section class="blk"><div class="wrap">
+<div class="sec-head"><div class="eyebrow">Konteks Industri</div><h2>Gambaran logistik Indonesia</h2></div>
+<div class="g3">
+<div class="card stat"><b>±14,29%</b><span>Biaya logistik terhadap PDB Indonesia</span><br><small>Sumber: estimasi Kemenko Perekonomian/Bappenas, 2022</small></div>
+<div class="card stat"><b>±45–55%</b><span>Utilisasi truk</span><br><small>Sumber: estimasi kajian industri angkutan barang, 2023</small></div>
+<div class="card stat"><b>±52%</b><span>Truk kosong saat perjalanan balik (empty backhaul)</span><br><small>Sumber: estimasi kajian industri angkutan barang, 2023</small></div>
+</div>
+</div></section>
+<section class="blk alt" id="demo"><div class="wrap">
+<div class="sec-head"><div class="eyebrow">Demo Interaktif</div><h2>Coba langsung — ini aplikasinya, bukan video</h2><p>Data dummy: <strong>Logistik CRM Use Case</strong>. Klik menu apa saja di sidebar.</p></div>
+<div class="ctl"><button class="btn" data-act="tour">🧭 Guided Tour</button><button class="btn ghost" data-act="reset">↺ Reset Demo</button></div>
+<div class="stp" id="stepper"></div>
+<div class="demo"><div class="frame">
+<div class="fbar"><i></i><i></i><i></i><span>🔒 demo/logistik-crm-use-case</span></div>
+<div class="app"><aside class="sidewrap"><div class="logo">⬡ Use Case CRM</div><div class="seg" id="modSw"></div><div class="side" id="side"></div>
+<div class="sfoot"><button class="btn ghost sm" data-act="tour">🧭 Guided Tour</button><button class="btn ghost sm" data-act="reset">↺ Reset Demo</button></div></aside>
+<div class="col"><div class="topbar"><input type="text" class="search" placeholder="🔍 Cari akun, kiriman, atau case..." onkeydown="if(event.key==='Enter')toast('Pencarian (simulasi): 3 hasil ditemukan.')"><span class="sp"></span><select id="persona" aria-label="Persona"></select><button class="bell" aria-label="Notifikasi" onclick="toast('Tidak ada notifikasi baru (simulasi).')">🔔</button><div class="avatar">LC</div></div>
+<main class="main" id="main"></main></div></div>
+</div></div>
+</div></section>
+<section class="blk" id="integrasi"><div class="wrap">
+<div class="sec-head"><div class="eyebrow">Integration Map</div><h2>CRM sebagai hub, bukan sistem terisolasi</h2><p>Klik tiap node untuk melihat data yang dipertukarkan.</p></div>
+<div class="hubmap" id="intChips"></div>
+<div class="card" id="intPanel" style="margin-top:14px"><span class="note">👆 Pilih salah satu node di peta untuk melihat detail integrasinya.</span></div>
+</div></section>
+<section class="blk alt"><div class="wrap">
+<div class="sec-head"><div class="eyebrow">Hasil yang Diharapkan <span class="bd or">ilustrasi</span></div><h2>Dampak yang biasa ditargetkan perusahaan logistik</h2><p>Angka berikut ilustrasi untuk menggambarkan potensi dampak, bukan jaminan hasil.</p></div>
+<div class="g4">
+<div class="card stat"><b>−60%</b><span class="lbl">waktu penyusunan quotation</span><br><span class="bd or">ilustrasi</span></div>
+<div class="card stat"><b>+10–15 pt</b><span class="lbl">utilisasi armada lewat backhaul</span><br><span class="bd or">ilustrasi</span></div>
+<div class="card stat"><b>−35%</b><span class="lbl">tiket WISMO ke CS</span><br><span class="bd or">ilustrasi</span></div>
+<div class="card stat"><b>+8%</b><span class="lbl">retensi akun korporat</span><br><span class="bd or">ilustrasi</span></div>
+</div>
+</div></section>
+<section class="blk" id="kontak"><div class="wrap"><div class="fcta">
+<h2>Lihat bagaimana CRM ini bekerja untuk perusahaan Anda</h2>
+<p>Tinggalkan kontak Anda, tim kami akan menjadwalkan sesi presentasi singkat.</p>
+<div id="ctaBox">
+<form id="ctaForm" class="form">
+<div><input type="text" id="f1" required placeholder="Nama" aria-label="Nama"></div>
+<div><input type="text" id="f2" required placeholder="Perusahaan" aria-label="Perusahaan"></div>
+<div><input type="number" id="f3" min="1" required placeholder="Jumlah armada" aria-label="Jumlah armada"></div>
+<div><input type="email" id="f4" required placeholder="Email" aria-label="Email"></div>
+<div class="full"><input type="text" id="f5" required placeholder="WhatsApp" aria-label="WhatsApp"></div>
+<div class="full"><button class="btn" type="submit">Kirim &amp; Jadwalkan</button> <a class="btn sec" href="[LINK_JADWAL]" target="_blank" rel="noopener">Pilih jadwal langsung</a></div>
+</form>
+</div>
+</div></div></section>
+<footer><div class="wrap">© Use Case CRM Logistik · Seluruh data pada demo ini adalah dummy untuk ilustrasi.</div></footer>
+
+<div class="ov" id="ov"><div class="mdl" id="mdl"></div></div>
+<div id="toasts"></div>
+<div id="tour"><div style="display:flex;justify-content:space-between;gap:10px"><b id="tourT"></b><button class="btn sec sm" data-act="tourx">✕ Tutup</button></div>
+<p id="tourD" style="margin:8px 0"></p>
+<div style="display:flex;gap:8px;align-items:center"><button class="btn sec sm" data-act="tourp">← Sebelumnya</button><button class="btn sm" data-act="tourn">Lanjut →</button><span id="tourN" style="margin-left:auto;font-size:13px"></span></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script>
+/* ===== Utilitas dasar ===== */
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var fmt=function(n){return 'Rp '+Math.round(n).toLocaleString('id-ID')};
+var juta=function(n){return 'Rp '+(Math.round(n*10)/10).toLocaleString('id-ID')+' jt'};
+var clone=function(o){return JSON.parse(JSON.stringify(o))};
+var sum=function(a,f){return a.reduce(function(s,x){return s+f(x)},0)};
+
+/* ===== Data dummy terpusat ===== */
+function genFleet(){
+  var T=[['Wingbox',5],['CDD',3],['Fuso',2],['Trailer 40ft',2],['Reefer',1]],out=[],n=0;
+  var dr=['Budi','Agus','Dedi','Eko','Joko','Hadi','Rudi','Yanto','Slamet','Wawan','Tono','Bayu','Fajar'];
+  T.forEach(function(t){for(var i=0;i<t[1];i++){
+    n++;var days=[];
+    for(var d=0;d<14;d++){var v=(n*7+d*5+i*3)%13;days.push(v<5?'f':v<8?'t':v<10?'s':v<11?'b':v<12?'f':'m');}
+    if(t[0]==='Wingbox'){for(var k=2;k<=4;k++){days[k]=i<4?'f':'t';}}
+    out.push({id:'LOG-'+(100+n),type:t[0],drv:dr[n-1],src:(n%5===0?'Vendor':'Own'),days:days,doc:(n===3?'STNK berakhir 12 hari':n===7?'KIR berakhir 25 hari':'')});
+  }});
+  return out;
+}
+function genProspects(){
+  var sg=['FMCG','Otomotif','E-commerce','Ekspor','UMKM'],rg=['Jabodetabek','Jawa Timur','Jawa Tengah','Sumatra Utara'],o=[];
+  for(var i=0;i<24;i++){o.push({id:i,name:'Prospek '+sg[i%5]+' '+(i+1),seg:sg[i%5],reg:rg[(i*3)%4],fleet:5+(i*7)%60,vol:2+(i*5)%30});}
+  return o;
+}
+var DEMO_DATA={
+  company:{name:'Logistik CRM Use Case',hq:'Jakarta',branches:['Surabaya','Semarang','Medan'],own:120,vendor:40,wh:5000},
+  accounts:[
+    {id:'A1',name:'PT Sinar Pangan',seg:'FMCG',pic:'Rina Wijaya',vol:48,rev:1850,volS:80,otif:88,claims:1,nps:40,pay:85,ctr:70,ctrDays:55,renew:'-',tier:'Silver',cs:{Trucking:1,Ocean:0,Air:0,Warehouse:0,Customs:0,LastMile:1}},
+    {id:'A2',name:'PT Mitra Otoparts',seg:'Otomotif',pic:'Hendra S.',vol:30,rev:1240,volS:75,otif:92,claims:0,nps:55,pay:90,ctr:85,ctrDays:28,renew:'-',tier:'Silver',cs:{Trucking:1,Ocean:1,Air:0,Warehouse:1,Customs:0,LastMile:0}},
+    {id:'A3',name:'CV Tokoku Online',seg:'E-commerce',pic:'Maya P.',vol:90,rev:960,volS:90,otif:84,claims:3,nps:20,pay:70,ctr:60,ctrDays:140,renew:'-',tier:'Bronze',cs:{Trucking:0,Ocean:0,Air:0,Warehouse:1,Customs:0,LastMile:1}},
+    {id:'A4',name:'PT Agro Ekspor Nusantara',seg:'Ekspor',pic:'Dimas R.',vol:14,rev:2100,volS:60,otif:90,claims:1,nps:48,pay:95,ctr:90,ctrDays:200,renew:'-',tier:'Gold',cs:{Trucking:1,Ocean:1,Air:1,Warehouse:0,Customs:1,LastMile:0}},
+    {id:'A5',name:'UMKM Seller Hub',seg:'UMKM',pic:'Komunitas',vol:220,rev:180,volS:70,otif:86,claims:0,nps:35,pay:80,ctr:50,ctrDays:300,renew:'-',tier:'Bronze',cs:{Trucking:0,Ocean:0,Air:0,Warehouse:0,Customs:0,LastMile:1}}
+  ],
+  stages:['Lead','Qualified','RFQ','Rate Requested','Quoted','Negotiation','Won','Lost'],
+  rfqs:[
+    {id:'RFQ-101',cust:'PT Mitra Otoparts',lane:'Cikarang → Semarang',mode:'Trucking',vol:'8 trip/bln CDD',val:210,stage:'Qualified',st:'Baru'},
+    {id:'RFQ-102',cust:'CV Tokoku Online',lane:'Jakarta → Medan',mode:'LCL Ocean',vol:'12 CBM/minggu',val:145,stage:'RFQ',st:'Baru'},
+    {id:'RFQ-103',cust:'PT Agro Ekspor Nusantara',lane:'Surabaya → Singapura',mode:'Ocean FCL',vol:'6 x 20ft/bln',val:520,stage:'Quoted',st:'Menunggu'},
+    {id:'RFQ-104',cust:'UMKM Seller Hub',lane:'Jakarta → Bandung',mode:'Trucking',vol:'40 koli/hari',val:60,stage:'Negotiation',st:'Negosiasi'},
+    {id:'RFQ-105',cust:'PT Mitra Otoparts',lane:'Jakarta → Surabaya',mode:'Air',vol:'800 kg/bln',val:310,stage:'Won',st:'Menang'},
+    {id:'RFQ-106',cust:'CV Tokoku Online',lane:'Semarang → Medan',mode:'Ocean FCL',vol:'2 x 40ft/bln',val:240,stage:'Lost',st:'Kalah harga'}
+  ],
+  rates:[
+    {id:'R1',vendor:'Pelayaran Samudra',lane:'Jakarta → Surabaya',mode:'Ocean 20ft',cur:'IDR',buy:5800000,valid:'2027-01-15',type:'Contract',status:'Aktif'},
+    {id:'R2',vendor:'Trucking Mitra Jaya',lane:'Jakarta → Surabaya',mode:'Wingbox',cur:'IDR',buy:7400000,valid:'2026-12-31',type:'Spot',status:'Aktif'},
+    {id:'R3',vendor:'Air Cargo Nusa',lane:'Jakarta → Medan',mode:'Air per kg',cur:'USD',buy:2.1,valid:'2026-12-20',type:'Spot',status:'Segera habis'},
+    {id:'R4',vendor:'Pelayaran Samudra',lane:'Surabaya → Singapura',mode:'Ocean 20ft',cur:'USD',buy:380,valid:'2027-03-31',type:'Contract',status:'Aktif'},
+    {id:'R5',vendor:'Trucking Bahari',lane:'Jakarta → Semarang',mode:'CDD',cur:'IDR',buy:3900000,valid:'2026-12-18',type:'Spot',status:'Kedaluwarsa'}
+  ],
+  lanes:[
+    {lane:'Jakarta → Surabaya',buy:7400000,sell:8800000},{lane:'Jakarta → Semarang',buy:3900000,sell:4300000},
+    {lane:'Jakarta → Medan',buy:21000000,sell:23500000},{lane:'Surabaya → Jakarta',buy:6800000,sell:7100000},
+    {lane:'Jakarta → Bandung',buy:2200000,sell:2350000},{lane:'Semarang → Surabaya',buy:3100000,sell:3250000},
+    {lane:'Cikarang → Semarang',buy:4100000,sell:5100000},{lane:'Surabaya → Denpasar',buy:5200000,sell:5420000}
+  ],
+  fleet:genFleet(),
+  prospects:genProspects(),
+  returning:[
+    {unit:'LOG-101',type:'Wingbox',from:'Surabaya',to:'Jakarta',eta:'Besok 06:00',done:false},
+    {unit:'LOG-106',type:'CDD',from:'Semarang',to:'Jakarta',eta:'Besok 14:00',done:false},
+    {unit:'LOG-109',type:'Fuso',from:'Medan',to:'Jakarta',eta:'Lusa 09:00',done:false}
+  ],
+  backProspects:[
+    {cust:'PT Mitra Otoparts',lane:'Surabaya → Jakarta',vol:'6 trip',fit:92},
+    {cust:'PT Sinar Pangan',lane:'Surabaya → Jakarta',vol:'4 trip',fit:85},
+    {cust:'CV Tokoku Online',lane:'Semarang → Jakarta',vol:'10 koli besar',fit:70},
+    {cust:'PT Agro Ekspor Nusantara',lane:'Medan → Jakarta',vol:'3 trip',fit:78}
+  ],
+  shipments:[
+    {id:'LOG-2041',cust:'PT Sinar Pangan',lane:'Jakarta → Surabaya',st:'Dalam perjalanan',eta:'Hari ini 21:30',drv:'Budi',unit:'B 9123 XY',prog:45,delay:0},
+    {id:'LOG-2038',cust:'PT Mitra Otoparts',lane:'Cikarang → Semarang',st:'Terkirim',eta:'Kemarin 16:10',drv:'Agus',unit:'B 9411 KD',prog:100,delay:0},
+    {id:'LOG-2050',cust:'CV Tokoku Online',lane:'Jakarta → Bandung',st:'Gagal kirim',eta:'Hari ini 15:00',drv:'Dedi',unit:'B 9055 TR',prog:85,delay:0},
+    {id:'LOG-2055',cust:'PT Agro Ekspor Nusantara',lane:'Surabaya → Tanjung Perak',st:'Menunggu bongkar',eta:'Hari ini 18:00',drv:'Eko',unit:'L 8821 AB',prog:95,delay:0}
+  ],
+  inbox:[
+    {id:1,cust:'PT Sinar Pangan',ch:'WhatsApp',sla:25,ag:'Sari',st:'Open',msgs:[{f:'c',t:'Halo, kiriman LOG-2041 sudah sampai mana ya?'}]},
+    {id:2,cust:'PT Mitra Otoparts',ch:'Email',sla:90,ag:'Rudi',st:'Open',msgs:[{f:'c',t:'Surat jalan untuk LOG-2038 belum kami terima.'}]},
+    {id:3,cust:'CV Tokoku Online',ch:'Instagram',sla:12,ag:'Dewi',st:'Open',msgs:[{f:'c',t:'Paket pelanggan saya kemarin sampai dalam kondisi penyok.'}]},
+    {id:4,cust:'PT Agro Ekspor Nusantara',ch:'Telepon',sla:60,ag:'Sari',st:'Open',msgs:[{f:'c',t:'Minta update dokumen ekspor LOG-2055.'}]},
+    {id:5,cust:'UMKM Seller Hub',ch:'Portal',sla:120,ag:'Dewi',st:'Open',msgs:[{f:'c',t:'Bagaimana cara hitung poin loyalty?'}]},
+    {id:6,cust:'Driver Budi (Driver App)',ch:'Driver App',sla:40,ag:'Rudi',st:'Open',msgs:[{f:'c',t:'Antrean bongkar di gudang tujuan, sudah 2 jam.'}]}
+  ],
+  incoming:[
+    {cust:'PT Sinar Pangan',ch:'WhatsApp',t:'Tolong cek LOG-2041, katanya telat?'},
+    {cust:'CV Tokoku Online',ch:'Web',t:'Tarif Jakarta - Medan per kg berapa?'},
+    {cust:'PT Mitra Otoparts',ch:'Email',t:'Mohon invoice LOG-2038 dikirim ulang.'}
+  ],
+  cases:[
+    {id:'CS-301',cust:'PT Sinar Pangan',type:'WISMO',prio:'Normal',st:'Open',ag:'Sari'},
+    {id:'CS-302',cust:'CV Tokoku Online',type:'Klaim',prio:'Tinggi',st:'Investigasi',ag:'Dewi'},
+    {id:'CS-303',cust:'PT Mitra Otoparts',type:'Dokumen',prio:'Normal',st:'Open',ag:'Rudi'},
+    {id:'CS-304',cust:'PT Agro Ekspor Nusantara',type:'Keterlambatan',prio:'Tinggi',st:'Eskalasi',ag:'Sari'}
+  ],
+  exceptions:[
+    {id:'E1',type:'Keterlambatan',ship:'LOG-2041',desc:'GPS: estimasi tiba mundur 3 jam (macet tol)',done:false},
+    {id:'E2',type:'Off-route',ship:'LOG-2055',desc:'Unit keluar rute 4,2 km dari jalur rencana',done:false},
+    {id:'E3',type:'Suhu reefer',ship:'LOG-2060',desc:'Suhu 9°C, batas maksimum 5°C',done:false},
+    {id:'E4',type:'Gagal kirim',ship:'LOG-2050',desc:'Penerima tutup, pengiriman ditunda',done:false},
+    {id:'E5',type:'Tunggu bongkar',ship:'LOG-2055',desc:'Antrean bongkar > 90 menit',done:false}
+  ],
+  claimStages:['Submit','Verifikasi','Investigasi','Keputusan','Settlement'],
+  claims:[
+    {id:'CL-01',cust:'CV Tokoku Online',job:'LOG-2050',desc:'3 koli penyok',amt:4.5,stage:'Investigasi'},
+    {id:'CL-02',cust:'PT Mitra Otoparts',job:'LOG-2020',desc:'Pallet basah',amt:12,stage:'Keputusan'},
+    {id:'CL-03',cust:'PT Agro Ekspor Nusantara',job:'LOG-2011',desc:'Selisih jumlah 2 karton',amt:3,stage:'Settlement'}
+  ],
+  docs:[
+    {id:'D1',job:'LOG-2038',type:'ePOD',st:'Ditandatangani',cust:'PT Mitra Otoparts'},
+    {id:'D2',job:'LOG-2041',type:'Surat Jalan',st:'Terbit',cust:'PT Sinar Pangan'},
+    {id:'D3',job:'LOG-2055',type:'Packing List',st:'Terbit',cust:'PT Agro Ekspor Nusantara'},
+    {id:'D4',job:'LOG-2050',type:'Foto Kerusakan',st:'Diunggah',cust:'CV Tokoku Online'}
+  ],
+  agents:[
+    {n:'Sari',skill:'Key Account',load:4,sh:'Pagi'},{n:'Rudi',skill:'Dokumen',load:2,sh:'Pagi'},
+    {n:'Dewi',skill:'Klaim',load:6,sh:'Siang'},{n:'Anto',skill:'Umum',load:1,sh:'Siang'}
+  ],
+  sla:[
+    {rule:'Respons pertama WhatsApp',min:15,esc:true},{rule:'Respons pertama Email',min:120,esc:true},
+    {rule:'Penyelesaian klaim (hari kerja)',min:7,esc:true},{rule:'Tanggapan keterlambatan proaktif',min:30,esc:false}
+  ],
+  reviews:[
+    {id:1,src:'Google Maps',star:5,t:'Pengiriman cepat dan driver sopan.',rep:false},
+    {id:2,src:'Marketplace',star:2,t:'Barang rusak saat sampai, belum ada kabar.',rep:false},
+    {id:3,src:'App Store',star:4,t:'Aplikasi tracking membantu sekali.',rep:false},
+    {id:4,src:'Google Maps',star:1,t:'Kiriman telat dua hari dan CS sulit dihubungi.',rep:false}
+  ],
+  surveys:[{c:'PT Mitra Otoparts',s:9},{c:'PT Agro Ekspor Nusantara',s:8},{c:'CV Tokoku Online',s:6},{c:'PT Sinar Pangan',s:9}],
+  segs:[
+    {n:'FMCG Jawa',rules:[{f:'seg',o:'=',v:'FMCG'},{f:'reg',o:'=',v:'Jawa Timur'}],op:'AND'},
+    {n:'Volume tinggi',rules:[{f:'vol',o:'>',v:'20'},{f:'fleet',o:'>',v:'30'}],op:'OR'}
+  ],
+  abm:[
+    {id:'A1',name:'PT Sinar Pangan',vert:'FMCG',fit:92,eng:78,com:['Logistics Mgr','Procurement','Finance'],ct:'Studi kasus kapasitas Lebaran',sent:false},
+    {id:'A2',name:'PT Mitra Otoparts',vert:'Otomotif',fit:85,eng:60,com:['Supply Chain','Plant Mgr'],ct:'Whitepaper JIT & milk run',sent:false},
+    {id:'A4',name:'PT Agro Ekspor Nusantara',vert:'Ekspor',fit:80,eng:66,com:['Export Mgr','Finance'],ct:'Webinar regulasi ekspor',sent:false}
+  ],
+  templates:[
+    {n:'Kapasitas Lebaran',s:'Amankan kapasitas armada Lebaran Anda',b:'Halo {nama}, slot armada Lebaran mulai terisi. Booking lebih awal untuk lane prioritas Anda.'},
+    {n:'Backhaul SBY → JKT',s:'Tarif khusus rute Surabaya → Jakarta',b:'Halo {nama}, ada kapasitas pulang Surabaya → Jakarta dengan tarif khusus minggu ini.'},
+    {n:'Webinar regulasi ekspor',s:'Webinar: regulasi ekspor terbaru',b:'Halo {nama}, ikuti webinar regulasi ekspor bersama tim kepabeanan kami.'}
+  ],
+  campaigns:[
+    {id:'C1',n:'Lebaran Capacity Q1',ch:'Email',seg:'FMCG Jawa',sent:420,open:210,click:64,lead:9},
+    {id:'C2',n:'Webinar Regulasi Ekspor',ch:'WhatsApp',seg:'Ekspor',sent:150,open:120,click:40,lead:6}
+  ],
+  events:[
+    {id:'EV1',n:'Webinar Regulasi Ekspor',d:12,reg:48,att:31,rev:85},
+    {id:'EV2',n:'Customer Gathering Surabaya',d:24,reg:35,att:0,rev:0}
+  ],
+  journeys:[
+    {n:'Onboarding akun korporat',nodes:[{id:'a',t:'trigger',l:'Akun baru dibuat',x:10,y:20},{id:'b',t:'action',l:'Kirim welcome pack',x:200,y:20},{id:'c',t:'condition',l:'RFQ pertama dalam 14 hari?',x:390,y:20},{id:'d',t:'action',l:'Tugas ke AM: follow-up',x:390,y:150}],edges:[['a','b'],['b','c'],['c','d']]},
+    {n:'Win-back akun tidak aktif',nodes:[{id:'a',t:'trigger',l:'Volume turun 30% (90 hr)',x:10,y:20},{id:'b',t:'condition',l:'Ada klaim terbuka?',x:200,y:20},{id:'c',t:'action',l:'Tawarkan rebate khusus',x:390,y:20},{id:'d',t:'action',l:'Jadwalkan QBR',x:390,y:150}],edges:[['a','b'],['b','c'],['c','d']]},
+    {n:'Upsell freight → gudang',nodes:[{id:'a',t:'trigger',l:'Volume freight naik 3 bln',x:10,y:20},{id:'b',t:'condition',l:'Belum pakai gudang?',x:200,y:20},{id:'c',t:'action',l:'Kirim penawaran warehouse',x:390,y:20},{id:'d',t:'action',l:'Buat opportunity',x:580,y:20}],edges:[['a','b'],['b','c'],['c','d']]}
+  ],
+  umkm:[
+    {id:'U1',n:'Warung Berkah',pts:180,tier:'Member',hist:['Kirim 5 paket +50']},
+    {id:'U2',n:'Toko Batik Sari',pts:620,tier:'Silver',hist:['Kirim 12 paket +120']},
+    {id:'U3',n:'Kopi Nusantara Store',pts:1450,tier:'Gold',hist:['Kirim 30 paket +300']}
+  ],
+  attr:[
+    {ch:'Email',spend:20,lead:30,opp:9,won:3,rev:420},{ch:'WhatsApp',spend:12,lead:22,opp:8,won:4,rev:380},
+    {ch:'Event',spend:45,lead:18,opp:7,won:3,rev:560},{ch:'Organik / Referral',spend:5,lead:14,opp:6,won:3,rev:300}
+  ]
+};
+
+/* ===== State aplikasi ===== */
+var S={},CHT=[],AFTER=[],TM=[],R={},ACT={},CHG={},INP={},tourI=-1;
+function initState(){S={mod:'sales',menu:'dash',persona:'Sales',d:clone(DEMO_DATA),sort:{},inb:0,ship:0,defl:0,
+  util:{b:48,a:48,rev:0},bk:null,bkf:{type:'Wingbox',q:4,day:2,dur:2},ff:{type:'all',st:'all'},audit:[],quotes:[],
+  cpq:null,seg:clone(DEMO_DATA.segs[0]),ji:0,cmp:{step:1,ch:'Email',seg:'FMCG Jawa',tpl:0,body:'',sent:false},
+  hc:0,rrLog:[],rrMode:'Skill',tab:{},qa:null,frt:false,portal:'',rated:false,sync:0,hold:0,holdCells:[],cap:{wh:false,pal:200}};}
+initState();
+
+var MENUS={
+  sales:[['dash','Dashboard'],['leads','Leads & RFQ'],['accounts','Accounts & Contacts'],['opps','Opportunities'],['rates','Rate Management'],['cpq','CPQ Freight'],['buysell','Buy vs Sell & Cost per Trip'],['capacity','Capacity & Fleet Booking'],['backhaul','Backhaul Matcher'],['contracts','Contracts & SLA'],['reports','Reports']],
+  service:[['dash','Dashboard'],['inbox','Omnichannel Inbox'],['cases','Cases'],['ship360','Shipment 360°'],['exceptions','Proactive Exception Alerts'],['claims','Claims Management'],['pod','POD & Documents'],['rr','Round Robin & Assignment'],['wfm','WFM Dashboard'],['portal','Customer Portal'],['sla','SLA & Escalation'],['reputation','Reputation (Review)'],['survey','Survey / NPS']],
+  marketing:[['dash','Dashboard'],['segments','Segments'],['abm','ABM Target Accounts'],['campaigns','Campaigns'],['events','Event Management'],['journey','Journey Builder'],['health','Account Health & Churn Alert'],['qbr','QBR Generator'],['cross','Cross-sell'],['loyalty','Loyalty Program'],['attr','Attribution & ROI']]
+};
+var MODN={sales:'Sales',service:'Service',marketing:'Marketing'};
+var FLOW={
+  sales:[['Lead','leads'],['RFQ','leads'],['Rate','rates'],['Quotation','cpq'],['Booking kapasitas','capacity'],['Kontrak & SLA','contracts']],
+  service:[['Inbox','inbox'],['Case','cases'],['Shipment 360','ship360'],['Eksepsi proaktif','exceptions'],['Klaim','claims'],['Survey / NPS','survey']],
+  marketing:[['Segmen','segments'],['Kampanye','campaigns'],['Lead ke Sales','abm'],['Health score','health'],['Retensi / QBR','qbr'],['Loyalty','loyalty']]
+};
+var PERS={'Sales':['sales','dash',['leads','opps','cpq']],'Account Manager':['sales','accounts',['accounts','contracts','backhaul']],'Pricing':['sales','rates',['rates','cpq','buysell']],'Fleet Dispatcher':['sales','capacity',['capacity','backhaul']],'CS Agent':['service','inbox',['inbox','cases','ship360','claims']],'Marketing':['marketing','dash',['segments','campaigns','health','loyalty']]};
+var INTEG=['TMS','WMS','GPS','Fleet Telematics','ERP','Accounting','Carrier Rate Portal','ePOD','Customer Portal','Omnichannel','Marketplace','Payment','Google Business','BI'];
+
+/* ===== Helper UI ===== */
+function bd(t,c){return '<span class="bd '+c+'">'+t+'</span>'}
+function mc(m){return m>=15?'gr':m>=8?'yl':'rd'}
+function hc(s){return s>=75?'gr':s>=60?'yl':'rd'}
+function btn(l,a,x,y,c){return '<button class="btn '+(c||'')+'" data-act="'+a+'"'+(x!==undefined?' data-a="'+x+'"':'')+(y!==undefined?' data-b="'+y+'"':'')+'>'+l+'</button>'}
+function kp(arr){return '<div class="kpis">'+arr.map(function(k){return '<div class="kpi"><small>'+k[0]+'</small><b>'+k[1]+'</b><span style="color:'+(k[3]||'var(--gr)')+'">'+(k[2]||'')+'</span></div>'}).join('')+'</div>'}
+function sel(id,opts,val,ch){return '<select id="'+id+'"'+(ch?' data-ch="'+ch+'"':'')+'>'+opts.map(function(o){return '<option'+(String(o)===String(val)?' selected':'')+'>'+o+'</option>'}).join('')+'</select>'}
+function tbl(id,cols,rows){
+  var so=S.sort[id];
+  if(so){rows=rows.slice().sort(function(a,b){var x=a[so.k],y=b[so.k];return (x>y?1:x<y?-1:0)*so.d});}
+  return '<div class="tw"><table><thead><tr>'+cols.map(function(c){return '<th data-act="sort" data-a="'+id+'" data-b="'+c.k+'">'+c.l+(so&&so.k===c.k?(so.d>0?' ▲':' ▼'):'')+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+cols.map(function(c){return '<td>'+(c.f?c.f(r):r[c.k])+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
+}
+function ch(id,type,labels,sets,opt){
+  AFTER.push(function(){
+    var el=document.getElementById(id);if(!el||typeof Chart==='undefined')return;
+    CHT.push(new Chart(el,{type:type,data:{labels:labels,datasets:sets},options:Object.assign({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:sets.length>1||type==='doughnut'}}},opt||{})}));
+  });
+  return '<div class="chw"><canvas id="'+id+'"></canvas></div>';
+}
+function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').appendChild(t);setTimeout(function(){t.remove()},3200);}
+function modal(html){$('#mdl').innerHTML=html+'<p style="text-align:right;margin-top:14px"><button class="btn sec" data-act="mclose">Tutup</button></p>';$('#ov').classList.add('on');}
+function kb(name,stages,items,card){
+  return '<div class="kb">'+stages.map(function(s){
+    var its=items.filter(function(i){return i.stage===s});
+    return '<div class="kcol" data-kb="'+name+'" data-stage="'+s+'"><h5>'+s+' <span>'+its.length+'</span></h5>'+its.map(function(i){return '<div class="kcard" draggable="true" data-kb="'+name+'" data-id="'+i.id+'">'+card(i)+'</div>'}).join('')+'</div>';
+  }).join('')+'</div>';
+}
+function acc(id){return S.d.accounts.filter(function(a){return a.id===id})[0]}
+function health(a){return Math.round(a.volS*0.2+a.otif*0.25+Math.max(0,100-a.claims*12)*0.15+(a.nps+100)/2*0.2+a.pay*0.1+a.ctr*0.1)}
+function nps(){var s=S.d.surveys,p=s.filter(function(x){return x.s>=9}).length,d=s.filter(function(x){return x.s<=6}).length;return Math.round((p-d)/s.length*100)}
+function addAudit(t){S.audit.unshift({t:t,at:new Date().toLocaleTimeString('id-ID')});}
+function dayLbl(i){var d=16+i;return d>31?(d-31)+' Jan':d+' Des'}
+
+/* ===== Render inti ===== */
+function render(){
+  CHT.forEach(function(c){c.destroy()});CHT=[];AFTER=[];TM.forEach(function(t){clearInterval(t);clearTimeout(t)});TM=[];
+  var fn=R[S.mod+'.'+S.menu];
+  var lbl=MENUS[S.mod].filter(function(m){return m[0]===S.menu})[0][1];
+  $('#main').innerHTML='<h3 class="mt">'+MODN[S.mod]+' › '+lbl+'</h3>'+fn();
+  AFTER.forEach(function(f){f()});
+  var rec=PERS[S.persona][2],pm=PERS[S.persona][0];
+  $('#side').innerHTML='<div class="br">CRM Logistik<i> ●</i></div>'+MENUS[S.mod].map(function(m){
+    return '<button data-act="menu" data-a="'+m[0]+'" class="'+(m[0]===S.menu?'on ':'')+(pm===S.mod&&rec.indexOf(m[0])>-1?'rec':'')+'">'+m[1]+'</button>';
+  }).join('');
+  $$('#modSw button').forEach(function(b){b.classList.toggle('on',b.dataset.a===S.mod)});
+  $('#stepper').innerHTML=FLOW[S.mod].map(function(f,i){return '<button class="'+(f[1]===S.menu?'on':'')+'" data-act="menu" data-a="'+f[1]+'">'+(i+1)+'. '+f[0]+'</button>'}).join('');
+}
+function go(mod,menu){S.mod=mod;S.menu=menu;render();}
+
+/* ===== SALES ===== */
+R['sales.dash']=function(){
+  var d=S.d,pipe=sum(d.rfqs.filter(function(r){return r.stage!=='Won'&&r.stage!=='Lost'}),function(r){return r.val});
+  var free=0,tot=0;d.fleet.forEach(function(u){u.days.forEach(function(c){tot++;if(c==='f')free++;})});
+  return kp([['Pipeline aktif',juta(pipe),'+12% vs bulan lalu'],['Win rate','38%','+3 pt'],['Margin rata-rata','13,8%','-0,4 pt','var(--yl)'],['Utilisasi armada',S.util.a+'%','target 70%','var(--mu)'],['Slot armada bebas',Math.round(free/tot*100)+'%','14 hari ke depan','var(--mu)']])+
+  '<div class="grid2"><div class="card"><h4>Nilai pipeline per tahap (jt)</h4>'+ch('c1','bar',d.stages,[{label:'jt',data:d.stages.map(function(s){return sum(d.rfqs.filter(function(r){return r.stage===s}),function(r){return r.val})}),backgroundColor:'#2E8B8B'}])+'</div>'+
+  '<div class="card"><h4>Margin per lane (%)</h4>'+ch('c2','bar',d.lanes.map(function(l){return l.lane.split(' → ')[0].slice(0,4)+'→'+l.lane.split(' → ')[1].slice(0,4)}),[{label:'%',data:d.lanes.map(function(l){return Math.round((l.sell-l.buy)/l.sell*1000)/10}),backgroundColor:'#C9933A'}])+'</div></div>';
+};
+R['sales.leads']=function(){
+  var rows=S.d.rfqs;
+  return '<div class="row">'+btn('+ RFQ Baru','rfqnew')+'<span class="note">Klik judul kolom untuk mengurutkan.</span></div>'+
+  tbl('rfq',[{k:'id',l:'No. RFQ'},{k:'cust',l:'Pelanggan'},{k:'lane',l:'Lane'},{k:'mode',l:'Moda'},{k:'vol',l:'Volume'},{k:'stage',l:'Tahap',f:function(r){return bd(r.stage,r.stage==='Won'?'gr':r.stage==='Lost'?'rd':'bl')}},{k:'_',l:'Aksi',f:function(r){return btn('Kualifikasi','qual',r.id,undefined,'sm sec')}}],rows)+
+  '<div class="pad"><h4>Checklist kualifikasi RFQ</h4>'+['Lane & moda jelas','Volume & frekuensi terkonfirmasi','Jenis barang & dimensi tersedia','Tanggal kirim target ada','Pengambil keputusan teridentifikasi'].map(function(c,i){return '<label style="display:block;color:var(--tx);font-size:14px"><input type="checkbox" data-ch="chk"> '+c+'</label>'}).join('')+'<p class="note" id="chkR">Centang semua poin untuk menandai RFQ siap dikuotasi.</p></div>';
+};
+ACT.qual=function(id){var r=S.d.rfqs.filter(function(x){return x.id===id})[0];if(r.stage==='Lead'||r.stage==='RFQ'){r.stage='Qualified';}r.st='Terkualifikasi';toast(id+' dikualifikasi');render();};
+ACT.rfqnew=function(){modal('<h3>RFQ Baru</h3><div class="form"><div><label>Pelanggan</label><select id="n1">'+S.d.accounts.map(function(a){return '<option>'+a.name+'</option>'}).join('')+'</select></div><div><label>Lane</label><input type="text" id="n2" value="Jakarta → Surabaya"></div><div><label>Moda</label><select id="n3"><option>Trucking</option><option>Ocean FCL</option><option>Air</option></select></div><div><label>Volume</label><input type="text" id="n4" value="10 trip/bln"></div></div><p>'+btn('Simpan','rfqsave')+'</p>');};
+ACT.rfqsave=function(){var n=S.d.rfqs.length+101;S.d.rfqs.push({id:'RFQ-'+n,cust:$('#n1').value,lane:$('#n2').value,mode:$('#n3').value,vol:$('#n4').value,val:100,stage:'Lead',st:'Baru'});$('#ov').classList.remove('on');toast('RFQ-'+n+' dibuat');render();};
+CHG.chk=function(){var all=$$('[data-ch=chk]').every(function(c){return c.checked});$('#chkR').innerHTML=all?'<b style="color:var(--gr)">✔ RFQ siap dikuotasi.</b>':'Centang semua poin untuk menandai RFQ siap dikuotasi.';};
+
+R['sales.accounts']=function(){
+  return tbl('acc',[{k:'name',l:'Akun'},{k:'seg',l:'Segmen'},{k:'pic',l:'PIC'},{k:'vol',l:'Volume/bln'},{k:'rev',l:'Revenue (jt)'},{k:'_',l:'Detail',f:function(a){return btn('Buka','accopen',a.id,undefined,'sm sec')}}],S.d.accounts);
+};
+ACT.accopen=function(id){var a=acc(id);modal('<h3>'+a.name+'</h3><p>'+bd(a.seg,'bl')+' '+bd('Tier '+a.tier,'or')+' '+bd('Health '+health(a),hc(health(a)))+'</p><p>Kontak utama: <b>'+a.pic+'</b> · Volume '+a.vol+'/bln · Revenue '+juta(a.rev)+'</p><p class="note">Aktivitas terakhir: QBR bulan lalu, 2 RFQ terbuka, 1 klaim ditangani.</p>');};
+
+R['sales.opps']=function(){
+  return '<p class="note">Seret kartu antar tahap.</p>'+kb('opp',S.d.stages,S.d.rfqs,function(r){return '<b>'+r.cust+'</b><br>'+r.lane+'<br>'+bd(juta(r.val),'gy')});
+};
+R['sales.rates']=function(){
+  var f=S.tab.rt||'Semua',rows=S.d.rates.filter(function(r){return f==='Semua'||r.type===f});
+  return '<div class="row"><div><label>Tipe rate</label>'+sel('rtf',['Semua','Contract','Spot'],f,'rtf')+'</div>'+btn('Minta 3 Rate Vendor','rr3')+'</div><div id="rrBox"></div>'+
+  tbl('rate',[{k:'vendor',l:'Vendor'},{k:'lane',l:'Lane'},{k:'mode',l:'Moda'},{k:'cur',l:'Mata uang'},{k:'buy',l:'Buy rate',f:function(r){return r.cur==='USD'?'USD '+r.buy:fmt(r.buy)}},{k:'valid',l:'Berlaku s/d'},{k:'type',l:'Tipe',f:function(r){return bd(r.type,r.type==='Contract'?'bl':'or')}},{k:'status',l:'Status',f:function(r){return bd(r.status,r.status==='Aktif'?'gr':r.status==='Segera habis'?'yl':'rd')}}],rows)+'<p class="note">Contract = tarif tetap sepanjang periode kontrak. Spot = tarif harian yang cepat berubah dan perlu dicek masa berlakunya.</p>';
+};
+CHG.rtf=function(t){S.tab.rt=t.value;render();};
+ACT.rr3=function(){
+  var box=$('#rrBox');if(!box){return;}
+  var v=['Trucking Mitra Jaya','Trucking Bahari','Trans Sumber Makmur'],vals=[7400000,7150000,7600000],i=0;
+  box.innerHTML='<div class="pad"><b>Mengirim permintaan rate ke 3 vendor…</b><div class="bar"><i id="rrb" style="width:0"></i></div><div id="rrl" class="note"></div></div>';
+  var t=setInterval(function(){
+    $('#rrl').innerHTML+=v[i]+' ✔ membalas '+fmt(vals[i])+'<br>';i++;$('#rrb').style.width=(i/3*100)+'%';
+    if(i>=3){clearInterval(t);
+      var best=Math.min.apply(null,vals);S.rr=vals;S.d.rfqs.forEach(function(r){if(r.id==='RFQ-107')r.stage='Rate Requested';});
+      box.innerHTML='<div class="pad"><h4>Perbandingan 3 vendor (Jakarta → Surabaya, Wingbox)</h4>'+tbl('rrc',[{k:'v',l:'Vendor'},{k:'p',l:'Rate',f:function(r){return fmt(r.p)}},{k:'x',l:'Catatan',f:function(r){return r.p===best?bd('Termurah','gr'):bd('Referensi','gy')}}],v.map(function(n,k){return {v:n,p:vals[k]}}))+'</div>';
+      toast('3 rate vendor diterima');}
+  },700);TM.push(t);
+};
+
+/* CPQ */
+var KM={'Jakarta → Surabaya':790,'Jakarta → Semarang':450,'Jakarta → Medan':2000,'Jakarta → Bandung':150};
+var UNITR={Wingbox:9400,CDD:6500,Fuso:7800,'Ocean 20ft':0,'Air (kg)':0};
+function cpqCalc(){
+  var g=function(i){var e=$('#'+i);return e?e.value:''};
+  var lane=g('q-lane')||'Jakarta → Surabaya',mode=g('q-mode')||'Trucking',unit=g('q-unit')||'Wingbox',w=+g('q-w')||12000,L=+g('q-l')||120,W=+g('q-wd')||100,H=+g('q-h')||120,pcs=+g('q-pcs')||20,trips=+g('q-trips')||20;
+  var cbm=L*W*H*pcs/1000000,chg,note;
+  if(mode==='Air'){var vol=L*W*H*pcs/6000;chg=Math.max(w,vol);note='Air: aktual '+w+' kg vs volumetrik '+Math.round(vol)+' kg (÷6000) → '+Math.round(chg)+' kg';}
+  else{chg=Math.max(w/1000,cbm);note='Darat/LCL: '+(w/1000).toFixed(1)+' ton vs '+cbm.toFixed(1)+' CBM → dikenakan '+chg.toFixed(1)+' '+(w/1000>=cbm?'ton':'CBM');}
+  var base=mode==='Trucking'?(KM[lane]||800)*(UNITR[unit]||9400):mode==='Ocean'?6200000:Math.round(chg)*9500;
+  var sc=0;$$('[data-sc]').forEach(function(c){if(c.checked)sc+=c.dataset.type==='pct'?base*(+c.dataset.v)/100:+c.dataset.v;});
+  return {lane:lane,mode:mode,unit:unit,trips:trips,base:base,sc:sc,chg:chg,note:note};
+}
+R['sales.cpq']=function(){
+  var c=S.cpq||{},o=[['Termurah',0.93,9,'3 hari'],['Tercepat',1.12,18,'1 hari'],['Best Value',1,12,'2 hari']];
+  var sel2=S.qa!==null?S.qa:2;
+  return '<div class="pad"><div class="row">'+
+  '<div><label>Lane</label>'+sel('q-lane',Object.keys(KM),'Jakarta → Surabaya','cpq')+'</div>'+
+  '<div><label>Moda</label>'+sel('q-mode',['Trucking','Ocean','Air'],'Trucking','cpq')+'</div>'+
+  '<div><label>Unit</label>'+sel('q-unit',['Wingbox','CDD','Fuso','Ocean 20ft','Air (kg)'],'Wingbox','cpq')+'</div>'+
+  '<div><label>Berat (kg)</label><input type="number" id="q-w" value="12000" style="width:90px" data-in="cpq"></div>'+
+  '<div><label>P×L×T (cm)</label><input type="number" id="q-l" value="120" style="width:60px" data-in="cpq"><input type="number" id="q-wd" value="100" style="width:60px" data-in="cpq"><input type="number" id="q-h" value="120" style="width:60px" data-in="cpq"></div>'+
+  '<div><label>Koli</label><input type="number" id="q-pcs" value="20" style="width:70px" data-in="cpq"></div>'+
+  '<div><label>Trip/bln</label><input type="number" id="q-trips" value="20" style="width:70px" data-in="cpq"></div>'+
+  '<div><label>Expiry buy rate</label><input type="date" id="q-bx" value="2026-12-31" data-in="cpq"></div>'+
+  '<div><label>Expiry quote</label><input type="date" id="q-qx" value="2027-01-15" data-in="cpq"></div></div>'+
+  '<p class="note" id="q-note"></p><div id="q-exp" class="note"></div>'+
+  '<div><b>Surcharge:</b> '+[['BBM 5%','pct',5],['Tol',  'fix',350000],['Handling','fix',250000],['Asuransi 0,2%','pct',0.2],['Dokumen','fix',150000]].map(function(s,i){return '<label style="display:inline-block;margin-right:12px;color:var(--tx)"><input type="checkbox" data-sc="1" data-type="'+s[1]+'" data-v="'+s[2]+'" data-ch="cpq" '+(i<3?'checked':'')+'> '+s[0]+'</label>'}).join('')+'</div></div>'+
+  '<div class="g3" id="q-opts"></div><div id="q-appr"></div><div class="row">'+btn('Buat Quote Baru','qmake')+btn('Lihat Versi Terakhir','qview','','','sec')+'</div>'+
+  '<div class="note">Versi quote: '+(S.quotes.length?S.quotes.map(function(q){return bd('v'+q.v+' · '+q.opt+' · '+q.m+'%','bl')}).join(' '):'belum ada')+'</div>';
+};
+function cpqUpdate(){
+  var c=S.cpqc=cpqCalc(),o=[['Termurah',0.93,9,'3 hari'],['Tercepat',1.12,18,'1 hari'],['Best Value',1,12,'2 hari']];
+  if(!$('#q-opts'))return;
+  $('#q-note').textContent=c.note;
+  var bx=$('#q-bx').value,qx=$('#q-qx').value;
+  $('#q-exp').innerHTML=qx>bx?'<span style="color:var(--rd)">⚠ Expiry quote ('+qx+') melebihi expiry buy rate ('+bx+'). Quote otomatis dibatasi ke '+bx+'.</span>':'<span style="color:var(--gr)">✔ Expiry quote tidak melebihi buy rate.</span>';
+  S.qExp=qx>bx?bx:qx;
+  S.qo=o.map(function(x,i){var cost=c.base*x[1]+c.sc,sell=cost/(1-x[2]/100);return {n:x[0],cost:cost,sell:sell,m:x[2],lead:x[3]}});
+  if(S.qa===null||S.qa===undefined)S.qa=2;
+  $('#q-opts').innerHTML=S.qo.map(function(x,i){return '<div class="card" style="border:2px solid '+(S.qa===i?'var(--or)':'var(--bd)')+';cursor:pointer" data-act="qpick" data-a="'+i+'"><h4>'+x.n+'</h4><b style="font-size:20px">'+fmt(x.sell)+'</b><small>/trip</small><br>Biaya '+fmt(x.cost)+'<br>Margin '+bd(x.m+'%',mc(x.m))+' · Lead time '+x.lead+'<br><small>Total '+c.trips+' trip: '+fmt(x.sell*c.trips)+'</small></div>'}).join('');
+  var m=S.qo[S.qa].m,ap=S.apr&&S.apr.k===S.qa+':'+S.qExp?S.apr.ok:false;
+  var rule=m>=15?'Auto-approve (≥15%)':m>=8?'Perlu persetujuan Sales Manager (8–14%)':'Perlu persetujuan Direktur + alasan (<8%)';
+  $('#q-appr').innerHTML='<div class="pad"><b>Aturan approval:</b> '+bd(rule,mc(m))+' '+(m>=15||ap?bd('Disetujui','gr'):btn('Ajukan Approval','qappr','','','sm'))+(m<8?'<div><label>Alasan (wajib)</label><textarea id="q-why"></textarea></div>':'')+'</div>';
+}
+CHG.cpq=function(){S.apr=null;cpqUpdate();};INP.cpq=function(){S.apr=null;cpqUpdate();};
+ACT.qpick=function(i){S.qa=+i;S.apr=null;cpqUpdate();};
+ACT.qappr=function(){
+  var m=S.qo[S.qa].m;if(m<8&&!($('#q-why')&&$('#q-why').value.trim())){toast('Isi alasan untuk margin di bawah 8%');return;}
+  var who=m>=8?'Sales Manager':'Direktur';toast('Menunggu '+who+'…');
+  var t=setTimeout(function(){S.apr={k:S.qa+':'+S.qExp,ok:true};toast('Disetujui oleh '+who);addAudit('Approval '+who+' untuk margin '+m+'%');cpqUpdate();},1100);TM.push(t);
+};
+ACT.qmake=function(){
+  if(!S.qo){return;}var m=S.qo[S.qa].m;
+  if(m<15&&!(S.apr&&S.apr.ok)){toast('Quote butuh approval dulu');return;}
+  var v=S.quotes.length+1;S.quotes.push({v:v,opt:S.qo[S.qa].n,m:m,sell:S.qo[S.qa].sell,trips:S.cpqc.trips,lane:S.cpqc.lane,exp:S.qExp});
+  S.d.rfqs.forEach(function(r){if(r.cust==='PT Sinar Pangan')r.stage='Quoted';});
+  toast('Quote v'+v+' dibuat');render();cpqUpdate();
+};
+ACT.qview=function(){
+  var q=S.quotes[S.quotes.length-1];if(!q){toast('Belum ada quote');return;}
+  modal('<div class="quote"><div class="qh"><b>QUOTATION v'+q.v+'</b><span>Logistik CRM Use Case</span></div><p>Kepada: PT Sinar Pangan<br>Lane: '+q.lane+' · Paket: '+q.opt+'</p><table><tr><td>Tarif per trip</td><td>'+fmt(q.sell)+'</td></tr><tr><td>Jumlah trip/bulan</td><td>'+q.trips+'</td></tr><tr><td><b>Total per bulan</b></td><td><b>'+fmt(q.sell*q.trips)+'</b></td></tr><tr><td>Berlaku s/d</td><td>'+q.exp+'</td></tr></table><p class="note">Harga belum termasuk PPN. Dokumen ilustrasi.</p></div><p>'+btn('Kirim Email','qsend','email','','sm')+' '+btn('Kirim WhatsApp','qsend','WhatsApp','','sm')+'</p>');
+};
+ACT.qsend=function(c){toast('Quote dikirim via '+c+' (simulasi)');};
+
+/* Buy vs Sell */
+R['sales.buysell']=function(){
+  var L=S.d.lanes.map(function(l){return Object.assign({m:Math.round((l.sell-l.buy)/l.sell*1000)/10},l)}),low=L.slice().sort(function(a,b){return a.m-b.m}).slice(0,5);
+  return tbl('bs',[{k:'lane',l:'Lane'},{k:'buy',l:'Buy',f:function(r){return fmt(r.buy)}},{k:'sell',l:'Sell',f:function(r){return fmt(r.sell)}},{k:'m',l:'Margin',f:function(r){return bd(r.m+'%',mc(r.m))}}],L)+
+  '<div class="grid2"><div class="pad"><h4>Kalkulator cost per trip</h4><div class="form">'+[['km','Jarak (km)',790],['fuel','Harga BBM/L',13000],['toll','Tol',1200000],['lab','Driver & kru',600000],['park','Parkir/bongkar',150000],['dep','Penyusutan & perawatan',700000],['ins','Asuransi',120000],['sell','Harga jual',7200000]].map(function(f){return '<div><label>'+f[1]+'</label><input type="number" id="tc-'+f[0]+'" value="'+f[2]+'" data-in="tc"></div>'}).join('')+'</div>'+
+  '<label style="margin-top:8px">Diskon: <b id="tc-dv">0%</b></label><input type="range" id="tc-disc" min="0" max="25" value="0" data-in="tc" style="width:100%"><div id="tcOut" style="margin-top:8px"></div></div>'+
+  '<div class="pad"><h4>Armada sendiri vs subcon</h4><div id="own"></div></div></div>'+
+  '<div class="grid2"><div class="card"><h4>Margin per lane (%)</h4>'+ch('c3','bar',L.map(function(l){return l.lane}),[{label:'%',data:L.map(function(l){return l.m}),backgroundColor:L.map(function(l){return l.m>=15?'#1B8A50':l.m>=8?'#D99A00':'#C93C3C'})}],{indexAxis:'y'})+'</div>'+
+  '<div class="pad"><h4>5 lane margin terendah</h4>'+low.map(function(l){return '<p style="margin:4px 0">'+l.lane+' '+bd(l.m+'%',mc(l.m))+'</p>'}).join('')+'<p class="note">Rekomendasi: naikkan sell atau cari subcon lebih murah pada lane merah.</p></div></div>';
+};
+INP.tc=function(){tcUpdate();};
+function tcUpdate(){
+  if(!$('#tcOut'))return;var v=function(k){return +$('#tc-'+k).value||0};
+  var cost=v('fuel')*v('km')/3.5+v('toll')+v('lab')+v('park')+v('dep')+v('ins'),d=v('disc'),sell=v('sell')*(1-d/100),m=(sell-cost)/sell*100;
+  $('#tc-dv').textContent=d+'%';
+  $('#tcOut').innerHTML='Biaya total: <b>'+fmt(cost)+'</b> · Harga setelah diskon: <b>'+fmt(sell)+'</b> · Margin '+bd(m.toFixed(1)+'%',mc(m))+(m<8?'<div style="color:var(--rd);font-weight:600">⚠ Margin di bawah minimum 8%, butuh approval Direktur.</div>':'');
+  var sub=6300000,ms=(sell-sub)/sell*100;
+  $('#own').innerHTML='<table><tr><th>Opsi</th><th>Biaya</th><th>Margin</th></tr><tr><td>Armada sendiri</td><td>'+fmt(cost)+'</td><td>'+bd(m.toFixed(1)+'%',mc(m))+'</td></tr><tr><td>Subcon</td><td>'+fmt(sub)+'</td><td>'+bd(ms.toFixed(1)+'%',mc(ms))+'</td></tr></table><p class="note">'+(cost<sub?'Armada sendiri lebih hemat untuk lane ini.':'Subcon lebih hemat, pertimbangkan alihkan.')+'</p>';
+}
+
+/* Capacity (flagship) */
+R['sales.capacity']=function(){
+  var d=S.d,bk=S.bk,f=S.ff,fl=d.fleet.filter(function(u){return (f.type==='all'||u.type===f.type)&&(f.st==='all'||u.days.indexOf(f.st)>-1)});
+  var types=['Wingbox','CDD','Fuso','Trailer 40ft','Reefer'];
+  var cnt=types.map(function(t){return t+': '+d.fleet.filter(function(u){return u.type===t&&u.days[S.bkf.day]==='f'}).length+' bebas'}).join(' · ');
+  var h='<div class="row"><span class="pill">TMS terhubung</span><span class="pill">GPS terhubung</span><span class="pill">WMS terhubung</span><span class="note">Sinkron terakhir: <b id="syncT">'+S.sync+'</b> detik lalu</span></div>';
+  h+='<div class="pad"><h4>Booking kapasitas</h4><div class="row">'+
+  '<div><label>Tipe unit</label>'+sel('bk-type',types,S.bkf.type)+'</div>'+
+  '<div><label>Jumlah</label><input type="number" id="bk-qty" min="1" max="10" value="'+S.bkf.q+'" style="width:70px"></div>'+
+  '<div><label>Mulai</label><select id="bk-day">'+Array.apply(null,Array(14)).map(function(_,i){return '<option value="'+i+'"'+(i===S.bkf.day?' selected':'')+'>'+dayLbl(i)+'</option>'}).join('')+'</select></div>'+
+  '<div><label>Durasi (hari)</label><input type="number" id="bk-dur" min="1" max="5" value="'+S.bkf.dur+'" style="width:70px"></div>'+
+  '<div><label>Gudang Cikarang</label><label class="sw"><input type="checkbox" id="bk-wh" data-ch="capwh"'+(S.cap.wh?' checked':'')+'><span></span></label></div>'+
+  (S.cap.wh?'<div><label>Pallet: <b id="palv">'+S.cap.pal+'</b> dari 5.000</label><input type="range" id="bk-pal" min="50" max="1000" step="50" value="'+S.cap.pal+'" data-in="pal"></div>':'')+
+  btn('Cek &amp; Cari Unit','bkfind')+'</div><p class="note">Rekomendasi (hari mulai): '+cnt+'</p>';
+  if(bk){
+    h+='<div style="margin-top:8px"><b>Hasil:</b> '+bk.units.map(function(u){return bd(u,u.indexOf('V-')===0?'pu':'gr')}).join(' ')+(bk.short>0?' '+bd(bk.short+' unit kurang','rd'):'')+' · Status: '+bd(bk.state,bk.state==='confirmed'?'gr':bk.state==='hold'?'bl':'gy');
+    if(bk.state==='hold')h+=' · Hold berakhir dalam <b id="holdT">'+Math.floor(S.hold/60)+':'+('0'+(S.hold%60)).slice(-2)+'</b>';
+    h+='<div class="row" style="margin-top:8px">';
+    if(bk.state==='found'&&bk.units.length)h+=btn('Hold 30 menit','bkhold','','','sec');
+    if(bk.short>0&&bk.state!=='confirmed')h+=btn('Pakai vendor/subcon','bkvend','','','sec');
+    if(bk.state==='hold')h+=btn('Confirm &amp; Sync','bkconf')+btn('Simulasi bentrok','bkconf2','','','sec');
+    if(bk.state==='found'&&!bk.units.length)h+='<span class="note">Tidak ada unit bebas, gunakan vendor.</span>';
+    h+='</div>';
+    if(bk.sync)h+='<div class="log">'+bk.sync.join('<br>')+'</div>';
+    h+='</div>';
+  }
+  h+='</div><div class="row"><div><label>Filter tipe</label>'+sel('ff-t',['all'].concat(types),f.type,'fft')+'</div><div><label>Filter status</label>'+sel('ff-s',['all','f','t','s','m','h','b'],f.st,'ffs')+'</div></div>';
+  h+='<div class="lg"><span><i style="background:#BFE8CF"></i>f = bebas</span><span><i style="background:#F2B1B1"></i>t = trip</span><span><i style="background:#FBE39A"></i>s = terjadwal</span><span><i style="background:#C9CFD6"></i>m = maintenance</span><span><i style="background:#B5CFF7"></i>h = hold</span><span><i style="background:#CDB6F0"></i>b = backhaul</span></div>';
+  h+='<div class="mx"><table><tr><th>Unit</th>'+Array.apply(null,Array(14)).map(function(_,i){return '<th style="cursor:default">'+dayLbl(i)+'</th>'}).join('')+'</tr>'+fl.map(function(u){return '<tr><td class="u"><b>'+u.id+'</b> '+u.type+' <small>('+u.src+')</small></td>'+u.days.map(function(c,i){return '<td><span class="cl '+c+'" title="'+cellInfo(u,i,c)+'"></span></td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+  var al=d.fleet.filter(function(u){return u.doc});
+  h+='<div class="grid2"><div class="pad"><h4>Peringatan dokumen &amp; konflik</h4>'+al.map(function(u){return '<p style="margin:3px 0">'+bd('Dokumen','yl')+' '+u.id+' – '+u.doc+'</p>'}).join('')+'<p style="margin:3px 0">'+bd('Maintenance','gy')+' Unit berstatus m tidak ditawarkan ke booking.</p></div><div class="pad"><h4>Audit trail</h4><div class="log">'+(S.audit.length?S.audit.map(function(a){return a.at+' · '+a.t}).join('<br>'):'Belum ada aktivitas.')+'</div></div></div>';
+  return h;
+};
+function cellInfo(u,i,c){
+  var m={f:'Bebas',t:'Job JO-'+(7000+i*3)+' · PT Sinar Pangan · Jakarta → Surabaya · Driver '+u.drv+' · ETA '+dayLbl(i)+' 18:00 · Sumber: TMS',s:'Terjadwal · Job JO-'+(7100+i)+' · Driver '+u.drv+' · Sumber: Dispatcher',m:'Maintenance berkala · Bengkel Cikarang · Sumber: Fleet Telematics',h:'Hold booking · Sumber: CRM',b:'Backhaul SBY → JKT · Driver '+u.drv+' · ETA '+dayLbl(i)+' 06:00 · Sumber: CRM'};
+  return m[c];
+}
+CHG.fft=function(t){S.ff.type=t.value;render();};CHG.ffs=function(t){S.ff.st=t.value;render();};
+CHG.capwh=function(t){S.cap.wh=t.checked;render();};INP.pal=function(t){S.cap.pal=+t.value;$('#palv').textContent=t.value;};
+function doFind(ty,q,sd,du){
+  S.bkf={type:ty,q:q,day:sd,dur:du};
+  var ok=S.d.fleet.filter(function(u){return u.type===ty&&u.days.slice(sd,sd+du).every(function(c){return c==='f'})});
+  S.bk={type:ty,q:q,sd:sd,du:du,units:ok.slice(0,q).map(function(u){return u.id}),short:Math.max(0,q-ok.length),state:'found',sync:null};
+  addAudit('Cek kapasitas '+q+' x '+ty+' mulai '+dayLbl(sd)+': '+ok.length+' bebas');render();
+}
+ACT.bkfind=function(){doFind($('#bk-type').value,+$('#bk-qty').value||1,+$('#bk-day').value,+$('#bk-dur').value||1);};
+ACT.bkvend=function(){var b=S.bk;for(var i=0;i<b.short;i++)b.units.push('V-'+(30+i)+' (vendor)');b.short=0;addAudit('Fallback vendor/subcon ditambahkan');toast('Unit vendor ditambahkan');render();};
+ACT.bkhold=function(){
+  var b=S.bk;S.holdCells=[];
+  b.units.forEach(function(id){var u=S.d.fleet.filter(function(x){return x.id===id})[0];if(!u)return;for(var i=b.sd;i<b.sd+b.du;i++){u.days[i]='h';}S.holdCells.push(id);});
+  b.state='hold';S.hold=1800;addAudit('Hold 30 menit untuk '+b.units.length+' unit');toast('Unit di-hold 30 menit');render();
+};
+ACT.bkconf2=function(){
+  var b=S.bk;if(b.units.length<2){toast('Perlu minimal 2 unit');return;}
+  var bad=b.units.pop(),u=S.d.fleet.filter(function(x){return x.id===bad})[0];
+  if(u){for(var i=b.sd;i<b.sd+b.du;i++)u.days[i]='t';}
+  b.short++;addAudit('BENTROK: '+bad+' dipakai job lain, ditolak dari booking');toast('Bentrok: '+bad+' ditolak, gunakan vendor sebagai pengganti');render();
+};
+ACT.bkconf=function(){
+  var b=S.bk;if(b.short>0){toast('Masih kurang '+b.short+' unit, pakai vendor dulu');return;}
+  b.state='syncing';b.sync=[];S.holdCells.forEach(function(id){var u=S.d.fleet.filter(function(x){return x.id===id})[0];if(u)for(var i=b.sd;i<b.sd+b.du;i++)u.days[i]='t';});
+  var st=['⏳ Membuat Job Order di TMS…','✔ TMS: JO-'+(8000+S.d.shipments.length)+' dibuat','⏳ Menugaskan driver &amp; unit…','✔ Driver ditugaskan: '+b.units.join(', '),'⏳ Mengirim WA konfirmasi ke pelanggan…','✔ WhatsApp terkirim ke PT Sinar Pangan'],i=0;
+  var t=setInterval(function(){
+    if(!S.bk||S.bk!==b){clearInterval(t);return;}
+    b.sync.push(st[i]);i++;S.sync=0;render();
+    if(i>=st.length){clearInterval(t);b.state='confirmed';var id='LOG-'+(2060+S.d.shipments.length);
+      S.d.shipments.push({id:id,cust:'PT Sinar Pangan',lane:'Jakarta → Surabaya',st:'Dijadwalkan',eta:dayLbl(b.sd)+' 08:00',drv:'Budi',unit:b.units[0],prog:0,delay:0});
+      addAudit('Confirm: Shipment '+id+' terbentuk &amp; muncul di Service');S.util.a=Math.min(70,S.util.a+4);toast('Booking terkonfirmasi, '+id+' tampil di Service › Shipment 360°');render();}
+  },650);TM.push(t);
+};
+
+/* Backhaul */
+R['sales.backhaul']=function(){
+  var d=S.d;
+  return kp([['Utilisasi sebelum',S.util.b+'%','',''],['Utilisasi sesudah',S.util.a+'%','+'+(S.util.a-S.util.b)+' pt'],['Revenue backhaul',juta(S.util.rev),'ilustrasi','var(--mu)']])+
+  '<div class="grid2"><div><h4>Unit pulang kosong</h4>'+d.returning.map(function(r,i){return '<div class="card" style="margin-bottom:8px"><b>'+r.unit+'</b> '+r.type+' · '+r.from+' → '+r.to+'<br><small>ETA '+r.eta+'</small> '+(r.done?bd('Sudah ditawarkan','gr'):bd('Kosong','rd'))+'</div>'}).join('')+'</div>'+
+  '<div><h4>Prospek lane cocok</h4>'+d.backProspects.map(function(p,i){return '<div class="card" style="margin-bottom:8px"><b>'+p.cust+'</b> '+bd('Fit '+p.fit+'%',p.fit>=80?'gr':'yl')+'<br>'+p.lane+' · '+p.vol+'<br>'+btn('Kirim penawaran backhaul','bhoffer',i,'','sm')+'</div>'}).join('')+'</div></div>';
+};
+ACT.bhoffer=function(i){
+  var p=S.d.backProspects[i],r=S.d.returning.filter(function(x){return !x.done&&x.to==='Jakarta'&&p.lane.indexOf(x.from)===0})[0]||S.d.returning.filter(function(x){return !x.done})[0];
+  if(!r){toast('Semua unit sudah terisi');return;}
+  r.done=true;S.util.a=Math.min(75,S.util.a+6);S.util.rev+=38;
+  var u=S.d.fleet.filter(function(x){return x.id===r.unit})[0];if(u){u.days[3]='b';}
+  addAudit('Penawaran backhaul '+p.lane+' ke '+p.cust);toast('Penawaran dikirim ke '+p.cust+' (WA + email). Unit '+r.unit+' ditandai backhaul.');render();
+};
+R['sales.contracts']=function(){
+  return tbl('ctr',[{k:'name',l:'Akun'},{k:'sla',l:'SLA',f:function(a){return 'OTIF ≥ 95%, klaim ≤ 7 hari'}},{k:'ctrDays',l:'Sisa kontrak (hari)',f:function(a){return a.ctrDays+' '+(a.ctrDays<=30?bd('≤30 hari','rd'):a.ctrDays<=60?bd('≤60 hari','yl'):bd('Aman','gr'))}},{k:'renew',l:'Renewal',f:function(a){return a.renew==='-'?(a.ctrDays<=60?btn('Mulai renewal','renew',a.id,'','sm'):'-'):bd(a.renew,'bl')}}],S.d.accounts);
+};
+ACT.renew=function(id){acc(id).renew='Renewal berjalan';toast('Proses renewal dimulai, tugas dibuat untuk AM');render();};
+R['sales.reports']=function(){
+  var d=S.d,w=d.rfqs.filter(function(r){return r.stage==='Won'}).length,l=d.rfqs.filter(function(r){return r.stage==='Lost'}).length,o=d.rfqs.length-w-l;
+  return '<div class="grid2"><div class="card"><h4>Win / Loss</h4>'+ch('r1','doughnut',['Menang','Kalah','Berjalan'],[{data:[w,l,o],backgroundColor:['#1B8A50','#C93C3C','#9FB2C5']}])+'</div>'+
+  '<div class="card"><h4>Tren margin (%)</h4>'+ch('r2','line',['Jul','Agu','Sep','Okt','Nov','Des'],[{label:'Margin',data:[12.1,12.8,13.2,13.0,13.9,13.8],borderColor:'#C9933A'}])+'</div>'+
+  '<div class="card"><h4>Akurasi forecast (%)</h4>'+ch('r3','bar',['Q1','Q2','Q3','Q4'],[{label:'%',data:[71,76,80,84],backgroundColor:'#2E8B8B'}])+'</div>'+
+  '<div class="card"><h4>Quote → Win</h4>'+ch('r4','bar',['RFQ','Quote','Negosiasi','Win'],[{label:'jumlah',data:[60,42,24,15],backgroundColor:'#0F2D52'}])+'</div></div>';
+};
+
+/* ===== SERVICE ===== */
+R['service.dash']=function(){
+  var open=S.d.inbox.filter(function(i){return i.st!=='Selesai'}).length;
+  return kp([['Percakapan terbuka',open,'','var(--mu)'],['First response time','7 mnt','-2 mnt'],['CSAT','4,5/5','+0,1'],['WISMO di-deflect',S.defl,'otomatis'],['Klaim aktif',S.d.claims.length,'','var(--mu)']])+
+  '<div class="grid2"><div class="card"><h4>Percakapan per kanal</h4>'+ch('s1','doughnut',['WhatsApp','Email','Instagram','Telepon','Portal','Driver App'],[{data:[42,18,9,15,10,6],backgroundColor:['#1B8A50','#2F6FDE','#C93C6B','#C9933A','#2E8B8B','#7B4FD1']}])+'</div>'+
+  '<div class="card"><h4>Case per tipe</h4>'+ch('s2','bar',['WISMO','Klaim','Dokumen','Keterlambatan'],[{label:'case',data:[48,12,20,17],backgroundColor:'#16407a'}])+'</div></div>';
+};
+R['service.inbox']=function(){
+  var d=S.d,cur=d.inbox[S.inb],last=cur.msgs[cur.msgs.length-1].t,m=last.match(/LOG-\d{4}/),sh=m?d.shipments.filter(function(s){return s.id===m[0]})[0]:null;
+  var list=d.inbox.map(function(i,k){return '<div class="it '+(k===S.inb?'on':'')+'" data-act="inbsel" data-a="'+k+'"><b>'+i.cust+'</b> '+bd(i.ch,'gy')+'<br><small>'+i.msgs[i.msgs.length-1].t.slice(0,44)+'…</small><br>'+bd(i.st,i.st==='Selesai'?'gr':'bl')+' '+bd('SLA '+i.sla+'m',i.sla<30?'rd':'yl')+' <small>'+i.ag+'</small></div>'}).join('');
+  var th=cur.msgs.map(function(x){return '<div class="msg '+x.f+'">'+x.t+'</div>'}).join('');
+  var side=sh?'<div class="pad" style="margin-top:8px"><b>Terdeteksi resi '+sh.id+'</b> (TMS/GPS)<br>Status: '+bd(sh.st,'bl')+' · ETA '+sh.eta+'<br>Driver '+sh.drv+' · Unit '+sh.unit+' '+btn('Auto-jawab WISMO','wismo','','','sm')+'</div>':'';
+  return '<div class="row">'+btn('⚡ Simulasi pesan masuk','inbsim')+'</div><div class="split"><div class="list">'+list+'</div><div class="pad"><h4>'+cur.cust+' · '+cur.ch+'</h4>'+th+side+
+  '<div class="row" style="margin-top:10px"><div><label>Template</label>'+sel('inb-tpl',['Pilih…','Terima kasih, kami cek dulu','Mohon kirim foto kerusakan','Dokumen sudah dikirim ulang'],'Pilih…','tpl')+'</div><div><label>Lampiran</label><button class="btn sec sm" data-act="attach">📎 Lampirkan</button></div></div>'+
+  '<textarea id="inb-txt" placeholder="Tulis balasan…"></textarea><div class="row" style="margin-top:8px">'+btn('Kirim','inbsend','','','sm')+btn('Catatan internal','inbnote','','','sm sec')+'<div>'+sel('inb-ag',['Sari','Rudi','Dewi','Anto','Key Account CS'],'Sari')+'</div>'+btn('Transfer','inbxfer','','','sm sec')+btn('Eskalasi','inbesc','','','sm sec')+btn('Buat Klaim','inbclaim','','','sm sec')+btn('Selesaikan','inbres','','','sm')+'</div></div></div>';
+};
+ACT.inbsel=function(k){S.inb=+k;render();};
+CHG.tpl=function(t){if(t.value!=='Pilih…')$('#inb-txt').value=t.value;};
+ACT.attach=function(){toast('Lampiran dummy ditambahkan: foto_barang.jpg');};
+ACT.inbsend=function(){var t=$('#inb-txt').value.trim();if(!t){toast('Tulis pesan dulu');return;}S.d.inbox[S.inb].msgs.push({f:'a',t:t});toast('Pesan terkirim');render();};
+ACT.inbnote=function(){var t=$('#inb-txt').value.trim();if(!t){toast('Tulis catatan dulu');return;}S.d.inbox[S.inb].msgs.push({f:'b',t:'📝 Catatan internal: '+t});render();};
+ACT.inbxfer=function(){var a=$('#inb-ag').value;S.d.inbox[S.inb].ag=a;toast('Dialihkan ke '+a);render();};
+ACT.inbesc=function(){S.d.inbox[S.inb].st='Eskalasi';toast('Dieskalasi ke Supervisor');render();};
+ACT.inbres=function(){S.d.inbox[S.inb].st='Selesai';toast('Percakapan diselesaikan, survei dijadwalkan');render();};
+ACT.inbclaim=function(){var i=S.d.inbox[S.inb];S.d.claims.push({id:'CL-0'+(S.d.claims.length+1),cust:i.cust,job:'LOG-2041',desc:'2 karton rusak',amt:2.4,stage:'Submit'});var a=acc('A1');if(i.cust===a.name)a.claims++;toast('Klaim dibuat dari percakapan');render();};
+ACT.wismo=function(){var c=S.d.inbox[S.inb],m=c.msgs[c.msgs.length-1].t.match(/LOG-\d{4}/),s=S.d.shipments.filter(function(x){return x.id===m[0]})[0];c.msgs.push({f:'b',t:'🤖 Auto-jawab: '+s.id+' berstatus '+s.st+', ETA '+s.eta+', driver '+s.drv+'.'});S.defl++;toast('WISMO dijawab otomatis (deflection +1)');render();};
+ACT.inbsim=function(){var n=S.d.incoming[S.d.inbox.length%3];S.d.inbox.unshift({id:S.d.inbox.length+1,cust:n.cust,ch:n.ch,sla:20,ag:'Sari',st:'Open',msgs:[{f:'c',t:n.t}]});S.inb=0;toast('Pesan baru dari '+n.cust);render();};
+
+R['service.cases']=function(){
+  return '<div class="row">'+btn('+ Case Baru','casenew')+'</div>'+tbl('cs',[{k:'id',l:'Case'},{k:'cust',l:'Pelanggan'},{k:'type',l:'Tipe',f:function(c){return bd(c.type,c.type==='Klaim'?'rd':c.type==='WISMO'?'bl':'or')}},{k:'prio',l:'Prioritas'},{k:'st',l:'Status'},{k:'ag',l:'Agen'},{k:'_',l:'',f:function(c){return btn('Selesaikan','caseres',c.id,'','sm sec')}}],S.d.cases);
+};
+ACT.casenew=function(){S.d.cases.unshift({id:'CS-'+(305+S.d.cases.length),cust:'PT Sinar Pangan',type:'WISMO',prio:'Normal',st:'Open',ag:'Sari'});toast('Case baru dibuat');render();};
+ACT.caseres=function(id){S.d.cases.forEach(function(c){if(c.id===id)c.st='Selesai'});toast(id+' selesai');render();};
+
+R['service.ship360']=function(){
+  var s=S.d.shipments[S.ship]||S.d.shipments[0],steps=['Order dibuat','Diambil','Dalam perjalanan','Tiba di tujuan','Terkirim'],cur=s.prog>=100?4:s.prog>=90?3:s.prog>0?2:0;
+  var x=40+s.prog*5.2,y=100-Math.sin(s.prog/100*3.14)*50;
+  return '<div class="row">'+sel('sh-s',S.d.shipments.map(function(x){return x.id}),s.id,'shsel')+btn('▶ Jalankan truk','shrun','','','sm')+'</div>'+
+  '<div class="grid2"><div class="pad"><h4>'+s.id+' · '+s.cust+'</h4><p>'+s.lane+' · '+bd(s.st,'bl')+'<br>ETA '+s.eta+(s.delay?' '+bd('+'+s.delay+' jam','rd'):'')+'<br>Driver '+s.drv+' · '+s.unit+'</p>'+steps.map(function(t,i){return '<p style="margin:3px 0">'+(i<=cur?'✅':'⚪')+' '+t+'</p>'}).join('')+'<p class="note">Dokumen: Surat Jalan, ePOD · Foto: 2 · Case terkait: '+S.d.cases.filter(function(c){return c.cust===s.cust}).length+' · SLA: '+bd('On track','gr')+'</p></div>'+
+  '<div class="pad"><h4>Peta (ilustrasi)</h4><svg class="map" viewBox="0 0 600 160" width="100%"><path d="M40 100 Q300 20 560 100" fill="none" stroke="#2E8B8B" stroke-width="3" stroke-dasharray="6 5"/><circle cx="40" cy="100" r="7" fill="#0F2D52"/><text x="30" y="125" font-size="13">Jakarta</text><circle cx="560" cy="100" r="7" fill="#C9933A"/><text x="520" y="125" font-size="13">Surabaya</text><g transform="translate('+x+','+y+')"><rect x="-14" y="-9" width="28" height="16" rx="3" fill="#C93C3C"/><text x="-8" y="3" font-size="11" fill="#fff">🚚</text></g></svg><div class="bar"><i style="width:'+s.prog+'%"></i></div><small>'+s.prog+'% perjalanan</small></div></div>';
+};
+CHG.shsel=function(t){S.ship=S.d.shipments.map(function(x){return x.id}).indexOf(t.value);render();};
+ACT.shrun=function(){
+  var s=S.d.shipments[S.ship];if(s.prog>=100){toast('Pengiriman sudah selesai');return;}
+  var t=setInterval(function(){s.prog=Math.min(100,s.prog+3);if(s.prog>=100){clearInterval(t);s.st='Terkirim';}if(S.menu==='ship360'&&S.mod==='service')render();else clearInterval(t);},400);TM.push(t);
+};
+R['service.exceptions']=function(){
+  return '<div class="row">'+btn('⚡ Simulasi delay 3 jam','exdelay')+'</div><div id="exBar"></div>'+tbl('ex',[{k:'type',l:'Tipe',f:function(e){return bd(e.type,'rd')}},{k:'ship',l:'Resi'},{k:'desc',l:'Deskripsi'},{k:'_',l:'Aksi',f:function(e){return e.done?bd('Case dibuat &amp; WA terkirim','gr'):btn('Buat case + kirim WA','exact',e.id,'','sm')}}],S.d.exceptions);
+};
+ACT.exact=function(id){
+  var e=S.d.exceptions.filter(function(x){return x.id===id})[0];e.done=true;
+  S.d.cases.unshift({id:'CS-'+(305+S.d.cases.length),cust:'Proaktif',type:e.type,prio:'Tinggi',st:'Open',ag:'Sari'});
+  modal('<h3>Draft WhatsApp proaktif</h3><div class="msg a" style="max-width:100%">Halo, kami informasikan kiriman '+e.ship+' mengalami kendala: '+e.desc+'. Tim kami sudah menanganinya dan akan mengabari estimasi terbaru.</div><p class="note">Terkirim otomatis (simulasi). Case dibuat.</p>');
+  S.d.rfqs.length;render();
+};
+ACT.exdelay=function(){
+  var b=$('#exBar');b.innerHTML='<div class="pad"><b>Memantau GPS LOG-2041…</b><div class="bar"><i id="exb" style="width:0"></i></div></div>';
+  var p=0,t=setInterval(function(){p+=20;$('#exb').style.width=p+'%';if(p>=100){clearInterval(t);var s=S.d.shipments[0];s.delay=3;s.eta='Hari ini 00:30';acc('A1').otif-=3;var e=S.d.exceptions[0];e.done=true;
+    S.d.cases.unshift({id:'CS-'+(305+S.d.cases.length),cust:'PT Sinar Pangan',type:'Keterlambatan',prio:'Tinggi',st:'Open',ag:'Sari'});
+    S.d.inbox.unshift({id:99,cust:'PT Sinar Pangan',ch:'WhatsApp',sla:30,ag:'Sari (Key Account)',st:'Open',msgs:[{f:'b',t:'🤖 Proaktif: LOG-2041 terlambat ±3 jam karena macet.'},{f:'c',t:'Terima kasih infonya. Tolong update lagi ya jika ada perubahan.'}]});
+    toast('Delay 3 jam terdeteksi, WA proaktif terkirim, balasan masuk ke CS Key Account');render();}},450);TM.push(t);
+};
+R['service.claims']=function(){
+  var c=S.d.claims;return kp([['Klaim aktif',c.length,'','var(--mu)'],['Nilai klaim',juta(sum(c,function(x){return x.amt})),'','var(--mu)'],['Rasio klaim','0,8%','target < 1%'],['SLA penyelesaian','7 hari','','var(--mu)']])+
+  '<p class="note">Seret klaim antar tahap: Submit → Verifikasi → Investigasi → Keputusan → Settlement.</p>'+kb('claim',S.d.claimStages,c,function(x){return '<b>'+x.id+'</b> '+x.cust+'<br>'+x.desc+'<br>'+bd(juta(x.amt),'gy')});
+};
+R['service.pod']=function(){
+  return tbl('pod',[{k:'job',l:'Job'},{k:'cust',l:'Pelanggan'},{k:'type',l:'Dokumen'},{k:'st',l:'Status',f:function(d){return bd(d.st,'gr')}},{k:'_',l:'Aksi',f:function(d){return btn('Kirim','podsend',d.id,'','sm')+' '+btn('Unduh','poddl',d.id,'','sm sec')}}],S.d.docs);
+};
+ACT.podsend=function(id){toast('Dokumen '+id+' dikirim ke pelanggan (simulasi)');};ACT.poddl=function(id){toast('Mengunduh '+id+'… (simulasi)');};
+R['service.rr']=function(){
+  var m=S.rrMode;
+  return '<div class="row"><div><label>Mode</label>'+sel('rr-m',['Round robin','Skill','Load'],m,'rrm')+'</div>'+btn('Proses 3 case','rrgo')+'</div><div class="g4" style="margin-bottom:12px">'+S.d.agents.map(function(a){return '<div class="card"><b>'+a.n+'</b><br><small>'+a.skill+' · '+a.sh+'</small><br>Load: '+bd(a.load,a.load>5?'rd':a.load>3?'yl':'gr')+'</div>'}).join('')+'</div><div class="log">'+(S.rrLog.length?S.rrLog.join('<br>'):'Log penugasan kosong.')+'</div>';
+};
+CHG.rrm=function(t){S.rrMode=t.value;render();};
+ACT.rrgo=function(){
+  var cs=[['WISMO Key Account','Key Account'],['Klaim kerusakan','Klaim'],['Dokumen ekspor','Dokumen']],i=0;
+  var t=setInterval(function(){
+    var c=cs[i],ag=S.d.agents,pick;
+    if(S.rrMode==='Skill')pick=ag.filter(function(a){return a.skill===c[1]})[0]||ag[3];else if(S.rrMode==='Load')pick=ag.slice().sort(function(a,b){return a.load-b.load})[0];else pick=ag[i%ag.length];
+    pick.load++;S.rrLog.push('['+S.rrMode+'] '+c[0]+' → '+pick.n);i++;render();
+    if(i>=3){clearInterval(t);toast('3 case ditugaskan');}
+  },700);TM.push(t);
+};
+R['service.wfm']=function(){
+  var ag=S.d.agents;
+  return kp([['Agen online',ag.length,'','var(--mu)'],['Antrean',S.frt?14:5,S.frt?'FRT melanggar':'normal',S.frt?'var(--rd)':'var(--gr)'],['Rata-rata FRT',S.frt?'22 mnt':'7 mnt','SLA 15 mnt',S.frt?'var(--rd)':'var(--gr)'],['Occupancy',S.frt?'96%':'71%','','var(--mu)']])+
+  '<div class="grid2"><div class="card"><h4>Volume per jam</h4>'+ch('w1','line',['08','09','10','11','12','13','14','15','16'],[{label:'chat',data:[12,25,38,44,30,28,41,36,22],borderColor:'#2E8B8B'}])+'</div><div class="pad"><h4>Rekomendasi staffing</h4><p>'+(S.frt?'<span style="color:var(--rd)"><b>⚠ FRT melewati SLA.</b></span> Tambahkan 2 agen pada shift siang.':'Staffing cukup untuk beban saat ini.')+'</p><div class="row">'+btn('Simulasi FRT breach','frtsim','','','sm')+btn('Tambah agen siang','frtadd','','','sm sec')+'</div></div></div>'+
+  tbl('ag',[{k:'n',l:'Agen'},{k:'skill',l:'Skill'},{k:'sh',l:'Shift'},{k:'load',l:'Beban'}],ag);
+};
+ACT.frtsim=function(){S.frt=true;toast('Simulasi: antrean memuncak, FRT melewati SLA');render();};
+ACT.frtadd=function(){S.d.agents.push({n:'Agen Baru '+(S.d.agents.length-3),skill:'Umum',load:0,sh:'Siang'});S.frt=false;toast('Agen ditambahkan, FRT kembali normal');render();};
+R['service.portal']=function(){
+  var q=S.portal,s=S.d.shipments.filter(function(x){return x.id===q})[0];
+  return '<div class="pad" style="max-width:560px;margin:auto"><h4>Portal Pelanggan – Logistik CRM Use Case</h4><div class="row"><div><label>Nomor resi</label><input type="text" id="pt-q" value="'+(q||'LOG-2041')+'"></div>'+btn('Lacak','ptgo','','','sm')+'</div>'+(s?'<p>'+bd(s.st,'bl')+' ETA '+s.eta+'</p><div class="bar"><i style="width:'+s.prog+'%"></i></div><p class="note">Driver '+s.drv+' · '+s.unit+'</p><div class="row">'+btn('Unduh ePOD','poddl','pod','','sm sec')+btn('Minta pickup baru','ptpick','','','sm')+btn('Ajukan klaim','ptclaim','','','sm sec')+'</div>':'<p class="note">Masukkan resi lalu klik Lacak (contoh: LOG-2041).</p>')+'</div>';
+};
+ACT.ptgo=function(){S.portal=$('#pt-q').value.trim();if(!S.d.shipments.some(function(x){return x.id===S.portal}))toast('Resi tidak ditemukan');render();};
+ACT.ptpick=function(){toast('Permintaan pickup dibuat, tercatat sebagai RFQ');S.d.rfqs.push({id:'RFQ-'+(101+S.d.rfqs.length),cust:'PT Sinar Pangan',lane:'Jakarta → Bandung',mode:'Trucking',vol:'1 trip',val:15,stage:'Lead',st:'Portal'});};
+ACT.ptclaim=function(){toast('Form klaim terkirim, case dibuat');};
+R['service.sla']=function(){
+  return tbl('sla',[{k:'rule',l:'Aturan SLA'},{k:'min',l:'Batas (menit/hari)',f:function(r){return '<input type="number" value="'+r.min+'" style="width:80px" data-ch="slamin" data-i="'+S.d.sla.indexOf(r)+'">'}},{k:'esc',l:'Eskalasi otomatis',f:function(r){return '<label class="sw"><input type="checkbox" data-ch="slaesc" data-i="'+S.d.sla.indexOf(r)+'"'+(r.esc?' checked':'')+'><span></span></label>'}}],S.d.sla)+'<p class="note">Jika batas terlewati, case dieskalasi ke Supervisor → Manager CS sesuai aturan aktif.</p>';
+};
+CHG.slamin=function(t){S.d.sla[+t.dataset.i].min=+t.value;toast('Batas SLA diperbarui');};
+CHG.slaesc=function(t){S.d.sla[+t.dataset.i].esc=t.checked;toast('Eskalasi '+(t.checked?'aktif':'nonaktif'));};
+R['service.reputation']=function(){
+  return kp([['Rating rata-rata',(sum(S.d.reviews,function(r){return r.star})/S.d.reviews.length).toFixed(1),'dari 4 ulasan','var(--mu)'],['Belum dibalas',S.d.reviews.filter(function(r){return !r.rep}).length,'','var(--yl)']])+
+  S.d.reviews.map(function(r){return '<div class="pad"><b>'+'★'.repeat(r.star)+'☆'.repeat(5-r.star)+'</b> '+bd(r.src,'gy')+'<p>'+r.t+'</p>'+(r.rep?bd('Sudah dibalas','gr'):'<div class="row">'+btn('Balas dengan AI','revai',r.id,'','sm sec')+btn('Publikasikan','revpub',r.id,'','sm')+'</div><textarea id="rv-'+r.id+'" placeholder="Draf balasan…"></textarea>')+(/rusak|telat/i.test(r.t)&&!r.cs?'<p>'+btn('Buat case dari kata kunci','revcase',r.id,'','sm sec')+'</p>':'')+'</div>'}).join('');
+};
+ACT.revai=function(id){var r=S.d.reviews.filter(function(x){return x.id==+id})[0];$('#rv-'+id).value=r.star>=4?'Terima kasih atas ulasannya! Kami senang pengiriman Anda berjalan lancar.':'Mohon maaf atas ketidaknyamanannya. Tim kami akan segera menghubungi Anda untuk menyelesaikan masalah ini.';};
+ACT.revpub=function(id){var r=S.d.reviews.filter(function(x){return x.id==+id})[0],tx=$('#rv-'+id);if(!tx.value.trim()){toast('Isi balasan dulu');return;}r.rep=true;toast('Balasan dipublikasikan ke '+r.src);render();};
+ACT.revcase=function(id){var r=S.d.reviews.filter(function(x){return x.id==+id})[0];r.cs=true;S.d.cases.unshift({id:'CS-'+(305+S.d.cases.length),cust:'Ulasan '+r.src,type:'Klaim',prio:'Tinggi',st:'Open',ag:'Dewi'});toast('Case dibuat dari ulasan');render();};
+R['service.survey']=function(){
+  var s=S.d.surveys,n=nps();
+  return kp([['NPS',n,'target 50',n>=50?'var(--gr)':'var(--yl)'],['Responden',s.length,'','var(--mu)']])+'<div class="row">'+btn('Kirim survei setelah pengiriman','svsend')+btn('Simulasi respons rendah (skor 5)','svlow','','','sec')+'</div>'+tbl('sv',[{k:'c',l:'Pelanggan'},{k:'s',l:'Skor',f:function(x){return bd(x.s,x.s>=9?'gr':x.s>=7?'yl':'rd')}}],s)+'<p class="note">Hasil survei otomatis memperbarui Account Health di modul Marketing.</p>';
+};
+ACT.svsend=function(){toast('Survei NPS dikirim via WhatsApp ke penerima terakhir');};
+ACT.svlow=function(){S.d.surveys.push({c:'PT Sinar Pangan',s:5});var a=acc('A1');a.nps=Math.max(-100,a.nps-40);toast('Skor 5 dari PT Sinar Pangan. Health score turun menjadi '+health(a));render();};
+
+/* ===== MARKETING ===== */
+R['marketing.dash']=function(){
+  return kp([['Lead dari marketing',64,'+9'],['Kampanye aktif',S.d.campaigns.length,'','var(--mu)'],['Akun health merah',S.d.accounts.filter(function(a){return health(a)<60}).length,'','var(--rd)'],['Marketing-sourced revenue','Rp 1,6 M','ilustrasi','var(--mu)']])+
+  '<div class="grid2"><div class="card"><h4>Lead per kanal</h4>'+ch('m1','bar',S.d.attr.map(function(a){return a.ch}),[{label:'lead',data:S.d.attr.map(function(a){return a.lead}),backgroundColor:'#2E8B8B'}])+'</div><div class="card"><h4>Health score akun</h4>'+ch('m2','bar',S.d.accounts.map(function(a){return a.name.replace('PT ','').slice(0,12)}),[{label:'skor',data:S.d.accounts.map(health),backgroundColor:S.d.accounts.map(function(a){return health(a)>=75?'#1B8A50':health(a)>=60?'#D99A00':'#C93C3C'})}])+'</div></div>';
+};
+R['marketing.segments']=function(){
+  var sg=S.seg,P=S.d.prospects,F={seg:['FMCG','Otomotif','E-commerce','Ekspor','UMKM'],reg:['Jabodetabek','Jawa Timur','Jawa Tengah','Sumatra Utara']};
+  var cnt=P.filter(function(p){var rs=sg.rules.map(function(r){var x=p[r.f];if(r.o==='>')return +x>+r.v;if(r.o==='<')return +x<+r.v;return String(x)===String(r.v)});return sg.op==='AND'?rs.every(Boolean):rs.some(Boolean)}).length;
+  return '<div class="row">'+S.d.segs.map(function(s,i){return btn(s.n,'segpre',i,'','sm sec')}).join('')+btn('Segmen FMCG Jawa Timur','segpre',0,'','sm')+'</div><div class="pad"><div class="row"><div><label>Operator</label>'+sel('sg-op',['AND','OR'],sg.op,'sgop')+'</div></div>'+
+  sg.rules.map(function(r,i){return '<div class="row"><div>'+sel('sg-f'+i,['seg','reg','vol','fleet'],r.f,'sgf')+'</div><div>'+sel('sg-o'+i,['=','>','<'],r.o,'sgo')+'</div><div><input type="text" id="sg-v'+i+'" value="'+r.v+'" data-ch="sgv" data-i="'+i+'"></div>'+btn('✕','sgdel',i,'','sm sec')+'</div>'}).join('')+'<div class="row">'+btn('+ Aturan','sgadd','','','sm sec')+btn('Simpan segmen','sgsave','','','sm')+'</div>'+
+  '<p style="font-size:18px">Cocok: <b>'+cnt+'</b> dari '+P.length+' akun</p><small class="note">Nilai segmen: FMCG, Otomotif, E-commerce, Ekspor, UMKM · Wilayah: Jabodetabek, Jawa Timur, Jawa Tengah, Sumatra Utara.</small></div>';
+};
+ACT.segpre=function(i){S.seg=i==0?{n:'FMCG Jawa',op:'AND',rules:[{f:'seg',o:'=',v:'FMCG'},{f:'reg',o:'=',v:'Jawa Timur'}]}:clone(S.d.segs[+i]);render();};
+CHG.sgop=function(t){S.seg.op=t.value;render();};
+CHG.sgf=function(t){S.seg.rules[+t.id.slice(4)].f=t.value;render();};CHG.sgo=function(t){S.seg.rules[+t.id.slice(4)].o=t.value;render();};CHG.sgv=function(t){S.seg.rules[+t.dataset.i].v=t.value;render();};
+ACT.sgadd=function(){S.seg.rules.push({f:'vol',o:'>',v:'10'});render();};ACT.sgdel=function(i){S.seg.rules.splice(+i,1);if(!S.seg.rules.length)S.seg.rules.push({f:'seg',o:'=',v:'FMCG'});render();};
+ACT.sgsave=function(){S.d.segs.push(clone(Object.assign({},S.seg,{n:'Segmen '+(S.d.segs.length+1)})));toast('Segmen disimpan');render();};
+R['marketing.abm']=function(){
+  return tbl('abm',[{k:'name',l:'Akun target'},{k:'vert',l:'Vertikal'},{k:'fit',l:'Fit',f:function(a){return bd(a.fit,'gr')}},{k:'eng',l:'Engagement',f:function(a){return bd(a.eng,a.eng>=70?'gr':'yl')}},{k:'com',l:'Buying committee',f:function(a){return a.com.map(function(c){return bd(c,'gy')}).join(' ')}},{k:'ct',l:'Konten disarankan'},{k:'_',l:'',f:function(a){return a.sent?bd('Terkirim ke Sales','gr'):btn('Kirim ke Sales','abmsend',a.id,'','sm')}}],S.d.abm);
+};
+ACT.abmsend=function(id){
+  var a=S.d.abm.filter(function(x){return x.id===id})[0];if(a.sent)return;a.sent=true;
+  var n=101+S.d.rfqs.length;S.d.rfqs.unshift({id:'RFQ-'+n,cust:a.name,lane:'Jakarta → Surabaya',mode:'Trucking',vol:'20 trip/bln Wingbox',val:190,stage:'Lead',st:'Dari ABM'});
+  toast(a.name+' dikirim ke Sales sebagai lead RFQ-'+n);render();
+};
+R['marketing.campaigns']=function(){
+  var c=S.cmp,t=S.d.templates[c.tpl],body=c.body||t.b;
+  var wiz='<div class="pad"><h4>Wizard kampanye (langkah '+c.step+'/4)</h4>';
+  if(c.step===1)wiz+='<label>Kanal</label>'+sel('cm-ch',['Email','WhatsApp','LinkedIn'],c.ch,'cmch');
+  if(c.step===2)wiz+='<label>Segmen</label>'+sel('cm-sg',S.d.segs.map(function(s){return s.n}).concat(['FMCG Jawa','Ekspor']).filter(function(v,i,a){return a.indexOf(v)===i}),c.seg,'cmsg');
+  if(c.step===3)wiz+='<label>Template</label>'+sel('cm-tp',S.d.templates.map(function(x){return x.n}),t.n,'cmtp')+'<label style="margin-top:8px">Isi pesan</label><textarea id="cm-b" data-in="cmb">'+body+'</textarea><div class="msg a" style="max-width:100%" id="cm-prev"><b>'+t.s+'</b><br>'+body.replace('{nama}','Pak Budi')+'</div>';
+  if(c.step===4)wiz+='<p>Kanal <b>'+c.ch+'</b> · Segmen <b>'+c.seg+'</b> · Template <b>'+t.n+'</b></p><label>Jadwal</label><input type="date" id="cm-d" value="2026-12-18"> '+btn('Kirim / Jadwalkan','cmsend');
+  wiz+='<div class="row" style="margin-top:10px">'+(c.step>1?btn('← Kembali','cmprev','','','sm sec'):'')+(c.step<4?btn('Lanjut →','cmnext','','','sm'):'')+'</div></div>';
+  return wiz+tbl('cmp',[{k:'n',l:'Kampanye'},{k:'ch',l:'Kanal'},{k:'seg',l:'Segmen'},{k:'sent',l:'Terkirim'},{k:'open',l:'Dibuka'},{k:'click',l:'Klik'},{k:'lead',l:'Jadi Opp.'},{k:'_',l:'',f:function(x){return btn('Konversi clicker','cmconv',x.id,'','sm sec')}}],S.d.campaigns)+
+  ch('cf','bar',['Terkirim','Dibuka','Klik','Opportunity'],[{label:'Total',data:[sum(S.d.campaigns,function(x){return x.sent}),sum(S.d.campaigns,function(x){return x.open}),sum(S.d.campaigns,function(x){return x.click}),sum(S.d.campaigns,function(x){return x.lead})],backgroundColor:'#16407a'}],{indexAxis:'y'});
+};
+CHG.cmch=function(t){S.cmp.ch=t.value;};CHG.cmsg=function(t){S.cmp.seg=t.value;};CHG.cmtp=function(t){S.cmp.tpl=S.d.templates.map(function(x){return x.n}).indexOf(t.value);S.cmp.body='';render();};
+INP.cmb=function(t){S.cmp.body=t.value;var tp=S.d.templates[S.cmp.tpl];$('#cm-prev').innerHTML='<b>'+tp.s+'</b><br>'+t.value.replace('{nama}','Pak Budi');};
+ACT.cmnext=function(){var c=$('#cm-ch'),s=$('#cm-sg');if(c)S.cmp.ch=c.value;if(s)S.cmp.seg=s.value;S.cmp.step=Math.min(4,S.cmp.step+1);render();};ACT.cmprev=function(){S.cmp.step=Math.max(1,S.cmp.step-1);render();};
+ACT.cmsend=function(){var c=S.cmp,n=Math.round(60+Math.random()*200);S.d.campaigns.unshift({id:'C'+(S.d.campaigns.length+1),n:S.d.templates[c.tpl].n,ch:c.ch,seg:c.seg,sent:n,open:Math.round(n*0.5),click:Math.round(n*0.15),lead:0});S.cmp={step:1,ch:'Email',seg:'FMCG Jawa',tpl:0,body:'',sent:false};toast('Kampanye dikirim ke '+n+' kontak');render();};
+ACT.cmconv=function(id){var c=S.d.campaigns.filter(function(x){return x.id===id})[0];var k=Math.max(1,Math.round(c.click*0.2));c.lead+=k;S.d.rfqs.unshift({id:'RFQ-'+(101+S.d.rfqs.length),cust:'Clicker '+c.n,lane:'Jakarta → Surabaya',mode:'Trucking',vol:'-',val:50,stage:'Lead',st:'Kampanye'});toast(k+' clicker dikonversi menjadi opportunity di Sales');render();};
+R['marketing.events']=function(){
+  var ev=S.d.events;
+  return '<div class="row">'+btn('+ Event baru','evnew')+'</div><div class="g2">'+ev.map(function(e){return '<div class="card"><h4>'+e.n+'</h4><p>Tanggal: '+e.d+' Jan 2027 · Terdaftar <b>'+e.reg+'</b> · Hadir <b>'+e.att+'</b><br>Revenue teratribusi: '+juta(e.rev)+'</p>'+btn('Check-in QR','evqr',e.id,'','sm')+' '+btn('Buat kampanye undangan','evcmp',e.id,'','sm sec')+' '+btn('Survei &amp; atribusi','evsv',e.id,'','sm sec')+'</div>'}).join('')+'</div>'+
+  '<h4 style="margin-top:12px">Kalender Januari 2027</h4><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">'+Array.apply(null,Array(31)).map(function(_,i){var e=ev.filter(function(x){return x.d===i+1})[0];return '<div style="background:'+(e?'#FDE6CB':'#fff')+';border:1px solid var(--bd);border-radius:6px;padding:4px;min-height:48px;font-size:12px">'+(i+1)+(e?'<br><b>'+e.n.slice(0,12)+'…</b>':'')+'</div>'}).join('')+'</div>';
+};
+ACT.evnew=function(){var n=S.d.events.length+1;S.d.events.push({id:'EV'+n,n:'Event Baru '+n,d:5+n*3,reg:0,att:0,rev:0});toast('Event dibuat, tiket pendaftaran aktif');render();};
+ACT.evqr=function(id){var e=S.d.events.filter(function(x){return x.id===id})[0];if(e.att>=e.reg){toast('Belum ada peserta terdaftar untuk check-in');return;}e.att++;toast('QR dipindai, peserta ke-'+e.att+' check-in');render();};
+ACT.evcmp=function(id){toast('Kampanye undangan dibuat dari event');};
+ACT.evsv=function(id){var e=S.d.events.filter(function(x){return x.id===id})[0];e.rev+=40;toast('Survei terkirim, revenue teratribusi +Rp 40 jt (ilustrasi)');render();};
+function curJ(){return S.d.journeys[S.ji]}
+function jl(j){return j.edges.map(function(e){var a=j.nodes.filter(function(n){return n.id===e[0]})[0],b=j.nodes.filter(function(n){return n.id===e[1]})[0];if(!a||!b)return '';return '<line x1="'+(a.x+150)+'" y1="'+(a.y+27)+'" x2="'+b.x+'" y2="'+(b.y+27)+'" stroke="#2E8B8B" stroke-width="3"/>'}).join('');}
+R['marketing.journey']=function(){
+  var j=curJ();
+  return '<div class="row"><div>'+sel('jsel',S.d.journeys.map(function(x){return x.n}),j.n,'jsel')+'</div>'+btn('+ Trigger','jadd','trigger','','sm sec')+btn('+ Kondisi','jadd','condition','','sm sec')+btn('+ Aksi','jadd','action','','sm sec')+btn('▶ Simulasi token','jrun','','','sm')+'</div><div class="jc" id="jcv"><svg id="jsvg">'+jl(j)+'</svg>'+j.nodes.map(function(n){return '<div class="jn '+n.t+'" data-id="'+n.id+'" style="left:'+n.x+'px;top:'+n.y+'px"><small>'+n.t.toUpperCase()+'</small><br>'+n.l+'</div>'}).join('')+'</div><p class="note">Seret node untuk memindahkan. Node baru otomatis tersambung ke node terakhir.</p>';
+};
+CHG.jsel=function(t){S.ji=S.d.journeys.map(function(x){return x.n}).indexOf(t.value);render();};
+ACT.jadd=function(t){var j=curJ(),id='n'+(j.nodes.length+1),last=j.nodes[j.nodes.length-1];j.nodes.push({id:id,t:t,l:t==='trigger'?'Trigger baru':t==='condition'?'Kondisi baru?':'Aksi baru',x:Math.min(560,last.x+30),y:Math.min(280,last.y+80)});j.edges.push([last.id,id]);render();};
+ACT.jrun=function(){var j=curJ(),i=0;var t=setInterval(function(){$$('.jn').forEach(function(n){n.classList.remove('act')});if(i>=j.nodes.length){clearInterval(t);toast('Token selesai melewati journey');return;}var n=$('.jn[data-id="'+j.nodes[i].id+'"]');if(n)n.classList.add('act');i++;},650);TM.push(t);};
+R['marketing.health']=function(){
+  var A=S.d.accounts;
+  return tbl('hl',[{k:'name',l:'Akun'},{k:'volS',l:'Volume'},{k:'otif',l:'OTIF'},{k:'claims',l:'Klaim'},{k:'nps',l:'NPS'},{k:'pay',l:'Bayar'},{k:'ctr',l:'Kontrak'},{k:'h',l:'Health',f:function(a){return bd(health(a),hc(health(a)))}},{k:'_',l:'',f:function(a){return health(a)<75?btn('Aksi retensi','hlact',a.id,'','sm'):'-'}}],A)+
+  '<div class="pad"><h4>Churn alert</h4>'+(A.filter(function(a){return health(a)<75}).map(function(a){return '<p style="margin:4px 0">'+bd(health(a)<60?'MERAH':'KUNING',health(a)<60?'rd':'yl')+' '+a.name+': skor '+health(a)+', periksa OTIF, klaim, dan NPS.</p>'}).join('')||'<p class="note">Tidak ada akun berisiko.</p>')+'</div><p class="note">Skor = volume 20% + OTIF 25% + klaim 15% + NPS 20% + pembayaran 10% + kontrak 10%.</p>';
+};
+ACT.hlact=function(id){var a=acc(id);modal('<h3>Aksi retensi: '+a.name+'</h3><p>Tindakan yang dijalankan (simulasi):</p><ul><li>Tugas ke Account Manager: telepon dalam 48 jam</li><li>Journey retensi dimulai</li><li>Jadwal QBR dibuat</li></ul>');a.volS=Math.min(100,a.volS+2);addAudit('Aksi retensi '+a.name);render();};
+R['marketing.qbr']=function(){
+  var a=acc(S.tab.qa||'A1');
+  return '<div class="row"><div>'+sel('qa-s',S.d.accounts.map(function(x){return x.name}),a.name,'qbrsel')+'</div>'+btn('Generate QBR','qbrgen')+'</div>'+(S.qbr===a.id?'<div class="quote"><div class="qh"><b>QBR – '+a.name+'</b><span>Q4 2026</span></div><p>Volume: '+a.vol+' trip/bln · Revenue '+juta(a.rev)+'<br>OTIF: '+a.otif+'% · Klaim: '+a.claims+' · NPS: '+a.nps+' · Health: '+health(a)+'</p><p><b>Rekomendasi:</b> perbaiki jadwal lane utama, tawarkan warehouse, dan evaluasi tier loyalty.</p><p>'+btn('Kirim ke klien (email)','qbrsend','','','sm')+'</p></div>':'<p class="note">Pilih akun lalu klik Generate QBR.</p>');
+};
+CHG.qbrsel=function(t){S.tab.qa=S.d.accounts.filter(function(x){return x.name===t.value})[0].id;S.qbr=null;render();};
+ACT.qbrgen=function(){S.qbr=S.tab.qa||'A1';toast('QBR dibuat dari data Sales + Service');render();};ACT.qbrsend=function(){toast('QBR terkirim via email (simulasi)');};
+var SVC=['Trucking','Ocean','Air','Warehouse','Customs','LastMile'];
+R['marketing.cross']=function(){
+  return '<p class="note">Sel merah = peluang cross-sell. Klik untuk membuat opportunity.</p><div class="tw"><table><tr><th style="cursor:default">Akun</th>'+SVC.map(function(s){return '<th style="cursor:default">'+s+'</th>'}).join('')+'</tr>'+S.d.accounts.map(function(a){return '<tr><td>'+a.name+'</td>'+SVC.map(function(s){return '<td>'+(a.cs[s]?bd('Aktif','gr'):'<button class="btn sm sec" data-act="xs" data-a="'+a.id+'" data-b="'+s+'">+ Opp</button>')+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+};
+ACT.xs=function(id,s){var a=acc(id);S.d.rfqs.unshift({id:'RFQ-'+(101+S.d.rfqs.length),cust:a.name,lane:s,mode:s,vol:'Cross-sell',val:80,stage:'Lead',st:'Cross-sell'});a.cs[s]=1;toast('Opportunity '+s+' dibuat untuk '+a.name);render();};
+R['marketing.loyalty']=function(){
+  var t=S.tab.ly||'B2B';
+  var h='<div class="seg" style="margin-bottom:12px"><button class="'+(t==='B2B'?'on':'')+'" data-act="lytab" data-a="B2B">B2B Volume Rebate</button><button class="'+(t==='UMKM'?'on':'')+'" data-act="lytab" data-a="UMKM">UMKM Poin</button></div>';
+  if(t==='B2B'){
+    var v=S.tab.vol||600;h+=tbl('tier',[{k:'t',l:'Tier'},{k:'v',l:'Volume tahunan (trip)'},{k:'b',l:'Benefit'}],[{t:'Bronze',v:'< 300',b:'Rebate 1%'},{t:'Silver',v:'300–599',b:'Rebate 2% + prioritas CS'},{t:'Gold',v:'≥ 600',b:'Rebate 3,5% + prioritas kapasitas'}])+
+    '<div class="pad"><h4>Simulator rebate</h4><label>Volume tahunan: <b id="vv">'+v+'</b> trip</label><input type="range" id="ly-v" min="100" max="900" step="10" value="'+v+'" data-in="lyv" style="width:100%"><div id="lyo"></div></div>';
+    AFTER.push(function(){lyUpdate();});
+  }else{
+    h+='<div class="row">'+btn('Simulasi kiriman +10 paket','umship')+'</div>'+tbl('um',[{k:'n',l:'Member'},{k:'pts',l:'Poin'},{k:'tier',l:'Tier',f:function(u){return bd(u.tier,u.tier==='Gold'?'or':u.tier==='Silver'?'gy':'bl')}},{k:'h',l:'Riwayat terakhir',f:function(u){return u.hist[u.hist.length-1]}}],S.d.umkm)+'<p class="note">Aturan: Member &lt; 500 poin, Silver 500–1.199, Gold ≥ 1.200. 1 paket = 10 poin.</p>';
+  }
+  return h;
+};
+function lyUpdate(){var e=$('#lyo');if(!e)return;var v=+$('#ly-v').value,t=v>=600?'Gold':v>=300?'Silver':'Bronze',r=v>=600?3.5:v>=300?2:1;$('#vv').textContent=v;e.innerHTML='<p>Tier: '+bd(t,t==='Gold'?'or':t==='Silver'?'gy':'bl')+' · Rebate '+r+'% · Estimasi rebate: <b>'+juta(v*7.2*r/100)+'</b> '+(v<600?'· '+(600-v)+' trip lagi menuju Gold (prioritas kapasitas)':'· Prioritas kapasitas aktif')+'</p>';}
+INP.lyv=function(t){S.tab.vol=+t.value;lyUpdate();};
+ACT.lytab=function(t){S.tab.ly=t;render();};
+ACT.umship=function(){
+  var u=S.d.umkm[0],before=u.tier;u.pts+=100;u.hist.push('Kirim 10 paket +100');u.tier=u.pts>=1200?'Gold':u.pts>=500?'Silver':'Member';
+  S.d.umkm.forEach(function(x,i){if(i>0){x.tier=x.pts>=1200?'Gold':x.pts>=500?'Silver':'Member';}});
+  toast(before!==u.tier?'🎉 '+u.n+' naik ke '+u.tier+'! Notifikasi WA terkirim':'+100 poin untuk '+u.n+' (notifikasi WA terkirim)');render();
+};
+R['marketing.attr']=function(){
+  var A=S.d.attr;
+  return '<div class="grid2"><div class="card"><h4>Funnel atribusi</h4>'+ch('at1','bar',['Lead','Opportunity','Won'],A.map(function(a,i){return {label:a.ch,data:[a.lead,a.opp,a.won]}}),{})+'</div><div>'+tbl('at',[{k:'ch',l:'Kanal'},{k:'spend',l:'Biaya (jt)'},{k:'rev',l:'Revenue (jt)'},{k:'roi',l:'ROI',f:function(a){var r=Math.round((a.rev-a.spend)/a.spend*10)/10;return bd(r+'x',r>=5?'gr':'yl')}}],A)+'<p class="note">Data ilustrasi untuk demo.</p></div></div>';
+};
+
+/* ===== Event handler global ===== */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]');if(!t)return;
+  var a=t.dataset.act;
+  if(a==='sort'){var k=t.dataset.b,i=t.dataset.a,s=S.sort[i];S.sort[i]=(s&&s.k===k)?{k:k,d:-s.d}:{k:k,d:1};render();return;}
+  if(a==='menu'){S.menu=t.dataset.a;render();return;}
+  if(a==='mclose'){$('#ov').classList.remove('on');return;}
+  if(a==='reset'){initState();$('#ov').classList.remove('on');closeTour();toast('Demo di-reset ke kondisi awal');render();return;}
+  if(a==='tour'){startTour();return;}if(a==='tourx'){closeTour();return;}
+  if(a==='tourn'){tourGo(tourI+1);return;}if(a==='tourp'){tourGo(tourI-1);return;}
+  if(ACT[a]){ACT[a](t.dataset.a,t.dataset.b,t);}
+});
+document.addEventListener('change',function(e){var t=e.target;if(t.dataset&&t.dataset.ch&&CHG[t.dataset.ch])CHG[t.dataset.ch](t);});
+document.addEventListener('input',function(e){var t=e.target;if(t.dataset&&t.dataset.in&&INP[t.dataset.in])INP[t.dataset.in](t);});
+$('#ov').addEventListener('click',function(e){if(e.target.id==='ov')$('#ov').classList.remove('on');});
+/* drag & drop kanban */
+var DR=null,KSRC={opp:'rfqs',claim:'claims'};
+document.addEventListener('dragstart',function(e){var c=e.target.closest&&e.target.closest('.kcard');if(c){DR={n:c.dataset.kb,id:c.dataset.id};e.dataTransfer.setData('text/plain',c.dataset.id);}});
+document.addEventListener('dragover',function(e){var c=e.target.closest&&e.target.closest('.kcol');if(c&&DR){e.preventDefault();c.classList.add('ov');}});
+document.addEventListener('dragleave',function(e){var c=e.target.closest&&e.target.closest('.kcol');if(c)c.classList.remove('ov');});
+document.addEventListener('drop',function(e){
+  var c=e.target.closest&&e.target.closest('.kcol');if(!c||!DR)return;e.preventDefault();
+  var list=S.d[KSRC[DR.n]],it=list.filter(function(x){return String(x.id)===String(DR.id)})[0];
+  if(it){it.stage=c.dataset.stage;toast(it.id+' dipindah ke '+it.stage);}DR=null;render();
+});
+/* drag node journey */
+var JD=null;
+document.addEventListener('mousedown',function(e){var n=e.target.closest&&e.target.closest('.jn');if(!n)return;var nd=curJ().nodes.filter(function(x){return x.id===n.dataset.id})[0];JD={nd:nd,n:n,ox:e.clientX-nd.x,oy:e.clientY-nd.y};});
+document.addEventListener('mousemove',function(e){if(!JD)return;JD.nd.x=Math.max(0,e.clientX-JD.ox);JD.nd.y=Math.max(0,e.clientY-JD.oy);JD.n.style.left=JD.nd.x+'px';JD.n.style.top=JD.nd.y+'px';var sv=$('#jsvg');if(sv)sv.innerHTML=jl(curJ());});
+document.addEventListener('mouseup',function(){JD=null;});
+/* timer global: sinkron & hold */
+setInterval(function(){
+  S.sync++;var e=$('#syncT');if(e)e.textContent=S.sync;
+  if(S.hold>0){S.hold--;var h=$('#holdT');if(h)h.textContent=Math.floor(S.hold/60)+':'+('0'+(S.hold%60)).slice(-2);
+    if(S.hold===0&&S.bk&&S.bk.state==='hold'){S.holdCells.forEach(function(id){var u=S.d.fleet.filter(function(x){return x.id===id})[0];if(u)for(var i=S.bk.sd;i<S.bk.sd+S.bk.du;i++)u.days[i]='f';});S.bk.state='expired';toast('Hold kedaluwarsa, unit dilepas');if(S.menu==='capacity')render();}}
+},1000);
+/* form CTA, modul, persona, integrasi */
+$('#ctaForm').addEventListener('submit',function(e){e.preventDefault();$('#ctaBox').innerHTML='<div class="ok">Terima kasih, '+$('#f1').value+'! Tim kami akan menghubungi '+$('#f2').value+' dalam 1 hari kerja. (Simulasi, tidak ada data yang dikirim.)</div>';});
+$('#modSw').innerHTML=['sales','service','marketing'].map(function(m){return '<button data-a="'+m+'">'+MODN[m]+'</button>'}).join('');
+$('#modSw').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.mod=b.dataset.a;S.menu=MENUS[S.mod][0][0];render();});
+$('#persona').innerHTML=Object.keys(PERS).map(function(p){return '<option>'+p+'</option>'}).join('');
+$('#persona').addEventListener('change',function(e){S.persona=e.target.value;var p=PERS[S.persona];S.mod=p[0];S.menu=p[1];render();toast('Persona '+S.persona+': menu bertanda ★ paling relevan');});
+(function(){var n=INTEG.length,l='',h='';INTEG.forEach(function(x,i){var t=2*Math.PI*i/n-Math.PI/2,px=50+41*Math.cos(t),py=50+42*Math.sin(t);l+='<line x1="50%" y1="50%" x2="'+px+'%" y2="'+py+'%"/>';h+='<button class="chip" style="left:'+px+'%;top:'+py+'%" data-int="'+x+'">'+x+'</button>'});$('#intChips').innerHTML='<svg>'+l+'</svg><div class="hub">CRM<br>Hub</div>'+h})();
+$('#intChips').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;$$('#intChips .chip').forEach(function(x){x.classList.toggle('on',x===c)});$('#intPanel').innerHTML='<b>CRM ⇄ '+c.dataset.int+'</b><br><span class="note">Sinkronisasi data pelanggan, status, dan dokumen (ilustrasi).</span>';});
+/* ===== Guided Tour ===== */
+var TOUR=[
+  ['marketing','segments','Marketing membuat segmen','Segmen FMCG Jawa Timur dibuat dengan builder AND/OR, jumlah akun terhitung real-time.',function(){ACT.segpre(0);}],
+  ['marketing','campaigns','Kampanye kapasitas Lebaran','Kampanye ke segmen FMCG dengan template kapasitas Lebaran. Lihat funnel dan clicker.',null],
+  ['marketing','abm','Lead masuk dari ABM','PT Sinar Pangan dikirim ke Sales sebagai lead RFQ.',function(){ACT.abmsend('A1');}],
+  ['sales','leads','RFQ masuk','RFQ Jakarta → Surabaya, 20 trip/bulan Wingbox, kini muncul di daftar Leads &amp; RFQ.',null],
+  ['sales','rates','Minta 3 rate vendor','Permintaan rate ke 3 vendor dijalankan dan dibandingkan.',function(){var t=setTimeout(ACT.rr3,300);TM.push(t);}],
+  ['sales','cpq','CPQ dan margin 12%','Pilih opsi Best Value, margin 12%, sistem meminta persetujuan Sales Manager.',function(){var t=setTimeout(function(){cpqUpdate();},50);TM.push(t);}],
+  ['sales','cpq','Approval Sales Manager','Ajukan approval lalu buat quote v1.',function(){var t=setTimeout(function(){S.qa=2;cpqUpdate();ACT.qappr();},200);TM.push(t);}],
+  ['sales','capacity','Booking 4 unit Wingbox','Cek kapasitas 4 Wingbox mulai 18 Des selama 2 hari.',function(){doFind('Wingbox',4,2,2);}],
+  ['sales','capacity','Hold dan konflik','Unit di-hold, lalu simulasi bentrok: satu unit ditolak dan diganti vendor.',function(){if(S.bk&&S.bk.state==='found')ACT.bkhold();if(S.bk&&S.bk.state==='hold'){ACT.bkconf2();ACT.bkvend();}}],
+  ['sales','capacity','Konfirmasi dan sinkronisasi','Klik "Confirm &amp; Sync" untuk melihat sinkron TMS, penugasan driver, dan WA pelanggan.',null],
+  ['sales','backhaul','Tawarkan backhaul SBY → JKT','Unit yang pulang kosong dicocokkan dengan prospek lane yang sama.',null],
+  ['service','exceptions','Delay GPS 3 jam terdeteksi','Sistem mengirim WA proaktif dan membuat case otomatis.',function(){ACT.exdelay();}],
+  ['service','inbox','Balasan WA ke CS Key Account','Balasan pelanggan masuk ke CS Key Account, lengkap dengan data TMS/GPS.',null],
+  ['service','claims','Klaim 2 karton rusak','Klaim dibuat, foto diverifikasi, lalu disettle.',function(){S.inb=0;ACT.inbclaim();}],
+  ['service','survey','NPS turun','Survei setelah penyelesaian: skor rendah masuk dan memperbarui health score.',function(){ACT.svlow();}],
+  ['marketing','health','Health kuning, retensi, cross-sell, loyalty','Health Sinar Pangan kuning, jalankan QBR dan journey retensi, tawarkan gudang, tier B2B mendekati Gold dengan prioritas kapasitas.',null]
+];
+function startTour(){initState();tourI=-1;$('#tour').classList.add('on');tourGo(0);document.getElementById('demo').scrollIntoView({behavior:'smooth'});}
+function closeTour(){tourI=-1;$('#tour').classList.remove('on');}
+function tourGo(i){
+  if(i<0)i=0;if(i>=TOUR.length){closeTour();toast('Guided tour selesai');return;}
+  tourI=i;var s=TOUR[i];S.mod=s[0];S.menu=s[1];render();
+  $('#tourT').textContent=(i+1)+'. '+s[2];$('#tourD').innerHTML=s[3];$('#tourN').textContent=(i+1)+' / '+TOUR.length;
+  if(s[4]){s[4]();}
+}
+render();
+</script>
+</body>
+</html>

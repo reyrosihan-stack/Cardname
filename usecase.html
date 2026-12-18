@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[NamaCRM] – Interactive Demos by Industry</title>
+<style>
+:root{--navy:#0B2545;--navy2:#13315C;--or:#F28C28;--bg:#F4F6F8;--bd:#DDE3EA;--mu:#586877}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;background:var(--bg);display:flex;flex-direction:column}
+.bar{background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:0 20px;height:56px;flex-shrink:0}
+.bar b{font-size:17px;white-space:nowrap}.bar b i{color:var(--or);font-style:normal}
+.back{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px;white-space:nowrap;transition:background .2s}
+.back:hover{background:rgba(255,255,255,.15)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-left:4px}
+.tab{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:20px;padding:6px 16px;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer;transition:all .2s}
+.tab:hover:not(:disabled){background:rgba(255,255,255,.15)}
+.tab.on{background:var(--or);color:var(--navy);border-color:var(--or)}
+.tab:disabled{opacity:.55;cursor:not-allowed}
+.tab em{font-style:normal;font-size:11px;background:var(--or);color:var(--navy);padding:1px 6px;border-radius:10px;margin-left:5px}
+.cta{margin-left:auto;background:var(--or);color:var(--navy);text-decoration:none;font-weight:700;border-radius:8px;padding:8px 14px;font-size:14px;white-space:nowrap}
+.stage{flex:1;position:relative;min-height:0}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:none}
+iframe.on{display:block}
+.load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mu);background:var(--bg);z-index:1;transition:opacity .3s;text-align:center;padding:20px}
+.load.off{opacity:0;pointer-events:none}
+@media(max-width:768px){.bar{height:auto;padding:10px 12px;flex-wrap:wrap}.cta{margin-left:0}.bar b{display:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="back" href="index.html">← Business Card</a>
+  <b>[NamaCRM]<i> Demo</i></b>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<div class="stage">
+  <div class="load" id="load">Loading demo…</div>
+  <iframe id="f-hospitality" title="Hospitality CRM Demo"></iframe>
+  <iframe id="f-logistik" title="Logistics CRM Demo"></iframe>
+</div>
+
+<script>
+var DEMOS={
+  hospitality:"<!DOCTYPE html><html><head><meta charset='UTF-8'><style>body{font-family:Inter,system-ui,sans-serif;margin:0;background:#F4F6F8;display:flex;align-items:center;justify-content:center;min-height:100vh}.card{background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(11,37,69,.1);padding:48px 40px;max-width:480px;width:90%;text-align:center}h1{color:#0B2545;margin:0 0 12px}p{color:#586877;line-height:1.6}.badge{display:inline-block;background:#F28C28;color:#0B2545;font-weight:700;border-radius:20px;padding:6px 18px;margin-top:24px}</style></head><body><div class='card'><h1>🏨 Hospitality CRM</h1><p>Manage guest profiles, reservations, housekeeping tasks, and loyalty programs in one unified dashboard.</p><div class='badge'>Demo Preview</div></div></body></html>",
+  logistik:"<!DOCTYPE html><html><head><meta charset='UTF-8'><style>body{font-family:Inter,system-ui,sans-serif;margin:0;background:#F4F6F8;display:flex;align-items:center;justify-content:center;min-height:100vh}.card{background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(11,37,69,.1);padding:48px 40px;max-width:480px;width:90%;text-align:center}h1{color:#0B2545;margin:0 0 12px}p{color:#586877;line-height:1.6}.badge{display:inline-block;background:#F28C28;color:#0B2545;font-weight:700;border-radius:20px;padding:6px 18px;margin-top:24px}</style></head><body><div class='card'><h1>🚚 Logistics CRM</h1><p>Track shipments, manage carrier relationships, monitor delivery SLAs, and automate dispatch workflows.</p><div class='badge'>Demo Preview</div></div></body></html>"
+};
+var INDUSTRIES=[
+  {key:'hospitality',label:'Hospitality'},
+  {key:'logistik',label:'Logistics'},
+  {key:'healthcare',label:'Healthcare',soon:true},
+  {key:'property',label:'Property',soon:true},
+  {key:'education',label:'Education',soon:true},
+  {key:'automotive',label:'Automotive',soon:true}
+];
+var DEFAULT='hospitality';
+
+var tabs=document.getElementById('tabs'),loaded={},ld=document.getElementById('load');
+INDUSTRIES.forEach(function(x){
+  var b=document.createElement('button');b.className='tab';b.dataset.k=x.key;
+  b.innerHTML=x.label+(x.soon?' <em>Coming Soon</em>':'');
+  if(x.soon)b.disabled=true;else b.onclick=function(){show(x.key,true)};
+  tabs.appendChild(b);
+});
+
+function show(key,push){
+  var ind=INDUSTRIES.filter(function(x){return x.key===key})[0];
+  if(!ind||ind.soon){ind=INDUSTRIES[0];key=ind.key}
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(t){t.classList.toggle('on',t.dataset.k===key)});
+  Array.prototype.forEach.call(document.querySelectorAll('iframe'),function(f){f.classList.remove('on')});
+  var f=document.getElementById('f-'+key);
+  if(!loaded[key]){
+    loaded[key]=true;
+    ld.textContent='Loading demo…';ld.classList.remove('off');
+    f.onload=function(){ld.classList.add('off')};
+    f.srcdoc=DEMOS[key]||'<p style="font-family:sans-serif;padding:40px;color:#586877">Demo coming soon.</p>';
+  }else ld.classList.add('off');
+  f.classList.add('on');
+  if(push)history.replaceState(null,'','#'+key);
+}
+show((location.hash||'').slice(1)||DEFAULT);
+
+window.addEventListener('message',function(e){
+  if(e.data&&e.data.industry)show(e.data.industry,true);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Use Case CRM Hospitality – Demo Interaktif</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<style>
+/* ===== DESIGN TOKENS: ganti palet warna di sini ===== */
+:root{--navy:#0F2D52;--navy2:#16407a;--gold:#C9933A;--gold2:#e3b05f;--goldtxt:#8a5f12;--teal:#2E8B8B;--tealtxt:#1f6b6b;--bg:#f4f6f9;--border:#e2e6ed;--text:#1b2533;--muted:#556275;--green:#177a45;--yellow:#a87400;--red:#c0392b;--blue:#2563eb;--gray:#9aa3af;--radius:12px;--shadow:0 2px 10px rgba(15,45,82,.08);--shadow-lg:0 12px 32px rgba(15,45,82,.18);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5}
+h1,h2,h3,h4,h5{margin:0 0 8px;line-height:1.25}p{margin:0 0 10px}button{font-family:inherit;cursor:pointer}
+.container{max-width:1240px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:8px;border:none;font-weight:600;font-size:14px;transition:all .2s;text-decoration:none}
+.btn-primary{background:var(--gold);color:#1b1200}.btn-primary:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn-secondary{background:transparent;color:#fff;border:1.5px solid #fff}.btn-secondary:hover{background:#fff;color:var(--navy)}
+.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover{filter:brightness(1.1)}
+.btn-ghost{background:#eef1f5;color:var(--navy)}.btn-ghost:hover{background:#dfe5ee}
+.btn-danger{background:var(--red);color:#fff}
+.btn-sm{padding:6px 12px;font-size:13px;border-radius:6px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;border:1px solid var(--border)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:1000px){.g3,.g4,.g5{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.g2,.g3,.g4,.g5{grid-template-columns:1fr}}
+.mb{margin-bottom:16px}.flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.b-soon{background:#eef0f4;color:var(--muted)}.b-ok{background:#e0f3e8;color:var(--green)}.b-warn{background:#fdf1d6;color:var(--goldtxt)}.b-bad{background:#fbe4e0;color:var(--red)}.b-info{background:#e0edff;color:#1d4ed8}.b-purple{background:#efe7fb;color:#6d28d9}
+.tag{display:inline-block;background:#eef1f5;color:var(--navy);font-size:13px;padding:1px 8px;border-radius:5px;margin:2px 3px 2px 0;font-weight:600}
+.small{font-size:13px;color:var(--muted)}
+.toast-stack{position:fixed;top:16px;right:16px;z-index:9999;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--navy);color:#fff;padding:12px 16px;border-radius:8px;box-shadow:var(--shadow-lg);font-size:14px;max-width:360px;animation:slideIn .25s}
+.toast.success{background:#177a45}.toast.warn{background:#f2c14e;color:#3a2b00}.toast.danger{background:var(--red)}
+@keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+.modal-overlay{position:fixed;inset:0;background:rgba(15,25,40,.55);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:#fff;border-radius:14px;max-width:680px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:pop .2s}
+.modal-box.wide{max-width:900px}
+.modal-head{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:2}
+.modal-body{padding:22px}.modal-close{background:none;border:none;font-size:20px;color:var(--muted)}
+.tooltip-box{position:absolute;background:#17233a;color:#fff;padding:8px 12px;border-radius:8px;font-size:13px;z-index:9100;max-width:260px;box-shadow:var(--shadow-lg);pointer-events:none}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#c6cedb;border-radius:6px}
+.mobile-banner{display:none;background:var(--navy);color:#fff;text-align:center;padding:10px 16px;font-size:14px}
+@media(max-width:768px){.mobile-banner{display:block}.crm-frame-wrap{overflow-x:auto}.crm-app{min-width:1000px}}
+/* HERO & SECTIONS */
+.hero{background:linear-gradient(135deg,var(--navy),#163a66 60%,#0a1f3d);color:#fff;padding:76px 0 90px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(201,147,58,.28),transparent 70%)}
+.hero-inner{position:relative;z-index:2;max-width:780px}.hero h1{font-size:40px;font-weight:800;margin-bottom:16px}.hero p.sub{font-size:18px;color:#d5e0f1}
+.hero-badges{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}.hero-badges span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:14px}
+section{padding:60px 0}.sec-head{text-align:center;max-width:700px;margin:0 auto 34px}
+.eyebrow{color:var(--goldtxt);font-weight:700;font-size:13px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+.sec-head h2{font-size:28px;color:var(--navy)}.sec-head p{color:var(--muted)}
+.pain{border-top:4px solid var(--red)}.pain-icon{width:42px;height:42px;border-radius:10px;background:#fdeceb;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.pain h3{font-size:16px;color:var(--navy)}.pain p{color:var(--muted);font-size:14px;margin:0}
+.ind-tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ind-tab{padding:12px 20px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-weight:600;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.ind-tab.active{border-color:var(--gold);background:var(--navy);color:#fff}.ind-tab:disabled{opacity:.65;cursor:not-allowed}
+/* CRM FRAME */
+.crm-frame-wrap{background:#dfe4ec;border-radius:18px;padding:14px;box-shadow:var(--shadow-lg)}
+.browser-bar{display:flex;align-items:center;gap:8px;padding:6px 12px 10px}.bdot{width:11px;height:11px;border-radius:50%}
+.burl{flex:1;background:#fff;border-radius:7px;padding:5px 14px;font-size:13px;color:var(--muted);margin-left:10px}
+.crm-app{display:flex;background:#f6f7fb;border-radius:12px;overflow:hidden;height:820px;border:1px solid #c9d0de}
+.crm-sidebar{width:236px;background:var(--navy);color:#fff;display:flex;flex-direction:column;flex-shrink:0}
+.crm-logo{padding:16px 18px 10px;font-weight:800;font-size:18px;color:var(--gold2)}
+.mod-switch{display:flex;background:rgba(255,255,255,.1);margin:0 12px 12px;border-radius:9px;padding:3px}
+.mod-switch button{flex:1;background:transparent;border:none;color:#dbe5f5;font-size:13px;font-weight:700;padding:7px 2px;border-radius:7px}
+.mod-switch button.active{background:var(--gold);color:#1b1200}
+.crm-menu{flex:1;overflow-y:auto;padding:0 8px 10px}
+.mi{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;color:#dbe5f5;font-size:14px;font-weight:500;margin-bottom:2px;cursor:pointer;transition:background .2s}
+.mi:hover{background:rgba(255,255,255,.1);color:#fff}.mi.active{background:var(--gold);color:#1b1200;font-weight:700}
+.side-foot{padding:10px;border-top:1px solid rgba(255,255,255,.15);display:flex;flex-direction:column;gap:8px}
+.crm-main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{height:58px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;gap:12px;flex-shrink:0}
+.search{flex:1;max-width:340px;background:#f1f3f7;border-radius:8px;padding:8px 12px;font-size:14px;border:none;font-family:inherit}
+.iconbtn{width:36px;height:36px;border-radius:8px;background:#f1f3f7;display:flex;align-items:center;justify-content:center;position:relative;border:none;font-size:16px}
+.ndot{position:absolute;top:5px;right:5px;width:9px;height:9px;background:var(--red);border-radius:50%;border:2px solid #fff}
+.persona{padding:7px 10px;border-radius:8px;border:1px solid var(--border);font-size:14px;font-weight:600;color:var(--navy);background:#fff}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.crm-content{flex:1;overflow-y:auto;padding:20px;background:#f6f7fb}
+.ptitle{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.ptitle h2{font-size:20px;color:var(--navy);margin:0}.ptitle .sub{font-size:14px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border-radius:11px;padding:14px;border:1px solid var(--border)}
+.kpi .l{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}.kpi .v{font-size:22px;font-weight:800;color:var(--navy)}.kpi .d{font-size:13px;font-weight:700;margin-top:3px}
+.up{color:var(--green)}.down{color:var(--red)}
+.cbox{background:#fff;border-radius:11px;padding:14px;border:1px solid var(--border)}.cbox h4{font-size:14px;color:var(--navy);margin-bottom:8px}
+.cv{position:relative;height:220px}.cv.sm{height:140px}.cv.lg{height:280px}
+table.dt{width:100%;border-collapse:collapse;font-size:14px}
+table.dt th{text-align:left;padding:9px 10px;background:#eef1f6;color:#3f4c5f;font-weight:700;font-size:13px;white-space:nowrap}
+table.dt th.srt{cursor:pointer}table.dt th.srt:hover{background:#e1e7f0}
+table.dt td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:middle}table.dt tr.click{cursor:pointer}table.dt tr.click:hover td{background:#f4f7fb}
+.scroll-x{overflow-x:auto}
+.pill{padding:2px 9px;border-radius:999px;font-size:13px;font-weight:700;display:inline-block}
+.s-new,.s-open,.s-info{background:#e0edff;color:#1d4ed8}.s-contacted,.s-pending{background:#fdf1d6;color:var(--goldtxt)}.s-qualified,.s-resolved,.s-ok{background:#e0f3e8;color:var(--green)}.s-lost,.s-bad{background:#fbe4e0;color:var(--red)}.s-onhold{background:#efe7fb;color:#6d28d9}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--border);font-size:13px;font-weight:600;background:#fff;color:var(--muted)}.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--border);margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:9px 16px;border:none;background:none;font-weight:700;font-size:14px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}.tab.active{color:var(--navy);border-color:var(--gold)}
+.kanban{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px}
+.kcol{background:#eaeef5;border-radius:10px;min-width:210px;flex:1;padding:10px;min-height:300px}
+.kcol h5{font-size:13px;color:var(--navy);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;display:flex;justify-content:space-between}
+.kcol.dragover{background:#d8e4f6}
+.kcard{background:#fff;border-radius:9px;padding:10px 12px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,.1);cursor:grab;border-left:3px solid var(--gold);font-size:14px}
+.kcard.dragging{opacity:.4}.kcard .acc{font-weight:700;color:var(--navy)}.kcard .val{color:var(--goldtxt);font-weight:700}.kcard .meta{color:var(--muted);font-size:13px;margin-top:3px}
+.fr{margin-bottom:12px}.fr label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.fr input[type=text],.fr input[type=number],.fr input[type=date],.fr input[type=email],.fr select,.fr textarea,.inp{width:100%;padding:8px 11px;border-radius:7px;border:1px solid #c9d1de;font-size:14px;font-family:inherit;background:#fff}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cb{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:14px}
+input[type=range]{accent-color:var(--gold);width:100%}
+.intb{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.intb .dot{width:9px;height:9px;border-radius:50%;background:#22a05a}
+.matrix-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+table.matrix{border-collapse:collapse;width:100%;min-width:640px}
+table.matrix th,table.matrix td{border:1px solid #e6eaf1;text-align:center;font-size:13px;padding:0}
+table.matrix th{background:#eef1f6;padding:8px 4px;color:var(--navy)}table.matrix th.sel{background:#fbe9c6}
+table.matrix td.rl{background:#f6f7fb;text-align:left;padding:8px 10px;font-weight:700;color:var(--navy);white-space:nowrap}
+.slot{height:36px;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;color:#333}
+.avail{background:#d5f2df}.booked{background:#f6c9c1}.tentative{background:#fcea b6;background:#fbe9a8}.maint{background:#d8dbe0}.other{background:#cfe0fa}.mine{background:#b7e4c9;outline:2px solid var(--teal);outline-offset:-2px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 12px;font-size:13px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:13px;height:13px;border-radius:3px;display:inline-block}
+.syncs{display:flex;gap:14px;align-items:center;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.sstep{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px;color:var(--muted);font-weight:600}
+.sstep .c{width:44px;height:44px;border-radius:50%;background:#eef1f6;display:flex;align-items:center;justify-content:center;border:2px solid var(--border);transition:all .3s;font-weight:700}
+.sstep.done .c{background:#22a05a;border-color:#22a05a;color:#fff;transform:scale(1.1)}
+.mg{color:var(--green);font-weight:700}.mm{color:var(--yellow);font-weight:700}.mb2{color:var(--red);font-weight:700}
+.stepper{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;overflow-x:auto;padding:8px 0}
+.stp{display:flex;flex-direction:column;align-items:center;flex:1;min-width:110px;position:relative}
+.stp::after{content:"";position:absolute;top:19px;left:58%;width:84%;height:2px;background:#cdd5e2}.stp:last-child::after{display:none}
+.stp .n{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;z-index:1}
+.stp p{font-size:14px;text-align:center;font-weight:600;color:var(--navy);margin:8px 0 0}
+.integ{position:relative;height:600px;background:#fff;border-radius:14px;border:1px solid var(--border);overflow:hidden}
+.integ svg{position:absolute;inset:0;width:100%;height:100%}
+.hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,var(--navy),#163a66);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 0 0 12px rgba(201,147,58,.15);text-align:center;font-size:15px;z-index:3}
+.inode{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1.5px solid #c3cddd;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;color:var(--navy);box-shadow:var(--shadow);cursor:pointer;transition:all .2s;text-align:center;width:128px;z-index:2}
+.inode:hover,.inode.active{border-color:var(--gold);background:#fff8ea;box-shadow:var(--shadow-lg)}
+.metric{text-align:center}.metric .big{font-size:32px;font-weight:800;color:var(--navy)}.metric .lbl{font-size:14px;color:var(--muted);font-weight:600}
+.fcta{background:var(--navy);color:#fff;border-radius:18px;padding:40px}.fcta h2{color:#fff}
+.ff{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.ff input{padding:12px 14px;border-radius:8px;border:none;font-size:15px}.ff .full{grid-column:1/-1}
+@media(max-width:700px){.ff{grid-template-columns:1fr}}
+.tour-pop{position:fixed;background:var(--navy);color:#fff;padding:16px;border-radius:12px;width:330px;max-width:92vw;box-shadow:var(--shadow-lg);z-index:9500;font-size:14px;border:2px solid var(--gold)}
+.tour-hl{outline:3px solid var(--gold)!important;outline-offset:3px;border-radius:8px;position:relative;z-index:5}
+.split{display:flex;gap:12px;height:640px}.sl{width:320px;flex-shrink:0;overflow-y:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+.sr{flex:1;border:1px solid var(--border);border-radius:10px;background:#fff;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.convo{padding:11px 13px;border-bottom:1px solid var(--border);cursor:pointer}.convo:hover{background:#f6f8fb}.convo.active{background:#eaf1fb;border-left:4px solid var(--navy)}
+.convo.fresh{animation:pop .5s;background:#fff8e6}
+.convo .top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px}.convo .nm{font-weight:700;font-size:14px;color:var(--navy)}
+.convo .sn{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch{width:20px;height:20px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;flex-shrink:0}
+.chat-head{padding:12px 16px;border-bottom:1px solid var(--border)}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#fafbfd}
+.msg{max-width:72%;padding:8px 12px;border-radius:12px;font-size:14px}.msg.g{background:#e9edf4;align-self:flex-start}.msg.a{background:var(--teal);color:#fff;align-self:flex-end}.msg.n{background:#fdf1d6;align-self:center;font-size:13px;color:#6b4c0a;font-style:italic;max-width:85%}
+.composer{border-top:1px solid var(--border);padding:10px;display:flex;flex-direction:column;gap:8px}
+.sdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}.d-Online{background:#22a05a}.d-Busy{background:#f97316}.d-Away{background:#f2c14e}.d-Offline{background:#9aa3af}
+.acard{background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;transition:all .3s}.acard.hl{box-shadow:0 0 0 3px var(--gold);transform:scale(1.03);background:#fff8ea}
+.qitem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;background:#fff;border:1px solid var(--border);border-radius:8px;margin-bottom:7px}
+.flydot{position:fixed;width:18px;height:18px;border-radius:50%;background:var(--gold);transition:left .7s ease,top .7s ease;z-index:9800;box-shadow:0 0 0 6px rgba(201,147,58,.35);transform:translate(-50%,-50%)}
+.hm{display:grid;gap:2px}.hmc{height:24px;border-radius:3px;font-size:12px;display:flex;align-items:center;justify-content:center;color:#fff}
+.gantt{position:relative;height:30px;background:#eef1f6;border-radius:6px;margin-bottom:6px}.gantt div{position:absolute;top:3px;bottom:3px;border-radius:5px;color:#fff;font-size:13px;padding:0 8px;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.prog{width:100%;height:10px;background:#e6ebf3;border-radius:999px;overflow:hidden}.prog>div{height:100%;background:var(--gold);transition:width .4s}
+.jcanvas{background:#f1f4f9;border:2px dashed #c3cddd;border-radius:12px;min-height:240px;padding:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.jn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 12px;border-radius:10px;background:#fff;border:2px solid var(--border);font-size:14px;font-weight:700;min-width:150px;max-width:190px;text-align:center;cursor:pointer;transition:all .3s;position:relative}
+.jn.trigger{border-color:var(--teal)}.jn.condition{border-color:var(--gold)}.jn.action{border-color:var(--navy)}
+.jn.run{box-shadow:0 0 0 5px rgba(201,147,58,.45);transform:scale(1.06);background:#fff8ea}.jn.passed{background:#e8f6ee}
+.jn small{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase}
+.jarrow{color:#8793a6;font-size:20px;padding:0 4px}
+.pchip{display:inline-block;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:#fff;font-size:13px;font-weight:600;margin:3px;cursor:grab}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal .h{font-weight:700;font-size:13px;text-align:center;color:var(--muted)}
+.cal .day{min-height:78px;background:#fff;border:1px solid var(--border);border-radius:6px;padding:4px;font-size:13px}.cal .ev{background:var(--teal);color:#fff;border-radius:4px;padding:1px 5px;font-size:12px;margin-top:3px;cursor:pointer}
+.sim-box{background:#f6f8fb;border:1px dashed #b7c2d4;border-radius:10px;padding:12px}
+.wa{background:#dcf8c6;border-radius:10px;padding:10px 12px;font-size:14px;max-width:320px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.qr{display:grid;grid-template-columns:repeat(15,8px);gap:0;width:120px;height:120px;border:4px solid #fff;outline:1px solid #ccc}.qr i{width:8px;height:8px}
+.cloud span{display:inline-block;margin:4px 8px;font-weight:700}
+.pulse{animation:pulse 1s}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,147,58,.6)}100%{box-shadow:0 0 0 14px rgba(201,147,58,0)}}
+</style>
+</head>
+<body>
+<div class="mobile-banner">📱 Terbaik dilihat di desktop — demo tetap bisa di-scroll secara horizontal.</div>
+<div class="toast-stack" id="toastStack"></div>
+
+<!-- ============ HERO ============ -->
+<header class="hero"><div class="container hero-inner">
+  <h1>Satu CRM untuk Sales, Service, dan Marketing Hotel Anda — tanpa bentrok booking</h1>
+  <p class="sub">CRM ini menyatukan quotation MICE, layanan tamu omnichannel, dan kampanye marketing dalam satu sistem — terhubung langsung ke PMS, Booking Engine, dan OTA Anda.</p>
+  <div class="flex" style="margin-top:26px;gap:14px">
+    <button class="btn btn-primary" onclick="scrollToDemo()">▶ Coba Demo Interaktif</button>
+    <a class="btn btn-secondary" href="#" onclick="toast('Placeholder: tautan jadwal presentasi (isi dengan link kalender Anda).','success');return false;">📅 Jadwalkan Presentasi</a>
+  </div>
+  <div class="hero-badges"><span>🏨 Dibangun untuk Hospitality</span><span>🔗 Terhubung PMS / OTA / Booking Engine</span><span>⚡ Demo interaktif, data dummy</span></div>
+</div></header>
+<div class="container" style="margin-top:24px"><div role="note" style="background:#fff7ed;border:1px solid #f0b47a;border-left:5px solid #e0862b;border-radius:10px;padding:14px 18px;color:#1f2937"><b>Catatan:</b> Demo ini merupakan gambaran umum fitur CRM yang lazim dibutuhkan di industri hospitality. Ruang lingkup, fitur, dan alurnya perlu disesuaikan dengan requirement dan posibilitas integrasi dari existing system, serta disesuaikan kembali dengan produk dari iSystem Asia.</div></div>
+
+
+<!-- ============ PAIN POINTS ============ -->
+<section><div class="container">
+  <div class="sec-head"><div class="eyebrow">Masalah yang sering terjadi</div><h2>Kenapa hotel &amp; resort butuh CRM yang terhubung?</h2><p>Empat masalah ini berulang di tim Sales, Front Office, dan Marketing.</p></div>
+  <div class="grid g4">
+    <div class="card pain"><div class="pain-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg></div><h3>Double booking ruang MICE</h3><p>Ballroom ter-booking dua kali karena Sales, Front Office, dan OTA tidak melihat kalender yang sama secara real-time.</p></div>
+    <div class="card pain"><div class="pain-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Quotation lambat, margin tak terkontrol</h3><p>Proposal event butuh berhari-hari di Excel, tanpa visibilitas COGS dan margin saat diskon diberikan.</p></div>
+    <div class="card pain"><div class="pain-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="17" r="2.2"/><circle cx="19" cy="17" r="2.2"/><path d="M12 11v3M8 15l-2 1M16 15l2 1"/></svg></div><h3>Data tamu tersebar di PMS/OTA/Excel</h3><p>Riwayat menginap di PMS, chat di WhatsApp pribadi staf, histori event di Excel — tidak ada profil tamu tunggal.</p></div>
+    <div class="card pain"><div class="pain-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Marketing tak terhubung ke revenue</h3><p>Kampanye dikirim tanpa tahu siapa yang benar-benar booking setelahnya — tidak ada atribusi revenue.</p></div>
+  </div>
+</div></section>
+
+<!-- ============ INDUSTRY SELECTOR ============ -->
+<section style="background:#fff"><div class="container">
+  <div class="sec-head"><div class="eyebrow">Pilih Industri</div><h2>Demo ini dirancang untuk industri Hospitality</h2><p>Alur, modul, dan istilah mengikuti konteks hotel &amp; resort dengan segmen MICE/Group.</p></div>
+  <!-- Tambah industri baru: salin satu <button> di bawah, hapus atribut disabled & badge, lalu sambungkan ke DEMO_DATA industri tsb -->
+  <div class="ind-tabs" id="indTabs">
+    <button class="ind-tab active">🏨 Hospitality</button>
+    <button class="ind-tab" disabled>🏥 Healthcare <span class="badge b-soon">Segera Hadir</span></button>
+    <button class="ind-tab" disabled>🏢 Property <span class="badge b-soon">Segera Hadir</span></button>
+    <button class="ind-tab" disabled>🎓 Education <span class="badge b-soon">Segera Hadir</span></button>
+    <button class="ind-tab" disabled>🚗 Automotive <span class="badge b-soon">Segera Hadir</span></button>
+  </div>
+</div></section>
+
+<!-- ============ DEMO ============ -->
+<section id="demo-section"><div class="container">
+  <div class="sec-head"><div class="eyebrow">Demo Interaktif</div><h2>Coba langsung — ini aplikasinya, bukan video</h2><p>Data dummy: <strong>Hospitality CRM Use Case</strong>, Jakarta — 320 kamar, 6 ruang meeting. Klik menu apa saja di sidebar.</p></div>
+  <div class="flex" style="justify-content:center;margin-bottom:14px">
+    <button class="btn btn-primary" onclick="startTour()">🧭 Guided Tour</button>
+    <button class="btn btn-ghost" onclick="resetDemo()">↺ Reset Demo</button>
+  </div>
+  <div class="crm-frame-wrap">
+    <div class="browser-bar"><span class="bdot" style="background:#ff5f56"></span><span class="bdot" style="background:#ffbd2e"></span><span class="bdot" style="background:#27c93f"></span><div class="burl">🔒 demo/hospitality-crm-use-case</div></div>
+    <div class="crm-app">
+      <aside class="crm-sidebar">
+        <div class="crm-logo">⬡ Use Case CRM</div>
+        <div class="mod-switch">
+          <button id="mb-sales" class="active" onclick="goTo('sales',STATE.menu.sales)">Sales</button>
+          <button id="mb-service" onclick="goTo('service',STATE.menu.service)">Service</button>
+          <button id="mb-marketing" onclick="goTo('marketing',STATE.menu.marketing)">Marketing</button>
+        </div>
+        <nav class="crm-menu" id="crmMenu"></nav>
+        <div class="side-foot"><button class="btn btn-ghost btn-sm" onclick="startTour()">🧭 Guided Tour</button><button class="btn btn-ghost btn-sm" onclick="resetDemo()">↺ Reset Demo</button></div>
+      </aside>
+      <div class="crm-main">
+        <div class="topbar">
+          <input class="search" placeholder="🔍 Cari akun, tamu, atau case..." onkeydown="if(event.key==='Enter'){toast('Pencarian &quot;'+this.value+'&quot; (simulasi): 3 hasil ditemukan.','success')}">
+          <div class="sp"></div>
+          <select class="persona" id="personaSel" onchange="changePersona()" aria-label="Persona">
+            <option>Sales Manager</option><option>Front Office</option><option>Marketing</option><option>CS Agent</option>
+          </select>
+          <button class="iconbtn" aria-label="Notifikasi" onclick="showNotifs()">🔔<span class="ndot"></span></button>
+          <div class="avatar" id="topAvatar">SM</div>
+        </div>
+        <main class="crm-content" id="crmContent"></main>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ BUSINESS FLOW ============ -->
+<section style="background:#fff"><div class="container">
+  <div class="sec-head"><div class="eyebrow">Alur Bisnis</div><h2>Bagaimana ketiga modul saling terhubung</h2></div>
+  <div class="card mb"><h3 style="color:var(--navy)">Sales</h3><div class="stepper">
+    <div class="stp"><div class="n">1</div><p>Lead</p></div><div class="stp"><div class="n">2</div><p>Opportunity</p></div><div class="stp"><div class="n">3</div><p>Quotation (CPQ)</p></div><div class="stp"><div class="n">4</div><p>Approval</p></div><div class="stp"><div class="n">5</div><p>Contract</p></div><div class="stp"><div class="n" style="background:var(--teal)">6</div><p>Handover ke Service</p></div></div></div>
+  <div class="card mb"><h3 style="color:var(--navy)">Service</h3><div class="stepper">
+    <div class="stp"><div class="n">1</div><p>Case Masuk</p></div><div class="stp"><div class="n">2</div><p>Triage &amp; Round Robin</p></div><div class="stp"><div class="n">3</div><p>Penanganan</p></div><div class="stp"><div class="n">4</div><p>Resolusi</p></div><div class="stp"><div class="n" style="background:var(--teal)">5</div><p>Feedback / NPS</p></div></div></div>
+  <div class="card"><h3 style="color:var(--navy)">Marketing</h3><div class="stepper">
+    <div class="stp"><div class="n">1</div><p>Segmentasi</p></div><div class="stp"><div class="n">2</div><p>Kampanye/Event</p></div><div class="stp"><div class="n">3</div><p>Lead Capture</p></div><div class="stp"><div class="n">4</div><p>Nurturing</p></div><div class="stp"><div class="n">5</div><p>Konversi</p></div><div class="stp"><div class="n">6</div><p>Loyalitas</p></div><div class="stp"><div class="n" style="background:var(--teal)">7</div><p>Atribusi Revenue</p></div></div></div>
+</div></section>
+
+<!-- ============ INTEGRATION MAP ============ -->
+<section><div class="container">
+  <div class="sec-head"><div class="eyebrow">Integration Map</div><h2>CRM sebagai hub, bukan sistem terisolasi</h2><p>Klik tiap node untuk melihat data masuk/keluar, frekuensi sinkronisasi, dan modul yang memakainya.</p></div>
+  <div class="integ" id="integMap"></div>
+  <div class="card" id="integPanel" style="margin-top:14px"><p class="small" style="margin:0">👆 Pilih salah satu node di peta untuk melihat detail integrasinya.</p></div>
+</div></section>
+
+<!-- ============ RESULTS ============ -->
+<section style="background:#fff"><div class="container">
+  <div class="sec-head"><div class="eyebrow">Hasil yang Diharapkan <span class="badge b-warn">ilustrasi</span></div><h2>Dampak yang biasa ditargetkan hotel sejenis</h2><p>Angka berikut ilustrasi untuk menggambarkan potensi dampak, bukan jaminan hasil.</p></div>
+  <div class="grid g4">
+    <div class="card metric"><div class="big">-62%</div><div class="lbl">Waktu pembuatan quotation</div><span class="badge b-warn">ilustrasi</span></div>
+    <div class="card metric"><div class="big">+18%</div><div class="lbl">Win rate opportunity MICE</div><span class="badge b-warn">ilustrasi</span></div>
+    <div class="card metric"><div class="big">0</div><div class="lbl">Bentrok booking ruang &amp; kamar</div><span class="badge b-warn">ilustrasi</span></div>
+    <div class="card metric"><div class="big">-41%</div><div class="lbl">First Response Time (FRT)</div><span class="badge b-warn">ilustrasi</span></div>
+    <div class="card metric"><div class="big">+27%</div><div class="lbl">Revenue ter-atribusi ke marketing</div><span class="badge b-warn">ilustrasi</span></div>
+    <div class="card metric"><div class="big">+0,6</div><div class="lbl">Kenaikan skor CSAT (skala 5)</div><span class="badge b-warn">ilustrasi</span></div>
+    <div class="card metric"><div class="big">+22%</div><div class="lbl">Repeat stay member loyalty</div><span class="badge b-warn">ilustrasi</span></div>
+    <div class="card metric"><div class="big">-35%</div><div class="lbl">Review negatif tanpa respons</div><span class="badge b-warn">ilustrasi</span></div>
+  </div>
+</div></section>
+
+<!-- ============ CTA ============ -->
+<section><div class="container"><div class="fcta">
+  <h2>Lihat bagaimana CRM ini bekerja untuk hotel Anda</h2>
+  <p style="color:#d5e0f1">Tinggalkan kontak Anda, tim kami akan menjadwalkan sesi presentasi singkat.</p>
+  <div class="ff" id="ctaForm">
+    <input type="text" id="fNama" placeholder="Nama lengkap" aria-label="Nama lengkap"><input type="text" id="fHotel" placeholder="Nama hotel / properti" aria-label="Nama hotel">
+    <input type="email" id="fEmail" placeholder="Email kerja" aria-label="Email"><input type="text" id="fWA" placeholder="Nomor WhatsApp" aria-label="WhatsApp">
+    <button class="btn btn-primary full" style="justify-content:center" onclick="submitLead()">Kirim &amp; Jadwalkan Presentasi</button>
+  </div>
+</div></div></section>
+<footer style="text-align:center;padding:26px;color:var(--muted);font-size:14px">© 2026 Use Case CRM Hospitality — Demo ini memakai data dummy untuk keperluan ilustrasi.</footer>
+<div id="modalRoot"></div>
+
+<script>
+/* =====================================================================
+   BAGIAN 1 — DEMO_DATA: SEMUA DATA DUMMY. Edit data di sini saja.
+===================================================================== */
+const DEMO_DATA = {
+  hotel:{nama:"Hospitality CRM Use Case",lokasi:"Jakarta",kamar:320,gm:"Bpk. Hendra Wijaya"},
+  leads:[
+    {id:"L-001",nama:"PT Bank Artha Sentosa",pic:"Dinda",status:"New",sumber:"Website Form",tgl:"2026-12-01"},
+    {id:"L-002",nama:"Kementerian Koordinator X",pic:"Rama",status:"Contacted",sumber:"Referral",tgl:"2026-12-03"},
+    {id:"L-003",nama:"PT Telko Jaya Nusantara",pic:"Dinda",status:"Qualified",sumber:"Campaign Email",tgl:"2026-12-05",conv:true},
+    {id:"L-004",nama:"Yayasan Pendidikan Mandiri",pic:"Rama",status:"Lost",sumber:"Cold Call",tgl:"2026-11-20"},
+    {id:"L-005",nama:"PT Garuda Cipta Abadi",pic:"Sinta",status:"New",sumber:"Google Ads",tgl:"2026-12-10"}],
+  opportunities:[
+    {id:"OP-101",akun:"PT Bank Artha Sentosa",nilai:185000000,pic:"Dinda",prob:60,close:"2026-12-20",stage:"Proposal",kontak:"Budi Santoso (Procurement)",aktivitas:["Meeting kickoff 1 Des","Site visit Ballroom A 3 Des"],quotation:"QT-2026-0098 v2"},
+    {id:"OP-102",akun:"PT Telko Jaya Nusantara",nilai:320000000,pic:"Dinda",prob:75,close:"2026-12-18",stage:"Negotiation",kontak:"Maria Oktaviani (HR Director)",aktivitas:["Quotation terkirim 5 Des","Request diskon tambahan 9 Des"],quotation:"QT-2026-0101 v3"},
+    {id:"OP-103",akun:"Kemenko X",nilai:95000000,pic:"Rama",prob:40,close:"2027-01-10",stage:"Qualified",kontak:"Sekretariat Acara",aktivitas:["Kualifikasi via telepon"],quotation:"-"},
+    {id:"OP-104",akun:"PT Garuda Cipta Abadi",nilai:410000000,pic:"Sinta",prob:100,close:"2026-12-08",stage:"Won",kontak:"Andi Wijaya (CEO Office)",aktivitas:["Kontrak ditandatangani","BEO dikirim ke Service"],quotation:"QT-2026-0087 v1"},
+    {id:"OP-105",akun:"Universitas Cakrawala",nilai:60000000,pic:"Rama",prob:20,close:"2027-01-05",stage:"New",kontak:"Panitia Wisuda",aktivitas:["Inbound inquiry"],quotation:"-"},
+    {id:"OP-106",akun:"PT Maju Bersama Tbk",nilai:275000000,pic:"Sinta",prob:0,close:"2027-01-15",stage:"Lost",kontak:"Event Committee",aktivitas:["Kalah dari kompetitor (harga)"],quotation:"QT-2026-0075 v1"}],
+  cogsItems:[
+    {item:"Sewa Ballroom A (full day)",harga:45000000,cogs:14000000,dept:"Meeting Room",rinci:"Utilities 6jt, Labor 5jt, Vendor 3jt"},
+    {item:"Coffee Break 2x (200 pax)",harga:30000000,cogs:12500000,dept:"F&B",rinci:"Food cost 9jt, Labor 2,5jt, Utilities 1jt"},
+    {item:"Lunch Buffet (200 pax)",harga:60000000,cogs:27000000,dept:"F&B",rinci:"Food cost 20jt, Labor 5jt, Utilities 2jt"},
+    {item:"Gala Dinner (200 pax)",harga:90000000,cogs:48000000,dept:"F&B",rinci:"Food cost 34jt, Labor 8jt, Vendor 6jt"},
+    {item:"Kamar Deluxe x40 malam",harga:72000000,cogs:38000000,dept:"Rooms",rinci:"Labor 14jt, Utilities 12jt, Amenities 12jt"},
+    {item:"Sound System + LCD",harga:15000000,cogs:5000000,dept:"Other Services",rinci:"Vendor 4jt, Labor 1jt"},
+    {item:"Airport Transfer x10",harga:8000000,cogs:5500000,dept:"Other Services",rinci:"Vendor 5,5jt"}],
+  miceRooms:[
+    {nama:"Ballroom A",kapasitas:{Theatre:600,Classroom:300,Banquet:400,"U-Shape":100,Cocktail:500}},
+    {nama:"Ballroom B",kapasitas:{Theatre:400,Classroom:200,Banquet:280,"U-Shape":80,Cocktail:350}},
+    {nama:"Meeting Room 1",kapasitas:{Theatre:80,Classroom:50,Banquet:60,"U-Shape":30,Cocktail:70}},
+    {nama:"Meeting Room 2",kapasitas:{Theatre:80,Classroom:50,Banquet:60,"U-Shape":30,Cocktail:70}},
+    {nama:"Meeting Room 3",kapasitas:{Theatre:60,Classroom:40,Banquet:45,"U-Shape":25,Cocktail:50}},
+    {nama:"Meeting Room 4",kapasitas:{Theatre:60,Classroom:40,Banquet:45,"U-Shape":25,Cocktail:50}}],
+  roomTypes:[{nama:"Deluxe",total:220,existing:[55,73,61,48,40]},{nama:"Suite",total:70,existing:[20,28,22,15,12]},{nama:"Connecting Room",total:30,existing:[6,9,8,5,4]}],
+  miceDays:["12 Des","13 Des","14 Des","15 Des","16 Des"],
+  miceBookings:{
+    "Ballroom A|0":{status:"booked",sumber:"PMS",nama:"Bank XYZ Annual Meeting",pax:350,jam:"08:00–17:00"},
+    "Ballroom A|1":{status:"booked",sumber:"PMS",nama:"Bank XYZ Annual Meeting (hari 2)",pax:350,jam:"08:00–17:00"},
+    "Ballroom B|2":{status:"tentative",sumber:"Sales Hold",nama:"PT Lintas Benua (hold internal)",pax:220,jam:"09:00–16:00"},
+    "Meeting Room 1|0":{status:"maint",sumber:"Engineering",nama:"Perbaikan AC terjadwal",pax:0,jam:"Sepanjang hari"},
+    "Meeting Room 3|3":{status:"other",sumber:"Sales lain (Sinta)",nama:"Block grup OP-106",pax:60,jam:"13:00–18:00"},
+    "Meeting Room 2|4":{status:"booked",sumber:"Booking Engine",nama:"Workshop online booking",pax:40,jam:"09:00–12:00"},
+    "Deluxe|1":{status:"booked",sumber:"OTA",nama:"OTA — 18 kamar grup wisata",pax:0,jam:"Malam"},
+    "Deluxe|2":{status:"booked",sumber:"Booking Engine",nama:"Direct booking individual (12 kamar)",pax:0,jam:"Malam"},
+    "Suite|3":{status:"tentative",sumber:"PMS",nama:"VIP hold — delegasi tamu negara",pax:0,jam:"Malam"},
+    "Connecting Room|0":{status:"booked",sumber:"PMS",nama:"Keluarga besar (6 kamar)",pax:0,jam:"Malam"}},
+  audit:[{t:"09:14",u:"Dinda (Sales)",a:"Hold Ballroom A 12–13 Des (dilepas otomatis)",d:"Chrome / Windows"},{t:"09:40",u:"System",a:"Auto-release job dijadwalkan H-1 cut-off",d:"-"}],
+  convos:[
+    {id:"CS-3301",tamu:"Ibu Ratna Dewi",ch:"WhatsApp",time:"14:58",status:"Open",agent:"Fajar",sla:95,lang:"id",msgs:[{f:"g",t:"Selamat siang, kamar 1208 belum dibersihkan sejak pagi."}]},
+    {id:"CS-3306",tamu:"@travelwithme",ch:"Instagram DM",time:"15:01",status:"Open",agent:"Fajar",sla:110,lang:"id",msgs:[{f:"g",t:"Min, promo akhir tahun masih berlaku?"}]},
+    {id:"CS-3307",tamu:"Rina (Web Live Chat)",ch:"Live Chat",time:"15:03",status:"Pending",agent:"Clara",sla:400,lang:"id",msgs:[{f:"g",t:"Apakah ada paket meeting half day?"},{f:"a",t:"Ada, Kak. Boleh info jumlah peserta dan tanggalnya?"}]},
+    {id:"CS-3308",tamu:"Michael T.",ch:"Telegram",time:"14:40",status:"Open",agent:"Nadia",sla:30,lang:"en",msgs:[{f:"g",t:"Hi, can I get a late check-out tomorrow?"}]},
+    {id:"CS-3302",tamu:"Mr. John Carter",ch:"Email",time:"14:15",status:"Pending",agent:"Nadia",sla:11000,lang:"en",msgs:[{f:"g",t:"Requesting invoice copy for my stay last week (folio #77120)."}]},
+    {id:"CS-3303",tamu:"Guest #88213",ch:"OTA Messaging",time:"14:50",status:"Open",agent:"Belum di-assign",sla:480,lang:"id",booking:{kamar:"512 Deluxe",ci:"15 Des",co:"17 Des",nama:"Ahmad Fauzi",ref:"BK-88213 (via OTA)"},msgs:[{f:"g",t:"Bisa minta extra bed untuk kamar 512?"}]},
+    {id:"CS-3304",tamu:"Google Review — Andri P.",ch:"Review",time:"13:55",status:"Open",agent:"Yoga",sla:null,lang:"id",msgs:[{f:"g",t:"Review 2★: Pelayanan lambat, kamar bising dari lift. (Case otomatis dari kata kunci: lambat, bising)"}]},
+    {id:"CS-3305",tamu:"Event Bank XYZ (BEO-220)",ch:"Internal",time:"12:10",status:"On Hold",agent:"Tim Banquet",sla:null,lang:"id",msgs:[{f:"g",t:"Checklist setup Ballroom A — Banquet: menunggu konfirmasi layout final."}]}],
+  agents:[
+    {nama:"Fajar",status:"Online",aktif:2,maks:5,skill:["Bahasa Indonesia","MICE Request"],aht:"6m 20s",csat:4.6,senior:false,login:"07:55",aux:38,handled:24,frt:"1m 40s"},
+    {nama:"Nadia",status:"Busy",aktif:4,maks:5,skill:["English","Billing","VIP"],aht:"8m 05s",csat:4.8,senior:true,login:"07:50",aux:44,handled:19,frt:"1m 55s"},
+    {nama:"Yoga",status:"Away",aktif:1,maks:4,skill:["Bahasa Indonesia","Complaint"],aht:"7m 40s",csat:4.3,senior:false,login:"08:02",aux:62,handled:15,frt:"2m 20s"},
+    {nama:"Clara",status:"Online",aktif:3,maks:5,skill:["English","VIP","MICE Request"],aht:"5m 50s",csat:4.9,senior:true,login:"07:58",aux:30,handled:27,frt:"1m 25s"},
+    {nama:"Deni",status:"Offline",aktif:0,maks:4,skill:["Bahasa Indonesia","Billing"],aht:"9m 10s",csat:4.2,senior:false,login:"-",aux:0,handled:0,frt:"-"}],
+  queue:[
+    {id:"Q-1",tamu:"Mrs. Kim (WA)",tags:["English"]},{id:"Q-2",tamu:"PT Alfa Global (WA)",tags:["Bahasa Indonesia","MICE Request"]},{id:"Q-3",tamu:"Bpk. Suryo (Telepon)",tags:["Complaint","VIP"]}],
+  beos:[{id:"BEO-220",nama:"Bank XYZ Annual Meeting",room:"Ballroom A",tgl:"12–13 Des",pax:350,
+    tasks:[{d:"Engineering",t:"Cek AC, lighting, sound check",s:"Done",c:["Selesai H-1 18.00"]},{d:"F&B",t:"Menu coffee break & lunch 350 pax",s:"In Progress",c:[]},{d:"Housekeeping",t:"Persiapan 60 kamar grup",s:"In Progress",c:[]},{d:"Front Office",t:"Rooming list & welcome desk",s:"Belum Mulai",c:[]},{d:"Banquet",t:"Setup layout Theatre 350",s:"Belum Mulai",c:["Menunggu layout final"]}]}],
+  reviews:[
+    {id:"R1",reviewer:"Andri P.",platform:"Google",rating:2,teks:"Pelayanan lambat, kamar bising dari lift, agak mengecewakan untuk harga segini.",tgl:"2026-12-11",status:"Belum Direspons"},
+    {id:"R2",reviewer:"Lily Tan",platform:"Booking.com",rating:5,teks:"Staff sangat ramah, sarapan enak, lokasi strategis untuk meeting!",tgl:"2026-12-10",status:"Sudah Direspons"},
+    {id:"R3",reviewer:"Hendra K.",platform:"TripAdvisor",rating:3,teks:"Kamar oke tapi AC kurang dingin, F&B harga agak mahal.",tgl:"2026-12-09",status:"Draft Tersimpan"},
+    {id:"R4",reviewer:"Siska M.",platform:"Agoda",rating:1,teks:"Check-in lama, kamar kotor dan bau rokok padahal pesan non-smoking.",tgl:"2026-12-08",status:"Belum Direspons"},
+    {id:"R5",reviewer:"David R.",platform:"Traveloka",rating:4,teks:"Event MICE kami lancar, tim banquet sangat membantu.",tgl:"2026-12-07",status:"Sudah Direspons"},
+    {id:"R6",reviewer:"Mega W.",platform:"Google",rating:5,teks:"Ballroom megah, gala dinner luar biasa. Recommended!",tgl:"2026-12-06",status:"Sudah Direspons"}],
+  revTemplates:{
+    "Pujian":"Yth. {nama}, terima kasih atas ulasan yang luar biasa! Kami di {hotel} senang Anda menikmati menginap bersama kami. Kami menantikan kunjungan Anda berikutnya. Salam hangat, {gm}.",
+    "Komplain Kamar":"Yth. {nama}, mohon maaf atas ketidaknyamanan pada kamar Anda. Tim kami sudah menindaklanjuti dan kami ingin menghubungi Anda secara langsung. Salam, {gm} — {hotel}.",
+    "Komplain F&B":"Yth. {nama}, kami menyesal pengalaman F&B Anda belum sesuai harapan. Masukan Anda sudah kami teruskan ke Executive Chef. Hormat kami, {gm} — {hotel}.",
+    "Komplain Harga":"Yth. {nama}, terima kasih atas masukan terkait harga. Kami selalu berupaya memberikan nilai terbaik, dan siap membantu dengan penawaran khusus pada kunjungan berikutnya. {gm}, {hotel}."},
+  revKeywords:["terlambat","kotor","rusak","bising","mengecewakan"],
+  revPool:[{reviewer:"Tono S.",platform:"Google",rating:1,teks:"Sarapan terlambat disajikan dan meja kotor, mengecewakan sekali."},{reviewer:"Wendy L.",platform:"TripAdvisor",rating:2,teks:"AC rusak dan kamar bising dari jalan."},{reviewer:"Putri A.",platform:"Booking.com",rating:5,teks:"Pelayanan prima, kamar bersih dan nyaman!"}],
+  waTemplates:[{n:"Sambutan",t:"Halo {nama}, terima kasih telah menghubungi {hotel}. Ada yang bisa kami bantu?"},{n:"Permintaan maaf housekeeping",t:"Mohon maaf {nama}, tim housekeeping kami segera ke kamar Anda dalam 15 menit."},{n:"Info invoice",t:"Dear {nama}, we have attached the invoice copy. Please let us know if you need anything else. — {hotel}"},{n:"Konfirmasi late check-out",t:"Halo {nama}, late check-out sampai 14.00 sudah kami setujui. Salam, {hotel}."}],
+  kb:[{q:"Prosedur late check-out",a:"Member Gold/Platinum gratis hingga 14.00. Tamu lain dikenai 50% rate jika lewat 13.00."},{q:"Kebijakan pembatalan MICE",a:"Pembatalan H-14 dikenakan 50% dari DP; H-7 dikenakan 100% DP."},{q:"Penanganan komplain kebisingan",a:"Tawarkan pindah kamar, catat di Guest 360°, eskalasi ke Duty Manager jika berulang."},{q:"Jam operasional fasilitas",a:"Kolam renang 06.00–21.00, Gym 24 jam, Lounge 11.00–23.00."},{q:"Extra bed & baby cot",a:"Extra bed Rp 350.000/malam, baby cot gratis (permintaan 24 jam sebelumnya)."}],
+  slaRules:[{tipe:"Chat",channel:"WhatsApp / Telegram / IG / Live Chat",frt:2,resolve:60},{tipe:"Ticket",channel:"Email",frt:240,resolve:1440},{tipe:"Guest Request",channel:"OTA Messaging",frt:10,resolve:120},{tipe:"Review Response",channel:"Google / OTA Review",frt:480,resolve:1440},{tipe:"Event Service",channel:"Internal BEO",frt:60,resolve:2880}],
+  escLog:[{t:"13:42",txt:"CS-3302 (Email) — 30 menit sebelum breach: notifikasi ke Supervisor Wulan"},{t:"12:05",txt:"CS-3290 (WA) — breach FRT: di-assign ulang dari Yoga ke Clara"}],
+  surveys:[{tamu:"Ibu Ratna Dewi",nps:9,csat:5,ch:"WhatsApp",txt:"Respon cepat, terima kasih!"},{tamu:"Mr. John Carter",nps:8,csat:4,ch:"Email",txt:"Invoice diterima, tapi agak lama."},{tamu:"Bpk. Joko",nps:4,csat:2,ch:"WhatsApp",txt:"Masalah AC lama diperbaiki."},{tamu:"Lily Tan",nps:10,csat:5,ch:"Email",txt:"Pelayanan luar biasa."},{tamu:"Sari M.",nps:7,csat:4,ch:"WhatsApp",txt:"Cukup baik."}],
+  wfm:{channels:[{n:"WhatsApp",target:120,actual:108},{n:"Instagram DM",target:180,actual:150},{n:"Telegram",target:120,actual:135},{n:"Live Chat",target:60,actual:52},{n:"Email",target:14400,actual:18720},{n:"OTA Messaging",target:600,actual:540}],aht:{talk:290,hold:42,acw:68},occ:78,csat:4.6,sla:93.4,backlog:7,conc:2.3,
+    aux:{Break:42,Training:12,Admin:21,Meeting:15,Away:10},
+    frtHour:[95,102,110,118,124,130,112,108,99,105,115,108],ahtHour:[360,372,388,401,415,430,402,395,380,388,396,400],
+    heat:[[3,5,8,9,7,6,8,9,7,4,3,2,1],[4,6,9,10,8,7,9,10,8,5,3,2,1],[3,5,8,9,9,7,8,9,7,4,3,2,1],[4,6,8,10,9,8,9,10,9,5,4,2,2],[5,7,10,12,10,9,10,12,10,7,5,3,2],[6,8,11,12,11,10,11,12,11,9,7,5,3],[5,6,9,10,9,8,9,10,9,7,5,3,2]],
+    volCh:[120,64,28,45,38,52]},
+  segments:[{n:"Corporate pernah MICE >100 pax (12 bln terakhir)",jml:184,upd:"2026-12-10",krit:"Segmen=Corporate AND MICE pax>100"},{n:"Member Silver belum menginap >6 bulan",jml:412,upd:"2026-12-09",krit:"Tier=Silver AND Last stay>6 bln"},{n:"Tamu leisure yang open email tapi belum booking",jml:938,upd:"2026-12-11",krit:"Segmen=Leisure AND Open email AND Booking=0"}],
+  campaigns:[
+    {id:"C1",nama:"Promo Akhir Tahun — Gala & Kamar",tipe:"Email Blast",status:"Running",target:"Tamu leisure open email",penerima:5200,open:38,click:11,konv:3.2,revenue:145000000,biaya:22000000},
+    {id:"C2",nama:"WA Broadcast Corporate MICE Q1",tipe:"WhatsApp Broadcast",status:"Scheduled",target:"Corporate pernah MICE >100 pax",penerima:184,open:0,click:0,konv:0,revenue:0,biaya:4000000},
+    {id:"C3",nama:"Reminder Member Silver Dormant",tipe:"Email Blast",status:"Completed",target:"Member Silver belum menginap >6 bulan",penerima:412,open:29,click:8,konv:2.1,revenue:38000000,biaya:3000000},
+    {id:"C4",nama:"Push Notif Weekend Staycation",tipe:"Push Notif",status:"Paused",target:"Tamu leisure open email",penerima:2100,open:21,click:5,konv:1.1,revenue:12000000,biaya:2500000},
+    {id:"C5",nama:"Draft: Wedding Package 2027",tipe:"Social Post",status:"Draft",target:"-",penerima:0,open:0,click:0,konv:0,revenue:0,biaya:0}],
+  clickers:[{n:"Maria Oktaviani",p:"PT Telko Jaya Nusantara"},{n:"Budi Hartono",p:"PT Sinar Konvensi"},{n:"Dewi Kusuma",p:"Yayasan Cahaya Bangsa"},{n:"Rizky Aditya",p:"PT Nusa Logistik"}],
+  mktEvents:[
+    {id:"E1",nama:"Bazaar UMKM Nusantara",tgl:"2026-12-06",tipe:"Public",venue:"Ballroom B",kap:300,reg:290,budget:25000000,pic:"Marketing"},
+    {id:"E2",nama:"Food Festival Nusantara",tgl:"2026-12-20",tipe:"Public",venue:"Ballroom B",kap:300,reg:210,budget:60000000,pic:"F&B + Marketing"},
+    {id:"E3",nama:"Wedding Expo Akhir Tahun",tgl:"2026-12-27",tipe:"Hybrid",venue:"Ballroom A",kap:500,reg:380,budget:90000000,pic:"Sales + Marketing"},
+    {id:"E4",nama:"Gala Dinner Tahun Baru",tgl:"2026-12-31",tipe:"Public",venue:"Ballroom A",kap:450,reg:402,budget:120000000,pic:"F&B"},
+    {id:"E5",nama:"Corporate Gathering Promo Preview",tgl:"2027-01-08",tipe:"Invite-only",venue:"Meeting Room 2",kap:60,reg:45,budget:15000000,pic:"Sales"},
+    {id:"E6",nama:"Imlek Dinner Special",tgl:"2027-01-17",tipe:"Public",venue:"Ballroom B",kap:250,reg:120,budget:45000000,pic:"F&B"}],
+  members:[
+    {nama:"Ratna Dewi",tier:"Gold",poin:4200,exp:300,inap:14,spend:62000000,join:"2023-04-10",status:"Aktif"},
+    {nama:"Budi Santoso",tier:"Silver",poin:2850,exp:0,inap:4,spend:18000000,join:"2024-11-02",status:"Aktif"},
+    {nama:"PT Garuda Cipta Abadi",tier:"Platinum",poin:15800,exp:1200,inap:8,spend:410000000,join:"2022-01-15",status:"Aktif"},
+    {nama:"Siska M.",tier:"Silver",poin:150,exp:150,inap:1,spend:4500000,join:"2026-10-01",status:"Tidak Aktif"},
+    {nama:"Hendra K.",tier:"Gold",poin:5100,exp:400,inap:9,spend:48000000,join:"2023-09-21",status:"Aktif"}],
+  tiers:[{n:"Silver",min:0,warna:"#8a94a3",icon:"🥈",benefit:["Diskon kamar 5%","Late check-out s/d 13.00"]},{n:"Gold",min:3000,warna:"#C9933A",icon:"🥇",benefit:["Diskon kamar 10%","Late check-out gratis","Akses lounge"]},{n:"Platinum",min:10000,warna:"#0F2D52",icon:"💎",benefit:["Diskon kamar 15%","Late check-out gratis","Akses lounge","Priority MICE pricing","Undangan event eksklusif"]}],
+  pointRules:{rooms:1,fnb:0.5,mice:2,bday:2,early:50,redeemPoin:100,redeemNilai:10000,minRedeem:500,expiry:12},
+  mktTemplates:[{id:"T1",n:"Promo Akhir Tahun (Email)",ch:"Email",subj:"Liburan akhir tahun di {hotel}, {nama}?",body:"Halo {nama},\n\nNikmati paket menginap + gala dinner spesial akhir tahun di {hotel}. Hemat hingga 25% untuk pemesanan sebelum 20 Desember.\n\nSalam hangat,\nTim {hotel}"},{id:"T2",n:"Penawaran MICE Q1 (WhatsApp)",ch:"WhatsApp",subj:"-",body:"Halo {nama}, rencana event perusahaan Q1? {hotel} punya paket meeting + kamar mulai Rp 450.000/pax. Balas YA untuk quotation cepat."},{id:"T3",n:"Reminder Member Dormant",ch:"Email",subj:"Kami rindu Anda, {nama}",body:"Halo {nama},\n\nPoin Anda hampir kadaluarsa! Gunakan untuk diskon menginap di {hotel} bulan ini."}],
+  leadForms:[{id:"F1",n:"Form Inquiry MICE",fields:{Nama:true,Perusahaan:true,Email:true,"No. WhatsApp":true,"Jumlah Peserta":true,"Tanggal Event":false}},{id:"F2",n:"Form Wedding Expo",fields:{Nama:true,Perusahaan:false,Email:true,"No. WhatsApp":true,"Jumlah Peserta":true,"Tanggal Event":true}}],
+  journeys:[
+    {n:"Onboarding member baru",nodes:[{t:"trigger",l:"Tamu baru daftar loyalty"},{t:"action",l:"Kirim Email"},{t:"action",l:"Tambah poin bonus"},{t:"action",l:"Tunggu X hari"},{t:"action",l:"Kirim WA"}]},
+    {n:"Re-engagement 6 bulan tidak menginap",nodes:[{t:"trigger",l:"Tidak buka email >30 hari"},{t:"condition",l:"Tier = Silver?"},{t:"action",l:"Kirim Email"},{t:"action",l:"Tunggu X hari"},{t:"condition",l:"Channel preferensi = WA?"},{t:"action",l:"Kirim WA"},{t:"action",l:"Tambah poin bonus"}]},
+    {n:"Upsell MICE segmen corporate",nodes:[{t:"trigger",l:"Tag segment berubah"},{t:"condition",l:"Pernah booking MICE?"},{t:"condition",l:"Spending >Rp 5 juta?"},{t:"action",l:"Kirim Email"},{t:"action",l:"Assign ke Sales sebagai Lead"},{t:"action",l:"Ubah tier"}]}],
+  jOpts:{trigger:["Tamu baru daftar loyalty","Event registrasi","Form web diisi","Tag segment berubah","Tidak buka email >30 hari"],condition:["Tier = Silver?","Pernah booking MICE?","Spending >Rp 5 juta?","Channel preferensi = WA?"],action:["Kirim Email","Kirim WA","Tambah poin bonus","Assign ke Sales sebagai Lead","Ubah tier","Tunggu X hari"]},
+  attrib:{channels:["Email","WhatsApp","Google Ads","OTA","Referral","Loyalty Redeem","Event"],revenue:[210,165,120,310,90,75,140],biaya:[25,18,60,95,10,8,40],trend:[310,350,420,460,540,610],seg:{"Semua":1,"Corporate MICE":0.55,"Leisure":0.3,"Member Loyalty":0.15}},
+  integrations:[
+    {n:"PMS",ic:"🏨",masuk:"Reservasi, status kamar, folio, check-in/out",keluar:"Block kamar grup, rooming list",freq:"Real-time (webhook) + rekonsiliasi 5 menit",mod:"Sales (MICE), Service (Guest 360°), Marketing (Loyalty)"},
+    {n:"Booking Engine",ic:"🌐",masuk:"Booking langsung online, inventori kamar",keluar:"Penutupan inventori saat block/hold",freq:"Real-time",mod:"Sales (MICE), Marketing"},
+    {n:"OTA / Channel Manager",ic:"🧳",masuk:"Reservasi OTA, allotment, guest messaging",keluar:"Update ketersediaan & rate",freq:"Setiap 1–5 menit",mod:"Sales (MICE), Service (Inbox OTA)"},
+    {n:"Payment",ic:"💳",masuk:"Status DP & pelunasan",keluar:"Payment link di quotation",freq:"Real-time (webhook)",mod:"Sales (Contracts), Service"},
+    {n:"WhatsApp / Email",ic:"💬",masuk:"Pesan tamu, balasan, status baca",keluar:"Quotation, broadcast, notifikasi",freq:"Real-time",mod:"Sales, Service (Inbox), Marketing (Campaign)"},
+    {n:"Accounting / ERP",ic:"📒",masuk:"Master COGS, cost center, invoice status",keluar:"Kontrak won, invoice draft",freq:"Terjadwal harian 02.00",mod:"Sales (COGS & Margin, Contracts)"},
+    {n:"POS",ic:"🍽️",masuk:"Transaksi F&B, spending tamu",keluar:"Diskon member, tarif event",freq:"Setiap 15 menit",mod:"Service (Guest 360°), Marketing (Loyalty)"},
+    {n:"BI",ic:"📊",masuk:"-",keluar:"Dataset pipeline, case, kampanye, atribusi",freq:"Terjadwal per jam",mod:"Semua modul (Reports, Attribution)"},
+    {n:"Google Business Profile",ic:"📍",masuk:"Ulasan & rating Google",keluar:"Balasan ulasan",freq:"Setiap 10 menit",mod:"Service (Reputation)"},
+    {n:"TripAdvisor / OTA Review API",ic:"⭐",masuk:"Ulasan & rating platform",keluar:"Balasan ulasan",freq:"Setiap 30 menit",mod:"Service (Reputation)"},
+    {n:"Loyalty Engine (internal)",ic:"🏆",masuk:"Transaksi check-out, poin, tier",keluar:"Poin, notifikasi upgrade tier",freq:"Real-time",mod:"Marketing (Loyalty), Service (Guest 360°)"},
+    {n:"Ticketing / Event Platform",ic:"🎟️",masuk:"Pendaftar, check-in QR",keluar:"Detail event, kuota",freq:"Real-time",mod:"Marketing (Event Management)"},
+    {n:"WFM / HR System",ic:"👥",masuk:"Jadwal shift, absensi, cuti",keluar:"Prediksi volume, rekomendasi staffing",freq:"Terjadwal tiap jam",mod:"Service (WFM Dashboard, Round Robin)"}]
+};
+
+/* =====================================================================
+   BAGIAN 2 — HELPER UMUM (drawChart didefinisikan di sini, sebelum dipakai)
+===================================================================== */
+const D = DEMO_DATA;
+const $ = id => document.getElementById(id);
+const PAL = ['#0F2D52','#C9933A','#2E8B8B','#64748b','#c0392b','#7c3aed','#2563eb'];
+const CHARTS = {};
+let TIMERS = [], AFTER = [];
+const fmtRp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+const nowT = () => { const d=new Date(); return [d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,'0')).join(':'); };
+const after = f => AFTER.push(f);
+const clone = o => JSON.parse(JSON.stringify(o));
+function timer(fn,ms){ const id=setInterval(fn,ms); TIMERS.push(id); return id; }
+
+/* drawChart: membuat/menimpa grafik Chart.js pada canvas id tertentu */
+function drawChart(id,type,data,opts){
+  const c=$(id); if(!c||typeof Chart==='undefined') return;
+  if(CHARTS[id]){ CHARTS[id].destroy(); delete CHARTS[id]; }
+  const showLegend = ['pie','doughnut'].includes(type) || (data.datasets||[]).length>1;
+  const base={responsive:true,maintainAspectRatio:false,animation:{duration:500},plugins:{legend:{display:showLegend,position:'bottom',labels:{boxWidth:12,font:{size:12}}}}};
+  CHARTS[id]=new Chart(c,{type,data,options:Object.assign({},base,opts||{},{plugins:Object.assign({},base.plugins,(opts&&opts.plugins)||{})})});
+}
+function destroyCharts(){ Object.keys(CHARTS).forEach(k=>{try{CHARTS[k].destroy()}catch(e){} delete CHARTS[k];}); }
+const cbox=(id,title,cls)=>`<div class="cbox"><h4>${title}</h4><div class="cv ${cls||''}"><canvas id="${id}"></canvas></div></div>`;
+
+function toast(msg,type,ms){
+  const el=document.createElement('div'); el.className='toast '+(type||''); el.innerHTML=msg; $('toastStack').appendChild(el);
+  setTimeout(()=>{el.style.transition='opacity .3s';el.style.opacity=0;setTimeout(()=>el.remove(),300)},ms||3800);
+}
+function openModal(title,html,wide){
+  $('modalRoot').innerHTML=`<div class="modal-overlay" onclick="if(event.target===this)closeModal()"><div class="modal-box ${wide?'wide':''}"><div class="modal-head"><h3 style="margin:0;color:var(--navy);font-size:17px">${title}</h3><button class="modal-close" aria-label="Tutup" onclick="closeModal()">✕</button></div><div class="modal-body">${html}</div></div></div>`;
+}
+function closeModal(){ $('modalRoot').innerHTML=''; }
+const kpi=(l,v,d,up)=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div>${d?`<div class="d ${up===false?'down':'up'}">${d}</div>`:''}</div>`;
+const ptitle=(t,s,act)=>`<div class="ptitle"><div><h2>${t}</h2><div class="sub">${s||''}</div></div><div class="flex">${act||''}</div></div>`;
+const pill=(t,c)=>`<span class="pill s-${c}">${t}</span>`;
+const stClass=s=>({New:'new',Contacted:'contacted',Qualified:'qualified',Lost:'lost',Open:'open',Pending:'pending','On Hold':'onhold',Resolved:'resolved',Won:'ok'}[s]||'info');
+function chips(list,cur,fn){ return `<div class="chips">${list.map(x=>`<button class="chip ${x===cur?'active':''}" onclick="${fn}('${x}')">${x}</button>`).join('')}</div>`; }
+function sortRows(key,arr){ const s=STATE.sort[key]; if(!s) return arr; return arr.slice().sort((a,b)=>{const x=a[s.k],y=b[s.k]; return (x>y?1:x<y?-1:0)*s.d;}); }
+function th(table,k,label){ const s=STATE.sort[table]; return `<th class="srt" onclick="setSort('${table}','${k}')">${label}${s&&s.k===k?(s.d>0?' ▲':' ▼'):' ↕'}</th>`; }
+function setSort(t,k){ const s=STATE.sort[t]; STATE.sort[t]={k,d:s&&s.k===k?-s.d:1}; renderContent(true); }
+function fmtDur(sec){ sec=Math.round(sec); if(sec>=3600) return Math.floor(sec/3600)+'j '+Math.floor(sec%3600/60)+'m'; return Math.floor(sec/60)+'m '+String(sec%60).padStart(2,'0')+'s'; }
+function flyDot(a,b,cb){
+  if(!a||!b){cb&&cb();return;}
+  const r1=a.getBoundingClientRect(),r2=b.getBoundingClientRect(); const x1=r1.left+r1.width/2,y1=r1.top+r1.height/2,x2=r2.left+r2.width/2,y2=r2.top+r2.height/2;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('style','position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9700');
+  svg.innerHTML=`<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#C9933A"/></marker></defs><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#C9933A" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#ah)"/>`;
+  document.body.appendChild(svg);
+  const d=document.createElement('div'); d.className='flydot'; d.style.left=x1+'px'; d.style.top=y1+'px'; document.body.appendChild(d);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.left=x2+'px';d.style.top=y2+'px';}));
+  setTimeout(()=>{d.remove();svg.remove();cb&&cb();},800);
+}
+
+/* =====================================================================
+   BAGIAN 3 — STATE & NAVIGASI
+===================================================================== */
+function fresh(){
+  return {mod:'sales',menu:{sales:'dashboard',service:'dashboard',marketing:'dashboard'},sort:{},
+    leads:clone(D.leads),opps:clone(D.opportunities),convos:clone(D.convos),agents:clone(D.agents),queue:clone(D.queue),beos:clone(D.beos),
+    reviews:clone(D.reviews),segments:clone(D.segments),campaigns:clone(D.campaigns),events:clone(D.mktEvents),members:clone(D.members),
+    templates:clone(D.mktTemplates),forms:clone(D.leadForms),journeys:clone(D.journeys),slaRules:clone(D.slaRules),escLog:clone(D.escLog),
+    surveys:clone(D.surveys),bookings:clone(D.miceBookings),audit:clone(D.audit),wfm:clone(D.wfm),rules:clone(D.pointRules),
+    wfmAlerts:["Yoga berstatus AUX (Away) 42 menit — melewati batas 30 menit."],
+    cpq:{f:{tgl:"2026-12-12",pax:250,ruang:32000000,kamar:40,coffee:true,lunch:true,gala:false,sound:true,dekor:false,transfer:false,mc:false,rate:1,diskon:8},version:1,versions:[],approved:false,sent:false},
+    mice:{start:"2026-12-12",end:"2026-12-13",pax:250,layout:"Theatre",setup:4,teardown:2,kamar:40,room:null,status:"none",cutoff:"24 jam",confirmed:false},
+    rr:{ptr:0,rules:{rr:true,load:false,skill:true,vip:true,reassign:true},min:5,log:[],busy:false},
+    wiz:{step:1,tipe:"Email Blast",nama:"",seg:null,tpl:"T1",when:"now",date:"2026-12-18"},
+    ui:{leadFilter:'Semua',oppQ:'',convo:'CS-3301',inboxF:'Semua',caseF:'Semua',guest:0,beo:0,revTab:'feed',revF:{p:'Semua',r:'Semua',s:'Semua'},revSel:null,mkt:{view:'list',cid:null},loyTab:'tiers',evMonth:0,evNew:false,jny:0,segCrit:[{k:'Tier = Gold/Platinum',op:'AND'}],segOp:'AND',attrSeg:'Semua',attrType:'Semua',lyMember:0,journeyLog:[],mktCampSim:{}}
+  };
+}
+let STATE = fresh();
+const MENUS={
+  sales:[['dashboard','Dashboard','📊'],['leads','Leads','🧲'],['accounts','Accounts & Contacts','🏢'],['opportunities','Opportunities','🗂️'],['cpq','CPQ','💰'],['cogs','COGS & Margin','📈'],['mice','MICE Integration','🏨'],['contracts','Contracts','📄'],['reports','Reports','📑']],
+  service:[['dashboard','Dashboard','📊'],['inbox','Live Chat & Inbox','💬'],['cases','Cases/Tickets','🎫'],['guest360','Guest 360° Profile','👤'],['beo','Event Handover (BEO)','📋'],['taskboard','Task Board','✅'],['roundrobin','Round Robin & Assignment','🔄'],['wfm','WFM Dashboard','⏱️'],['kb','Knowledge Base','📚'],['sla','SLA & Escalation','⚠️'],['review','Google Review & OTA Reputation','⭐'],['survey','Survey/NPS','📝']],
+  marketing:[['dashboard','Dashboard','📊'],['segments','Segments','🎯'],['campaigns','Campaigns','📣'],['events','Event Management','🎪'],['journey','Journey Builder','🧩'],['templates','Email/WA Templates','✉️'],['leadforms','Lead Forms','📥'],['loyalty','Loyalty Program','🏆'],['attribution','Attribution & ROI','💹']]
+};
+const R={sales:{},service:{},marketing:{}};
+
+function goTo(mod,menu){
+  STATE.mod=mod; STATE.menu[mod]=menu||STATE.menu[mod];
+  ['sales','service','marketing'].forEach(m=>$('mb-'+m).classList.toggle('active',m===mod));
+  renderMenu(); renderContent(); $('crmContent').scrollTop=0;
+}
+function renderMenu(){
+  $('crmMenu').innerHTML=MENUS[STATE.mod].map(m=>`<div class="mi ${STATE.menu[STATE.mod]===m[0]?'active':''}" onclick="goTo('${STATE.mod}','${m[0]}')">${m[2]} <span>${m[1]}</span></div>`).join('');
+}
+function renderContent(keep){
+  TIMERS.forEach(clearInterval); TIMERS=[]; destroyCharts(); AFTER=[]; hideTip();
+  const c=$('crmContent'), top=c.scrollTop;
+  const fn=R[STATE.mod][STATE.menu[STATE.mod]];
+  c.innerHTML=fn?fn():'<p>Halaman tidak ditemukan.</p>';
+  AFTER.forEach(f=>{try{f()}catch(e){console.error(e)}});
+  if(keep) c.scrollTop=top;
+}
+function resetDemo(){ if(window._tourOn) endTour(); TIMERS.forEach(clearInterval); STATE=fresh(); closeModal(); goTo('sales','dashboard'); toast('Demo direset ke kondisi awal.','success'); }
+function changePersona(){
+  const v=$('personaSel').value; $('topAvatar').textContent=v.split(' ').map(s=>s[0]).join('').slice(0,2).toUpperCase();
+  const map={'Sales Manager':['sales','dashboard'],'Front Office':['sales','mice'],'Marketing':['marketing','dashboard'],'CS Agent':['service','inbox']};
+  toast('Persona: <b>'+v+'</b> — menu utama disesuaikan.','success'); goTo(map[v][0],map[v][1]);
+}
+function showNotifs(){ openModal('Notifikasi',`<ul style="padding-left:18px;line-height:1.9"><li>Quotation QT-2026-0101 v3 menunggu approval Sales Manager</li><li>Review 1★ baru di Agoda dari Siska M.</li><li>Case CS-3308 (Telegram) mendekati breach FRT</li></ul>`); }
+function scrollToDemo(){ $('demo-section').scrollIntoView({behavior:'smooth'}); }
+function submitLead(){
+  const n=$('fNama').value.trim(),h=$('fHotel').value.trim(),e=$('fEmail').value.trim(),w=$('fWA').value.trim();
+  if(!n||!h||!/\S+@\S+\.\S+/.test(e)||w.length<8){ toast('Lengkapi nama, hotel, email valid, dan nomor WhatsApp.','warn'); return; }
+  $('ctaForm').innerHTML=`<div class="full" style="grid-column:1/-1;background:rgba(255,255,255,.1);padding:22px;border-radius:12px"><h3 style="color:var(--gold2)">✓ Terima kasih, ${n.replace(/</g,'')}!</h3><p style="margin:0">Permintaan presentasi untuk <b>${h.replace(/</g,'')}</b> tercatat (simulasi — tidak ada data yang dikirim).</p></div>`;
+  toast('Form terkirim (simulasi).','success');
+}
+
+/* =====================================================================
+   BAGIAN 4 — MODUL SALES
+===================================================================== */
+R.sales.dashboard=function(){
+  const pipe=STATE.opps.filter(o=>!['Won','Lost'].includes(o.stage)).reduce((a,o)=>a+o.nilai,0), won=STATE.opps.filter(o=>o.stage==='Won').reduce((a,o)=>a+o.nilai,0);
+  after(()=>{
+    drawChart('chF','bar',{labels:['New','Qualified','Proposal','Negotiation','Won'],datasets:[{label:'Opportunity',data:['New','Qualified','Proposal','Negotiation','Won'].map(s=>STATE.opps.filter(o=>o.stage===s).length+[10,6,3,2,1][['New','Qualified','Proposal','Negotiation','Won'].indexOf(s)]),backgroundColor:'#C9933A'}]});
+    const top=STATE.opps.slice().sort((a,b)=>b.nilai-a.nilai).slice(0,5);
+    drawChart('chT','bar',{labels:top.map(o=>o.akun.slice(0,16)),datasets:[{label:'Nilai (Rp jt)',data:top.map(o=>o.nilai/1e6),backgroundColor:'#0F2D52'}]},{indexAxis:'y'});
+  });
+  return ptitle('Dashboard Sales',D.hotel.nama)+`<div class="kpis">${kpi('Total Pipeline',fmtRp(pipe),'▲ 8% vs bulan lalu')}${kpi('Deal Won Bulan Ini',fmtRp(won),'▲ 1 deal baru')}${kpi('Konversi Lead → Won','21%','▼ 2 pt',false)}${kpi('Revenue Forecast Q1','Rp 1,8 M','▲ 12%')}</div>
+  <div class="grid g2 mb">${cbox('chF','Funnel per Stage')}${cbox('chT','Top 5 Opportunity by Value')}</div>
+  <div class="cbox"><h4>Aktivitas Terbaru</h4><ul style="padding-left:18px;margin:0;color:var(--muted)"><li>Dinda mengirim quotation v3 ke PT Telko Jaya Nusantara — 2 jam lalu</li><li>Sinta memenangkan PT Garuda Cipta Abadi (Rp 410 jt) — kemarin</li><li>Rama menjadwalkan site visit Ballroom A dengan Kemenko X — kemarin</li>${STATE.mice.confirmed?'<li><b>MICE dikonfirmasi & BEO terkirim ke Service — baru saja</b></li>':''}</ul></div>`;
+};
+/* Leads + Kanban */
+R.sales.leads=function(){
+  const f=STATE.ui.leadFilter, rows=STATE.leads.filter(l=>f==='Semua'||l.status===f);
+  return ptitle('Leads & Opportunities','Kelola lead masuk dan pantau pipeline')+`
+  <div class="card mb" id="leadTable"><h4 style="color:var(--navy)">Daftar Leads</h4>${chips(['Semua','New','Contacted','Qualified','Lost'],f,'setLeadFilter')}
+  <div class="scroll-x"><table class="dt"><thead><tr><th>ID</th><th>Nama Akun</th><th>PIC</th><th>Status</th><th>Sumber</th><th>Tanggal</th><th>Aksi</th></tr></thead><tbody>
+  ${rows.map(l=>`<tr><td>${l.id}</td><td><b>${l.nama}</b></td><td>${l.pic}</td><td><select class="inp" style="width:130px" onchange="setLeadStatus('${l.id}',this.value)">${['New','Contacted','Qualified','Lost'].map(s=>`<option ${s===l.status?'selected':''}>${s}</option>`).join('')}</select></td><td>${l.sumber}</td><td>${l.tgl}</td>
+  <td>${l.status==='Qualified'&&!l.conv?`<button class="btn btn-teal btn-sm" onclick="convertLead('${l.id}')">→ Jadikan Opportunity</button>`:l.conv?'<span class="badge b-ok">Sudah jadi Opp.</span>':'—'}</td></tr>`).join('')}
+  </tbody></table></div></div>
+  <h4 style="color:var(--navy)">Kanban Opportunities <span class="small">(drag kartu antar kolom, klik untuk detail)</span></h4><div class="kanban" id="kanban">${kanbanHtml()}</div>`;
+};
+function setLeadFilter(f){ STATE.ui.leadFilter=f; renderContent(true); }
+function setLeadStatus(id,s){ const l=STATE.leads.find(x=>x.id===id); l.status=s; toast(`Lead <b>${l.nama}</b> → ${s}`,'success'); renderContent(true); }
+function convertLead(id){
+  const l=STATE.leads.find(x=>x.id===id); if(!l||l.conv) return; l.conv=true;
+  STATE.opps.unshift({id:'OP-'+(107+STATE.opps.length),akun:l.nama,nilai:150000000,pic:l.pic,prob:40,close:'2027-01-20',stage:'Qualified',kontak:'PIC dari '+l.sumber,aktivitas:['Dikonversi dari lead '+l.id],quotation:'-'});
+  toast(`Lead <b>${l.nama}</b> dikonversi menjadi Opportunity (stage Qualified).`,'success'); if(STATE.mod==='sales'&&STATE.menu.sales==='leads') renderContent(true);
+}
+function kanbanHtml(){
+  return ['New','Qualified','Proposal','Negotiation','Won','Lost'].map(st=>{
+    const it=STATE.opps.filter(o=>o.stage===st);
+    return `<div class="kcol" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="dropCard(event,'${st}')"><h5>${st}<span>${it.length}</span></h5>${it.map(o=>`<div class="kcard" draggable="true" ondragstart="dragId='${o.id}';this.classList.add('dragging')" ondragend="this.classList.remove('dragging')" onclick="openOpp('${o.id}')"><div class="acc">${o.akun}</div><div class="val">${fmtRp(o.nilai)}</div><div class="meta">PIC ${o.pic} · ${o.prob}% · Close ${o.close}</div></div>`).join('')}</div>`;
+  }).join('');
+}
+let dragId=null;
+function dropCard(e,st){ e.currentTarget.classList.remove('dragover'); const o=STATE.opps.find(x=>x.id===dragId); if(!o) return; o.stage=st; if(st==='Won')o.prob=100; if(st==='Lost')o.prob=0; const k=$('kanban'); if(k)k.innerHTML=kanbanHtml(); toast(`<b>${o.akun}</b> dipindah ke <b>${st}</b>`,'success'); if(st==='Won') toast('Deal Won! Lanjutkan ke MICE Integration untuk hold & confirm.','success'); }
+function openOpp(id){
+  const o=STATE.opps.find(x=>x.id===id);
+  openModal(`${o.akun} — ${o.id}`,`<p><b>Kontak:</b> ${o.kontak}</p><p><b>Nilai:</b> ${fmtRp(o.nilai)} · <b>Probabilitas:</b> ${o.prob}% · <b>Close:</b> ${o.close} · <b>Stage:</b> ${o.stage}</p><p><b>Quotation terkait:</b> ${o.quotation} <button class="btn btn-ghost btn-sm" onclick="closeModal();goTo('sales','cpq')">Buka CPQ</button></p><hr style="border:none;border-top:1px solid var(--border)"><p><b>Riwayat aktivitas</b></p><ul style="padding-left:18px;color:var(--muted)">${o.aktivitas.map(a=>`<li>${a}</li>`).join('')}</ul><p><b>Notes</b></p><textarea id="oppNote" rows="3" class="inp" placeholder="Tulis catatan internal...">${o.note||''}</textarea><div style="margin-top:10px"><button class="btn btn-primary btn-sm" onclick="saveNote('${o.id}')">Simpan Catatan</button></div>`);
+}
+function saveNote(id){ const o=STATE.opps.find(x=>x.id===id); o.note=$('oppNote').value; o.aktivitas.push('Catatan ditambahkan '+nowT()); toast('Catatan disimpan.','success'); closeModal(); }
+R.sales.accounts=function(){
+  const acc=[...new Set(STATE.opps.map(o=>o.akun))];
+  return ptitle('Accounts & Contacts','Akun korporat dan kontak PIC')+`<div class="card"><table class="dt"><thead><tr><th>Akun</th><th>Kontak PIC</th><th>Opportunity</th><th>Total Nilai</th><th></th></tr></thead><tbody>${acc.map(a=>{const os=STATE.opps.filter(o=>o.akun===a);return `<tr><td><b>${a}</b></td><td>${os[0].kontak}</td><td>${os.length}</td><td>${fmtRp(os.reduce((s,o)=>s+o.nilai,0))}</td><td><button class="btn btn-ghost btn-sm" onclick="openOpp('${os[0].id}')">Detail</button></td></tr>`}).join('')}</tbody></table></div>`;
+};
+R.sales.opportunities=function(){
+  const q=STATE.ui.oppQ.toLowerCase(); let rows=STATE.opps.filter(o=>(o.akun+o.pic+o.stage).toLowerCase().includes(q)); rows=sortRows('opp',rows);
+  return ptitle('Opportunities','Tabel dengan filter dan sort (klik judul kolom)')+`<div class="card"><input class="inp" style="max-width:300px;margin-bottom:12px" placeholder="Filter akun / PIC / stage..." value="${STATE.ui.oppQ}" oninput="STATE.ui.oppQ=this.value;renderContent(true);this.focus()"><div class="scroll-x"><table class="dt"><thead><tr><th>ID</th>${th('opp','akun','Akun')}${th('opp','stage','Stage')}${th('opp','nilai','Nilai')}${th('opp','pic','PIC')}${th('opp','prob','Prob.')}${th('opp','close','Close')}</tr></thead><tbody>${rows.map(o=>`<tr class="click" onclick="openOpp('${o.id}')"><td>${o.id}</td><td><b>${o.akun}</b></td><td><span class="tag">${o.stage}</span></td><td>${fmtRp(o.nilai)}</td><td>${o.pic}</td><td>${o.prob}%</td><td>${o.close}</td></tr>`).join('')||'<tr><td colspan=7>Tidak ada data.</td></tr>'}</tbody></table></div></div>`;
+};
+/* CPQ */
+function cpqCalc(f){
+  const L=[['Sewa ruang meeting',f.ruang]]; if(f.coffee)L.push(['Coffee break 2x ('+f.pax+' pax)',f.pax*150000*2]); if(f.lunch)L.push(['Lunch buffet',f.pax*300000]); if(f.gala)L.push(['Gala dinner',f.pax*450000]);
+  if(f.sound)L.push(['Sound system + LCD',15000000]); if(f.dekor)L.push(['Dekorasi',10000000]); if(f.transfer)L.push(['Airport transfer x10',8000000]); if(f.mc)L.push(['MC & Photography',12000000]);
+  L.push(['Kamar menginap ('+f.kamar+' kamar)',f.kamar*1800000]);
+  const sub=L.reduce((a,x)=>a+x[1],0)*f.rate, disc=sub*f.diskon/100, net=sub-disc, svc=net*0.10, tax=(net+svc)*0.11;
+  return {L,sub,disc,net,svc,tax,total:net+svc+tax};
+}
+R.sales.cpq=function(){
+  const f=STATE.cpq.f; after(cpqUpdate);
+  const cb=(k,l)=>`<div class="cb"><input type="checkbox" id="q_${k}" ${f[k]?'checked':''} onchange="cpqUpdate()"> ${l}</div>`;
+  return ptitle('CPQ — Configure, Price, Quote','Konfigurasi paket event, harga dihitung otomatis')+`<div class="grid g2"><div class="card">
+  <div class="fg"><div class="fr"><label>Tanggal Event</label><input type="date" id="q_tgl" value="${f.tgl}" onchange="cpqUpdate()"></div><div class="fr"><label>Jumlah Peserta</label><input type="number" id="q_pax" value="${f.pax}" min="10" oninput="cpqUpdate()"></div></div>
+  <div class="fr"><label>Ruang Meeting</label><select id="q_ruang" onchange="cpqUpdate()">${[[45000000,'Ballroom A — Rp 45.000.000/hari'],[32000000,'Ballroom B — Rp 32.000.000/hari'],[8000000,'Meeting Room 1 — Rp 8.000.000/hari']].map(r=>`<option value="${r[0]}" ${r[0]==f.ruang?'selected':''}>${r[1]}</option>`).join('')}</select></div>
+  <div class="fr"><label>Kamar menginap (Rp 1.800.000/malam)</label><input type="number" id="q_kamar" value="${f.kamar}" min="0" oninput="cpqUpdate()"></div>
+  <div class="fr"><label>F&amp;B</label>${cb('coffee','Coffee break 2x (Rp 150.000/pax)')}${cb('lunch','Lunch buffet (Rp 300.000/pax)')}${cb('gala','Gala dinner (Rp 450.000/pax)')}</div>
+  <div class="fr"><label>Equipment &amp; layanan tambahan</label>${cb('sound','Sound system + LCD (Rp 15 jt)')}${cb('dekor','Dekorasi (Rp 10 jt)')}${cb('transfer','Airport transfer x10 (Rp 8 jt)')}${cb('mc','MC &amp; Photography (Rp 12 jt)')}</div>
+  <div class="fr"><label>Rate</label><select id="q_rate" onchange="cpqUpdate()">${[[1,'Corporate rate'],[1.08,'Seasonal rate (peak +8%)'],[1.15,'Rate card publik (+15%)']].map(r=>`<option value="${r[0]}" ${r[0]==f.rate?'selected':''}>${r[1]}</option>`).join('')}</select></div>
+  <div class="fr"><label>Diskon: <b id="q_dv">${f.diskon}%</b> <span class="small">(≤5% self-approve · 5–10% Sales Manager · >10% Director of Sales)</span></label><input type="range" id="q_diskon" min="0" max="20" value="${f.diskon}" oninput="cpqUpdate()"></div>
+  </div><div class="card" id="cpqPreview"></div></div>`;
+};
+function cpqUpdate(){
+  const g=id=>$(id), f=STATE.cpq.f; if(!g('q_pax')) return;
+  const old=f.diskon;
+  f.tgl=g('q_tgl').value; f.pax=Math.max(1,+g('q_pax').value||1); f.ruang=+g('q_ruang').value; f.kamar=Math.max(0,+g('q_kamar').value||0); f.rate=+g('q_rate').value; f.diskon=+g('q_diskon').value;
+  ['coffee','lunch','gala','sound','dekor','transfer','mc'].forEach(k=>f[k]=g('q_'+k).checked);
+  if(old!==f.diskon){ STATE.cpq.approved=false; } g('q_dv').textContent=f.diskon+'%';
+  const c=cpqCalc(f), d=f.diskon; let ap;
+  if(d<=5) ap=`<span class="badge b-ok">✓ Diskon ≤5% — Sales bisa approve sendiri</span>`;
+  else { const who=d<=10?'Sales Manager':'Director of Sales'; ap=STATE.cpq.approved?`<span class="badge b-ok">✓ Disetujui ${who}</span>`:`<span class="badge ${d<=10?'b-warn':'b-bad'}">⏳ Menunggu Approval ${who}</span> <button class="btn btn-ghost btn-sm" id="btnApprove" onclick="cpqApprove()">Approve (simulasi)</button>`; }
+  $('cpqPreview').innerHTML=`<div style="border-bottom:3px solid var(--navy);padding-bottom:8px;margin-bottom:10px"><h3 style="color:var(--navy);margin:0">${D.hotel.nama}</h3><div class="small">QUOTATION · Draft v${STATE.cpq.version} · ${f.tgl}</div></div>
+  <table class="dt">${c.L.map(x=>`<tr><td>${x[0]}</td><td style="text-align:right">${fmtRp(x[1]*f.rate)}</td></tr>`).join('')}<tr><td><b>Subtotal</b></td><td style="text-align:right"><b>${fmtRp(c.sub)}</b></td></tr><tr><td>Diskon ${d}%</td><td style="text-align:right;color:var(--red)">- ${fmtRp(c.disc)}</td></tr><tr><td>Service charge 10%</td><td style="text-align:right">${fmtRp(c.svc)}</td></tr><tr><td>Pajak 11%</td><td style="text-align:right">${fmtRp(c.tax)}</td></tr><tr style="font-size:17px"><td><b>TOTAL</b></td><td style="text-align:right"><b>${fmtRp(c.total)}</b></td></tr></table>
+  <div style="margin:10px 0">${ap}</div><p class="small">Term &amp; Condition: DP 30% saat kontrak, pelunasan H-7, pembatalan H-14 dikenakan 50% DP. Harga berlaku 14 hari.</p>
+  <div class="flex"><button class="btn btn-primary btn-sm" onclick="cpqSend('Email')">📧 Kirim via Email</button><button class="btn btn-teal btn-sm" onclick="cpqSend('WhatsApp')">💬 Kirim via WhatsApp</button><button class="btn btn-ghost btn-sm" onclick="cpqNewVersion()">+ Simpan sebagai versi baru</button></div>
+  ${STATE.cpq.versions.length?`<hr style="border:none;border-top:1px solid var(--border)"><b>Riwayat versi</b><ul style="padding-left:18px;margin:6px 0 0">${STATE.cpq.versions.map(v=>`<li>v${v.v} — ${fmtRp(v.total)} (diskon ${v.d}%) ${v.sent?'· terkirim '+v.sent:''}</li>`).join('')}</ul>`:''}`;
+}
+function cpqApprove(){ STATE.cpq.approved=true; toast(`Diskon ${STATE.cpq.f.diskon}% disetujui oleh ${STATE.cpq.f.diskon<=10?'Sales Manager':'Director of Sales'}.`,'success'); cpqUpdate(); }
+function cpqSend(ch){
+  const f=STATE.cpq.f; if(f.diskon>5&&!STATE.cpq.approved){ toast('Quotation belum bisa dikirim: diskon '+f.diskon+'% butuh approval.','warn'); return; }
+  const c=cpqCalc(f); STATE.cpq.sent=true; const v=STATE.cpq.versions.find(x=>x.v===STATE.cpq.version); if(v)v.sent=ch; else STATE.cpq.versions.push({v:STATE.cpq.version,total:c.total,d:f.diskon,sent:ch});
+  toast(`Quotation v${STATE.cpq.version} dikirim via ${ch} (simulasi).`,'success'); cpqUpdate();
+}
+function cpqNewVersion(){ const c=cpqCalc(STATE.cpq.f); if(!STATE.cpq.versions.find(x=>x.v===STATE.cpq.version)) STATE.cpq.versions.push({v:STATE.cpq.version,total:c.total,d:STATE.cpq.f.diskon}); STATE.cpq.version++; toast('Versi baru dibuat: v'+STATE.cpq.version,'success'); cpqUpdate(); }
+/* COGS & Margin */
+R.sales.cogs=function(){
+  after(cogsUpdate);
+  return ptitle('COGS & Margin','Margin tiap item quotation berubah real-time saat diskon digeser')+`<div class="card mb" id="cogsBox"><label style="font-weight:700;color:var(--navy)">Slider diskon: <span id="cgv">0%</span></label><input type="range" id="cgs" min="0" max="40" value="0" oninput="cogsUpdate()"><div class="small">Hijau ≥30% · Kuning 15–29% · Merah &lt;15% · Margin minimum kebijakan: 15%</div><div id="cgw"></div></div>
+  <div class="card mb scroll-x"><table class="dt" id="cgt"></table></div><div class="grid g2">${cbox('chM','Margin % per departemen')}${cbox('chM2','Komposisi harga jual per departemen')}</div>`;
+};
+function cogsUpdate(){
+  const s=$('cgs'); if(!s) return; const dsk=+s.value/100; $('cgv').textContent=s.value+'%'; let warn=0,dept={},tot={h:0,c:0};
+  const rows=D.cogsItems.map(it=>{const h=it.harga*(1-dsk),m=h-it.cogs,p=m/h*100,cl=p>=30?'mg':p>=15?'mm':'mb2'; if(p<15)warn++; dept[it.dept]=dept[it.dept]||{h:0,m:0}; dept[it.dept].h+=h; dept[it.dept].m+=m; tot.h+=h; tot.c+=it.cogs;
+    return `<tr><td>${it.item}<div class="small">${it.rinci}</div></td><td><span class="tag">${it.dept}</span></td><td>${fmtRp(h)}</td><td>${fmtRp(it.cogs)}</td><td class="${cl}">${fmtRp(m)}</td><td class="${cl}">${p.toFixed(1)}%</td></tr>`}).join('');
+  const tp=(tot.h-tot.c)/tot.h*100;
+  $('cgt').innerHTML=`<thead><tr><th>Item</th><th>Dept</th><th>Harga Jual</th><th>COGS</th><th>Margin Rp</th><th>Margin %</th></tr></thead><tbody>${rows}<tr style="background:#f4f7fb"><td><b>TOTAL</b></td><td></td><td><b>${fmtRp(tot.h)}</b></td><td><b>${fmtRp(tot.c)}</b></td><td><b>${fmtRp(tot.h-tot.c)}</b></td><td class="${tp>=30?'mg':tp>=15?'mm':'mb2'}"><b>${tp.toFixed(1)}%</b></td></tr></tbody>`;
+  $('cgw').innerHTML=warn?`<p style="color:var(--red);font-weight:700;margin:8px 0 0">⚠️ ${warn} item di bawah margin minimum 15% pada diskon ini — batasi diskon atau ajukan approval khusus.</p>`:(tp<15?'':'<p class="mg" style="margin:8px 0 0">✓ Semua item di atas margin minimum.</p>');
+  const dk=Object.keys(dept); drawChart('chM','bar',{labels:dk,datasets:[{label:'Margin %',data:dk.map(k=>+(dept[k].m/dept[k].h*100).toFixed(1)),backgroundColor:dk.map(k=>{const p=dept[k].m/dept[k].h*100;return p>=30?'#177a45':p>=15?'#d6a01a':'#c0392b'})}]},{scales:{y:{beginAtZero:true,max:100}}});
+  drawChart('chM2','doughnut',{labels:dk,datasets:[{data:dk.map(k=>Math.round(dept[k].h/1e6)),backgroundColor:PAL}]});
+}
+
+/* ---------- MICE INTEGRATION (fitur unggulan) ---------- */
+const dayIdx=d=>parseInt(String(d).slice(8,10))-12;
+function miceRange(){ const m=STATE.mice; let s=dayIdx(m.start),e=dayIdx(m.end); if(isNaN(s))s=0; if(isNaN(e))e=s; s=Math.max(0,Math.min(4,s)); e=Math.max(s,Math.min(4,e)); return [s,e]; }
+function miceAnalyze(){
+  const m=STATE.mice,[s,e]=miceRange(),B=STATE.bookings;
+  return D.miceRooms.map(r=>{
+    const fit=(r.kapasitas[m.layout]||0)>=m.pax, hard=[], soft=[];
+    for(let i=s;i<=e;i++){const b=B[r.nama+'|'+i]; if(b&&!b.mine) hard.push({i,b});}
+    const pre=B[r.nama+'|'+(s-1)],post=B[r.nama+'|'+(e+1)];
+    if(pre&&!pre.mine&&['booked','tentative','other'].includes(pre.status)) soft.push(`Ada "${pre.nama}" di hari sebelumnya (${pre.jam}) — buffer setup ${m.setup} jam mepet.`);
+    if(post&&!post.mine&&['booked','tentative','other'].includes(post.status)) soft.push(`Booking berikutnya "${post.nama}" (${D.miceDays[e+1]}, ${post.jam}) — teardown ${m.teardown} jam harus selesai sebelum itu.`);
+    return {r,fit,hard,soft,ok:fit&&!hard.length};
+  });
+}
+R.sales.mice=function(){
+  const m=STATE.mice; after(()=>{miceRefresh(); timer(()=>{STATE._sync=(STATE._sync||3)+1; const l=$('syncLbl'); if(l)l.textContent=STATE._sync;},1000);}); STATE._sync=3;
+  return ptitle('MICE Integration ⭐','Pilih ruang & kamar grup tanpa bentrok — data lintas PMS, Booking Engine, dan OTA')+`
+  <div class="chips"><div class="intb"><span class="dot"></span>PMS: Connected ✓</div><div class="intb"><span class="dot"></span>Booking Engine: Connected ✓</div><div class="intb"><span class="dot"></span>OTA/Channel Manager: Connected ✓</div><div class="intb">Last sync: <b id="syncLbl">3</b> detik lalu</div></div>
+  <div class="card mb"><h4 style="color:var(--navy)">Form Input Event</h4><div class="fg">
+  <div class="fr"><label>Tanggal mulai</label><input type="date" id="m_s" value="${m.start}" min="2026-12-12" max="2026-12-16" onchange="miceForm()"></div><div class="fr"><label>Tanggal selesai</label><input type="date" id="m_e" value="${m.end}" min="2026-12-12" max="2026-12-16" onchange="miceForm()"></div>
+  <div class="fr"><label>Jumlah peserta</label><input type="number" id="m_p" value="${m.pax}" min="5" oninput="miceForm()"></div>
+  <div class="fr"><label>Layout ruang</label><select id="m_l" onchange="miceForm()">${['Theatre','Classroom','Banquet','U-Shape','Cocktail'].map(l=>`<option ${l===m.layout?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="fr"><label>Setup sebelum event (jam)</label><select id="m_su" onchange="miceForm()">${[2,4,6].map(x=>`<option ${x===m.setup?'selected':''}>${x}</option>`).join('')}</select></div>
+  <div class="fr"><label>Teardown sesudah event (jam)</label><select id="m_td" onchange="miceForm()">${[1,2,4].map(x=>`<option ${x===m.teardown?'selected':''}>${x}</option>`).join('')}</select></div></div>
+  <div class="fr"><label>Kamar menginap per malam (Deluxe): <b id="m_kv">${m.kamar}</b></label><input type="range" id="m_k" min="0" max="120" value="${m.kamar}" oninput="miceForm()"></div></div>
+  <div class="grid g2 mb"><div class="card"><h4 style="color:var(--navy)">Rekomendasi Otomatis</h4><div id="miceRec"></div></div><div class="card"><h4 style="color:var(--navy)">Room Block — sisa inventori per malam</h4><div id="miceInv"></div></div></div>
+  <div class="card mb"><h4 style="color:var(--navy)">Availability Matrix</h4><div class="legend"><span><i style="background:#d5f2df"></i>Tersedia</span><span><i style="background:#f6c9c1"></i>Sudah booking (PMS/BE/OTA)</span><span><i style="background:#fbe9a8"></i>Tentative/on-hold</span><span><i style="background:#d8dbe0"></i>Maintenance/blocked</span><span><i style="background:#cfe0fa"></i>Block sales lain</span><span><i style="background:#b7e4c9;outline:2px solid var(--teal)"></i>Booking Anda</span></div><div class="matrix-wrap"><table class="matrix" id="miceMx"></table></div><p class="small" style="margin:8px 0 0">Arahkan kursor ke blok untuk melihat sumber, nama grup, jam, dan pax. Kolom tanggal event disorot.</p></div>
+  <div class="card mb" id="miceActions"><h4 style="color:var(--navy)">Aksi</h4><div id="miceStatus" class="mb"></div><div class="flex"><select id="m_co" class="inp" style="width:170px" onchange="STATE.mice.cutoff=this.value">${['24 jam','48 jam','72 jam'].map(x=>`<option ${x===m.cutoff?'selected':''}>${x}</option>`).join('')}</select><button class="btn btn-ghost" onclick="miceHold()">🕒 Hold / Tentative</button><button class="btn btn-primary" onclick="miceConfirm()">✓ Confirm</button><button class="btn btn-ghost" onclick="miceRelease()">↩ Release</button><button class="btn btn-secondary" style="color:var(--navy);border-color:var(--navy)" onclick="miceConflict()">⚡ Simulasikan sales lain booking slot yang sama</button></div><div id="syncHost"></div><div id="conflictHost"></div></div>
+  <div class="card"><h4 style="color:var(--navy)">Audit Trail</h4><div class="scroll-x"><table class="dt"><thead><tr><th>Waktu</th><th>User</th><th>Aksi</th><th>Device</th></tr></thead><tbody id="miceAudit"></tbody></table></div></div>`;
+};
+function miceForm(){
+  const m=STATE.mice, g=id=>$(id); if(!g('m_s')) return;
+  m.start=g('m_s').value||m.start; m.end=g('m_e').value||m.end; m.pax=+g('m_p').value||1; m.layout=g('m_l').value; m.setup=+g('m_su').value; m.teardown=+g('m_td').value; m.kamar=+g('m_k').value; g('m_kv').textContent=m.kamar;
+  if(m.status==='none') m.room=null; miceRefresh();
+}
+function miceRefresh(){
+  const m=STATE.mice; if(!$('miceMx')) return; const an=miceAnalyze(),[s,e]=miceRange();
+  if(!m.room||!an.find(a=>a.r.nama===m.room&&(a.ok||m.status!=='none'))){ const f=an.find(a=>a.ok); if(m.status==='none') m.room=f?f.r.nama:null; }
+  /* matrix */
+  const rows=[...D.miceRooms.map(r=>({n:r.nama,room:1,cap:r.kapasitas[m.layout]})),...D.roomTypes.map(r=>({n:r.nama}))];
+  $('miceMx').innerHTML=`<tr><th style="text-align:left;padding-left:10px">Ruang / Tipe Kamar</th>${D.miceDays.map((d,i)=>`<th class="${i>=s&&i<=e?'sel':''}">${d}</th>`).join('')}</tr>`+rows.map(r=>`<tr><td class="rl">${r.n}${r.room?` <span class="small">(kap. ${r.cap})</span>`:''}</td>${D.miceDays.map((d,i)=>{const b=STATE.bookings[r.n+'|'+i]; const cls=b?(b.mine?'mine':b.status):'avail'; const tx=b?(b.mine?(b.status==='tentative'?'HOLD':'✓'):''):''; return `<td><div class="slot ${cls}" data-r="${r.n}" data-i="${i}" onmouseenter="showTip(event)" onmouseleave="hideTip()">${tx}</div></td>`}).join('')}</tr>`).join('');
+  /* recommendation */
+  $('miceRec').innerHTML=`<p class="small">Filter: layout <b>${m.layout}</b>, ${m.pax} pax, ${D.miceDays[s]}–${D.miceDays[e]}, buffer setup ${m.setup} jam / teardown ${m.teardown} jam.</p>`+an.map(a=>{
+    const cap=a.r.kapasitas[m.layout];
+    if(!a.fit) return `<div class="small" style="margin-bottom:6px">✖ <b>${a.r.nama}</b> — kapasitas ${cap} < ${m.pax} pax (tidak sesuai layout)</div>`;
+    if(a.hard.length){const h=a.hard[0]; return `<div style="margin-bottom:8px;color:var(--red)">⚠️ <b>${a.r.nama}</b> bentrok dengan event ${h.b.nama.replace(/ \(.*\)/,'')} tgl ${D.miceDays[h.i].replace(' Des','')}${a.hard.length>1?'–'+D.miceDays[a.hard[a.hard.length-1].i].replace(' Des',''):''}, termasuk buffer setup ${m.setup} jam sebelum event dimulai. <span class="small">(${h.b.sumber}, ${h.b.status==='maint'?'maintenance':h.b.status})</span></div>`;}
+    return `<label style="display:block;margin-bottom:8px;padding:8px;border:1px solid ${m.room===a.r.nama?'var(--teal)':'var(--border)'};border-radius:8px;background:${m.room===a.r.nama?'#eaf6f6':'#fff'}"><input type="radio" name="mroom" ${m.room===a.r.nama?'checked':''} ${m.status!=='none'?'disabled':''} onchange="STATE.mice.room='${a.r.nama}';miceRefresh()"> <b class="mg">✓ ${a.r.nama}</b> tersedia (kap. ${cap})${a.soft.map(x=>`<div class="small" style="color:var(--yellow);font-weight:600">⚠ ${x}</div>`).join('')}</label>`;
+  }).join('');
+  /* inventory */
+  const dl=D.roomTypes[0]; const rows2=D.miceDays.map((d,i)=>{ if(i<s||i>e) return `<tr><td>${d}</td><td colspan=3 class="small">di luar rentang event</td></tr>`; const ex=dl.existing[i],sisa=dl.total-ex-m.kamar,pct=m.kamar/dl.total*100; return `<tr><td>${d}</td><td>${ex}</td><td>${m.kamar}</td><td class="${sisa<0?'mb2':pct>30?'mm':'mg'}">${sisa}</td></tr>`;}).join('');
+  const pct=m.kamar/dl.total*100;
+  $('miceInv').innerHTML=`<p class="small">Deluxe: ${dl.total} kamar. Existing = PMS + Booking Engine + allotment OTA.</p><table class="dt"><thead><tr><th>Malam</th><th>Existing</th><th>Block</th><th>Sisa</th></tr></thead><tbody>${rows2}</tbody></table>${pct>30?`<p class="mb2" style="margin:8px 0 0">⚠️ Block ${m.kamar} kamar = ${pct.toFixed(0)}% inventori Deluxe — melebihi batas kebijakan 30%.</p>`:`<p class="small" style="margin:8px 0 0">Block ${pct.toFixed(0)}% dari inventori (batas 30%).</p>`}`;
+  miceStatusRender(); $('miceAudit').innerHTML=STATE.audit.map(a=>`<tr><td>${a.t}</td><td>${a.u}</td><td>${a.a}</td><td>${a.d}</td></tr>`).join('');
+}
+function miceStatusRender(){
+  const m=STATE.mice,el=$('miceStatus'); if(!el) return;
+  el.innerHTML=m.status==='none'?`<span class="badge b-info">Belum ada hold. Ruang terpilih: <b>${m.room||'— (tidak ada yang tersedia)'}</b></span>`:m.status==='hold'?`<span class="badge b-warn">🕒 Tentative — ${m.room} + ${m.kamar} kamar. Cut-off ${m.cutoff} (release otomatis bila tidak dikonfirmasi)</span>`:`<span class="badge b-ok">✓ Confirmed — ${m.room} + ${m.kamar} kamar. BEO-${221+STATE.beos.length-1} dikirim ke Service</span>`;
+}
+function miceAudit(a){ STATE.audit.unshift({t:nowT().slice(0,5),u:'Dinda (Sales)',a,d:'Chrome / Windows 11'}); }
+function miceHold(){
+  const m=STATE.mice; if(m.status==='confirmed'){toast('Booking sudah confirmed.','warn');return;} if(m.status==='hold'){toast('Slot sudah di-hold.','warn');return;}
+  const an=miceAnalyze().find(a=>a.r.nama===m.room); if(!m.room||!an||!an.ok){toast('Tidak ada ruang tersedia sesuai kriteria. Ubah tanggal/layout/peserta.','danger');return;}
+  const [s,e]=miceRange(); for(let i=s;i<=e;i++) STATE.bookings[m.room+'|'+i]={status:'tentative',sumber:'Sales Hold (Anda)',nama:'Hold: PT Telko Jaya Nusantara (Dinda)',pax:m.pax,jam:'Sepanjang event',mine:true};
+  m.status='hold'; miceAudit(`Hold ${m.room} ${D.miceDays[s]}–${D.miceDays[e]} + ${m.kamar} kamar, cut-off ${m.cutoff}`);
+  toast(`<b>${m.room}</b> + ${m.kamar} kamar di-hold. Cut-off ${m.cutoff}.`,'warn'); miceRefresh();
+}
+function miceRelease(){
+  const m=STATE.mice; if(m.status==='none'){toast('Tidak ada hold untuk dilepas.','warn');return;} if(m.status==='confirmed'){toast('Booking confirmed tidak bisa di-release otomatis — gunakan proses pembatalan kontrak.','warn');return;}
+  Object.keys(STATE.bookings).forEach(k=>{if(STATE.bookings[k].mine)delete STATE.bookings[k];}); m.status='none'; m.room=null; miceAudit('Release hold secara manual'); toast('Hold dilepas, slot kembali tersedia.','success'); $('conflictHost').innerHTML=''; miceRefresh();
+}
+function miceConfirm(cb){
+  const m=STATE.mice; if(m.status==='confirmed'){toast('Sudah confirmed.','warn');return;}
+  if(STATE.cpq.f.diskon>5&&!STATE.cpq.approved){toast(`Diskon quotation ${STATE.cpq.f.diskon}% belum di-approve. Buka CPQ dan klik Approve dulu.`,'warn',5000);return;}
+  if(m.status==='none') miceHold(); if(m.status!=='hold'){return;}
+  const host=$('syncHost'); host.innerHTML=`<div class="syncs"><div class="sstep" id="sy1"><div class="c">1</div>PMS</div>→<div class="sstep" id="sy2"><div class="c">2</div>Booking Engine</div>→<div class="sstep" id="sy3"><div class="c">3</div>OTA / Channel Mgr</div>→<div class="sstep" id="sy4"><div class="c">4</div>BEO → Service</div></div>`;
+  [1,2,3,4].forEach((n,i)=>setTimeout(()=>{const el=$('sy'+n); if(el){el.classList.add('done');el.querySelector('.c').textContent='✓';}
+    if(n===4){ const [s,e]=miceRange(); for(let k=s;k<=e;k++) STATE.bookings[m.room+'|'+k]={status:'booked',sumber:'PMS (sync ke BE & OTA)',nama:'PT Telko Jaya Nusantara — Confirmed',pax:m.pax,jam:'Sepanjang event',mine:true};
+      m.status='confirmed'; m.confirmed=true; const id='BEO-'+(221+STATE.beos.length-1);
+      STATE.beos.push({id,nama:'PT Telko Jaya Nusantara — Annual Gathering',room:m.room,tgl:D.miceDays[s]+(e>s?'–'+D.miceDays[e]:''),pax:m.pax,tasks:[{d:'Engineering',t:'Cek AC, lighting, sound system',s:'Belum Mulai',c:[]},{d:'F&B',t:`Menu coffee break & lunch ${m.pax} pax`,s:'Belum Mulai',c:[]},{d:'Housekeeping',t:`Persiapan ${m.kamar} kamar grup`,s:'Belum Mulai',c:[]},{d:'Front Office',t:'Rooming list & welcome desk',s:'Belum Mulai',c:[]},{d:'Banquet',t:`Setup layout ${m.layout} ${m.pax} pax`,s:'Belum Mulai',c:[]}]});
+      STATE.convos.unshift({id:'CS-3320',tamu:`Event ${id} (PT Telko)`,ch:'Internal',time:nowT().slice(0,5),status:'Open',agent:'Tim Banquet',sla:null,lang:'id',fresh:true,msgs:[{f:'g',t:`BEO baru dari Sales: ${m.room}, ${m.pax} pax, layout ${m.layout}. Checklist per departemen dibuat otomatis.`}]});
+      STATE.ui.beo=STATE.beos.length-1; miceAudit(`Confirm ${m.room} + ${m.kamar} kamar — sync PMS ✓ BE ✓ OTA ✓, ${id} dikirim ke Service`);
+      toast(`✓ Booking Confirmed! Draft <b>${id}</b> otomatis dikirim ke modul Service.`,'success',5000); miceRefresh(); cb&&cb(); }
+  },(i+1)*700));
+}
+function miceConflict(){
+  const m=STATE.mice; if(m.status==='none'){ if(!m.room){toast('Tidak ada ruang tersedia untuk di-hold. Ubah kriteria.','warn');return;} miceHold(); }
+  const [s]=miceRange(); const co=m.status==='confirmed'?null:'15.30';
+  $('conflictHost').innerHTML=`<div class="card" style="background:#fdeceb;border-color:#f0b4ab;margin-top:12px"><b style="color:var(--red)">🔒 Slot terkunci — tampilan Rama (Sales #2)</b><p style="margin:6px 0 0">${m.status==='confirmed'?`${m.room} sudah <b>dikonfirmasi</b> oleh Dinda untuk ${D.miceDays[s]}. Pilih ruang atau tanggal lain.`:`Sedang di-hold oleh <b>Dinda</b> sampai pukul <b>${co}</b>. Hubungi untuk koordinasi.`}</p></div>`;
+  STATE.audit.unshift({t:nowT().slice(0,5),u:'Rama (Sales)',a:`Percobaan booking ${m.room} ditolak — slot terkunci oleh Dinda`,d:'Safari / macOS'}); toast('Sales lain melihat slot terkunci.','warn'); miceRefresh();
+}
+function miceAutoRun(){ const m=STATE.mice; if(m.status==='none'&&!m.room){const f=miceAnalyze().find(a=>a.ok); m.room=f?f.r.nama:null;} if(STATE.cpq.f.diskon>5)STATE.cpq.approved=true; miceHold(); setTimeout(()=>miceConfirm(),400); }
+let tipEl=null;
+function showTip(ev){
+  hideTip(); const t=ev.currentTarget, r=t.dataset.r, i=+t.dataset.i, b=STATE.bookings[r+'|'+i];
+  tipEl=document.createElement('div'); tipEl.className='tooltip-box'; const st={booked:'Sudah booking',tentative:'Tentative / on-hold',maint:'Maintenance / blocked',other:'Block grup sales lain'};
+  tipEl.innerHTML=b?`<b>${r}</b> · ${D.miceDays[i]}<br>${st[b.status]}<br>Sumber: ${b.sumber}<br>${b.nama}<br>${b.pax?'Pax: '+b.pax+'<br>':''}Jam: ${b.jam}`:`<b>${r}</b> · ${D.miceDays[i]}<br>Tersedia`;
+  document.body.appendChild(tipEl); const rc=t.getBoundingClientRect(); tipEl.style.left=Math.max(8,rc.left+window.scrollX)+'px'; tipEl.style.top=(rc.top+window.scrollY-tipEl.offsetHeight-8)+'px';
+}
+function hideTip(){ if(tipEl){tipEl.remove();tipEl=null;} }
+R.sales.contracts=function(){
+  const won=STATE.opps.filter(o=>o.stage==='Won'), conf=STATE.mice.confirmed;
+  return ptitle('Contracts','Status kontrak hasil negosiasi')+`<div class="card"><table class="dt"><thead><tr><th>No.</th><th>Akun</th><th>Nilai</th><th>Status</th><th>Handover</th><th></th></tr></thead><tbody>
+  ${won.map((o,i)=>`<tr><td>CTR-2026-${87+i}</td><td>${o.akun}</td><td>${fmtRp(o.nilai)}</td><td>${pill('Signed','resolved')}</td><td>${pill('BEO terkirim','ok')}</td><td></td></tr>`).join('')}
+  <tr><td>CTR-2026-101</td><td>PT Telko Jaya Nusantara</td><td>${fmtRp(cpqCalc(STATE.cpq.f).total)}</td><td id="ctrS">${conf?pill('Signed','resolved'):pill('Menunggu tanda tangan','pending')}</td><td>${conf?pill('BEO terkirim','ok'):'—'}</td><td>${conf?'':'<button class="btn btn-ghost btn-sm" onclick="toast(\'Kontrak dikirim untuk e-sign (simulasi).\',\'success\')">Kirim e-sign</button>'}</td></tr></tbody></table></div>`;
+};
+R.sales.reports=function(){
+  after(()=>{drawChart('chR','line',{labels:['Jul','Agu','Sep','Okt','Nov','Des'],datasets:[{label:'Revenue tertutup (Rp jt)',data:[310,280,390,420,460,510],borderColor:'#C9933A',backgroundColor:'rgba(201,147,58,.15)',fill:true,tension:.35}]}); drawChart('chR2','doughnut',{labels:['Corporate','Government','Association','Wedding'],datasets:[{data:[48,22,18,12],backgroundColor:PAL}]});});
+  return ptitle('Reports','Ringkasan kinerja penjualan',`<button class="btn btn-ghost btn-sm" onclick="toast('Laporan diekspor ke Excel (simulasi).','success')">⬇ Ekspor Excel</button>`)+`<div class="grid g2">${cbox('chR','Revenue tertutup 6 bulan')}${cbox('chR2','Revenue per segmen')}</div>`;
+};
+
+/* =====================================================================
+   BAGIAN 5 — MODUL SERVICE
+===================================================================== */
+const CHAN={WhatsApp:['#128c4a','W'],'Instagram DM':['#c2185b','I'],Telegram:['#1c7fb5','T'],'Live Chat':['#0F2D52','L'],Email:['#546275','@'],'OTA Messaging':['#2563eb','O'],Review:['#a8700f','★'],Internal:['#2E8B8B','B']};
+const caseType=ch=>({WhatsApp:'Chat','Instagram DM':'Chat',Telegram:'Chat','Live Chat':'Chat',Email:'Ticket','OTA Messaging':'Guest Request',Review:'Review Response',Internal:'Event Service'}[ch]);
+const chIcon=ch=>`<span class="ch" style="background:${CHAN[ch][0]}" title="${ch}">${CHAN[ch][1]}</span>`;
+function fmtSla(s){ if(s===null||s===undefined) return '—'; if(s<0) return 'BREACH'; return s>=3600?Math.floor(s/3600)+'j '+Math.floor(s%3600/60)+'m':Math.floor(s/60)+'m '+String(s%60).padStart(2,'0')+'s'; }
+const slaBadge=c=>{ if(c.sla===null||c.sla===undefined||c.status==='Resolved') return '<span class="small">—</span>'; const bad=c.sla<120&&caseType(c.ch)==='Chat'||c.sla<0; return `<span class="badge sla ${bad?'b-bad':'b-info'}" data-id="${c.id}">⏱ ${fmtSla(c.sla)}</span>`; };
+
+R.service.dashboard=function(){
+  const open=STATE.convos.filter(c=>c.status!=='Resolved').length;
+  after(()=>{drawChart('chV','bar',{labels:Object.keys(CHAN),datasets:[{label:'Case',data:[120,64,28,45,38,52,14,9],backgroundColor:Object.values(CHAN).map(c=>c[0])}]});
+    drawChart('chRs','line',{labels:['Sen','Sel','Rab','Kam','Jum','Sab','Min'],datasets:[{label:'Resolved',data:[48,52,50,61,58,40,35],borderColor:'#2E8B8B',tension:.3},{label:'Masuk',data:[55,54,58,63,60,44,38],borderColor:'#C9933A',tension:.3}]});
+    const ag=STATE.agents.slice().sort((a,b)=>b.csat-a.csat); drawChart('chAg','bar',{labels:ag.map(a=>a.nama),datasets:[{label:'CSAT',data:ag.map(a=>a.csat),backgroundColor:'#0F2D52'}]},{scales:{y:{min:3.5,max:5}}});});
+  return ptitle('Dashboard Service',D.hotel.nama)+`<div class="kpis">${kpi('Case Open',open,'▲ 3 vs kemarin',false)}${kpi('Avg FRT Hari Ini','1m 52s','▼ 8% lebih cepat')}${kpi('SLA Compliance',STATE.wfm.sla.toFixed(1)+'%','▲ 1,2 pt')}${kpi('CSAT Minggu Ini','4,6 / 5','▲ 0,1')}</div><div class="grid g3">${cbox('chV','Volume case per channel')}${cbox('chRs','Tren resolusi per hari')}${cbox('chAg','Top agen by CSAT')}</div>`;
+};
+/* Inbox */
+R.service.inbox=function(){
+  after(()=>{renderInbox(); timer(()=>{STATE.convos.forEach(c=>{if(c.sla!==null&&c.sla!==undefined&&c.status!=='Resolved')c.sla--;}); document.querySelectorAll('.sla').forEach(el=>{const c=STATE.convos.find(x=>x.id===el.dataset.id); if(c){el.textContent='⏱ '+fmtSla(c.sla); if(c.sla<0)el.className='badge sla b-bad';}});},1000);});
+  return ptitle('Live Chat & Inbox','Inbox omnichannel terpadu — satu daftar untuk semua kanal',`<button class="btn btn-primary btn-sm" onclick="simIncoming()">📨 Simulasikan Pesan Masuk Baru</button><label class="small">Status Anda: <select class="inp" style="width:110px;display:inline-block" onchange="toast('Status agen: '+this.value,'success')"><option>Online</option><option>Busy</option><option>Away</option><option>Offline</option></select></label>`)+`<div class="chips">${Object.keys(CHAN).map(c=>`<span class="small">${chIcon(c)} ${c}</span>`).join(' &nbsp; ')}</div><div class="split"><div class="sl" id="inboxList"></div><div class="sr" id="inboxChat"></div></div>`;
+};
+function renderInbox(){
+  const l=$('inboxList'); if(!l) return;
+  const flt=STATE.ui.inboxF;
+  l.innerHTML=`<div style="padding:8px;border-bottom:1px solid var(--border)"><select class="inp" onchange="STATE.ui.inboxF=this.value;renderInbox()">${['Semua','Open','Pending','On Hold','Resolved'].map(s=>`<option ${s===flt?'selected':''}>${s}</option>`).join('')}</select></div>`+STATE.convos.filter(c=>flt==='Semua'||c.status===flt).map(c=>`<div class="convo ${c.id===STATE.ui.convo?'active':''} ${c.fresh?'fresh':''}" onclick="STATE.ui.convo='${c.id}';renderInbox()"><div class="top"><span class="nm">${chIcon(c.ch)} ${c.tamu}</span><span class="small">${c.time}</span></div><div class="sn">${c.msgs[c.msgs.length-1].t}</div><div class="flex" style="margin-top:5px;gap:6px">${pill(c.status,stClass(c.status))}${slaBadge(c)}<span class="small">👤 ${c.agent}</span></div></div>`).join('');
+  STATE.convos.forEach(c=>c.fresh=false);
+  const c=STATE.convos.find(x=>x.id===STATE.ui.convo)||STATE.convos[0]; STATE.ui.convo=c.id;
+  $('inboxChat').innerHTML=`<div class="chat-head"><div class="flex"><b style="color:var(--navy)">${chIcon(c.ch)} ${c.tamu}</b><span class="badge b-purple">Case: ${caseType(c.ch)}</span>${pill(c.status,stClass(c.status))}<span class="sp"></span><button class="btn btn-ghost btn-sm" onclick="transferConvo()">⇄ Transfer</button><button class="btn btn-ghost btn-sm" onclick="escalateConvo()">⬆ Escalate</button><button class="btn btn-teal btn-sm" onclick="resolveConvo()">✓ Resolve</button></div>
+  ${c.booking?`<div class="small" style="margin-top:8px;background:#eaf1fb;padding:8px;border-radius:8px">🔗 Reservasi PMS: <b>${c.booking.ref}</b> · Tamu ${c.booking.nama} · Kamar ${c.booking.kamar} · ${c.booking.ci} → ${c.booking.co}</div>`:''}
+  ${c.ch==='Internal'?`<div class="small" style="margin-top:8px;background:#e6f4f4;padding:8px;border-radius:8px">📋 Event Service — buka checklist per departemen di <a href="#" onclick="goTo('service','beo');return false">Event Handover (BEO)</a></div>`:''}${c.ch==='Email'?'<div class="small" style="margin-top:8px">📧 Ticket — SLA 4 jam, bisa di-assign ke tim/departemen.</div>':''}</div>
+  <div class="msgs" id="msgs">${c.msgs.map(m=>`<div class="msg ${m.f}">${m.f==='n'?'🔒 Internal note: ':''}${m.t}</div>`).join('')}</div>
+  <div class="composer"><div class="flex"><select id="tplSel" class="inp" style="flex:1" onchange="useTpl()"><option value="">— Template cepat —</option>${D.waTemplates.map((t,i)=>`<option value="${i}">${t.n}</option>`).join('')}</select><button class="btn btn-ghost btn-sm" onclick="attachFile()">📎 Attachment</button><label class="cb" style="margin:0"><input type="checkbox" id="isNote"> Internal note</label></div><div class="flex"><input class="inp" id="chatIn" style="flex:1" placeholder="Ketik pesan..." onkeydown="if(event.key==='Enter')sendMsg()"><button class="btn btn-primary" onclick="sendMsg()">Kirim</button></div></div>`;
+  const ms=$('msgs'); if(ms) ms.scrollTop=ms.scrollHeight;
+}
+function curConvo(){ return STATE.convos.find(x=>x.id===STATE.ui.convo); }
+function useTpl(){ const i=$('tplSel').value; if(i==='')return; const c=curConvo(); $('chatIn').value=D.waTemplates[i].t.replace(/{nama}/g,c.tamu.replace(/^Ibu |^Mr\. /,'')).replace(/{hotel}/g,D.hotel.nama); toast('Template diisi — variabel nama & hotel terisi otomatis. Edit lalu kirim.','success'); }
+function sendMsg(){
+  const t=$('chatIn').value.trim(); if(!t){toast('Tulis pesan atau pilih template dulu.','warn');return;} const c=curConvo(), note=$('isNote').checked;
+  c.msgs.push({f:note?'n':'a',t}); if(!note){ if(c.status==='Open') c.status='Pending'; if(c.agent==='Belum di-assign')c.agent='Fajar'; c.time=nowT().slice(0,5); toast('Pesan terkirim via '+c.ch+'.','success'); } else toast('Internal note disimpan (tidak terlihat tamu).','success');
+  renderInbox();
+}
+function attachFile(){ const c=curConvo(); c.msgs.push({f:'a',t:'📎 Lampiran: Invoice_Folio_77120.pdf'}); toast('Attachment dikirim (simulasi).','success'); renderInbox(); }
+function transferConvo(){ openModal('Transfer Case',`<div class="fr"><label>Transfer ke agen</label><select id="trSel" class="inp">${STATE.agents.map(a=>`<option>${a.nama} (${a.status})</option>`).join('')}</select></div><button class="btn btn-primary" onclick="doTransfer()">Transfer</button>`); }
+function doTransfer(){ const c=curConvo(),n=$('trSel').value.split(' ')[0]; c.agent=n; c.msgs.push({f:'n',t:'Case ditransfer ke '+n}); closeModal(); toast(`Case ${c.id} ditransfer ke <b>${n}</b>.`,'success'); renderInbox(); }
+function escalateConvo(){ const c=curConvo(); c.agent='Supervisor Wulan'; c.status='Open'; c.msgs.push({f:'n',t:'Dieskalasi ke Supervisor'}); STATE.escLog.unshift({t:nowT().slice(0,5),txt:`${c.id} (${c.ch}) — eskalasi manual ke Supervisor Wulan`}); toast(`Case ${c.id} dieskalasi ke supervisor.`,'warn'); renderInbox(); }
+function resolveConvo(){ const c=curConvo(); if(c.status==='Resolved'){toast('Case sudah resolved.','warn');return;} c.status='Resolved'; c.msgs.push({f:'n',t:'Case di-resolve. Survei NPS dikirim otomatis.'}); toast(`✓ Case ${c.id} resolved. Survei NPS dikirim via ${c.ch==='Email'?'email':'WhatsApp'}.`,'success'); sendSurveySim(c.tamu,c.ch); renderInbox(); }
+function simIncoming(chn){
+  const pool=[['Dewi Lestari','WhatsApp','Kak, saya mau tanya paket meeting full day untuk 80 orang.'],['Mr. Tanaka','Email','Dear team, please send a quotation for 30 rooms on 20 Dec.'],['Agoda Guest #55120','OTA Messaging','Mohon konfirmasi early check-in jam 11.00.'],['@staycation.id','Instagram DM','Kak, ada promo weekend?'],['Pak Anton','WhatsApp','Kamar 1208 AC tidak dingin, mohon dicek.']];
+  const p=chn?pool.find(x=>x[1]===chn)||pool[0]:pool[Math.floor(Math.random()*pool.length)]; const id='CS-'+(3330+STATE.convos.length);
+  const c={id,tamu:p[0],ch:p[1],time:nowT().slice(0,5),status:'Open',agent:'Belum di-assign',sla:p[1]==='Email'?14400:p[1]==='OTA Messaging'?600:120,lang:'id',fresh:true,msgs:[{f:'g',t:p[2]}]}; if(p[1]==='OTA Messaging')c.booking={kamar:'305 Deluxe',ci:'16 Des',co:'18 Des',nama:'Guest Agoda',ref:'BK-55120 (via OTA)'};
+  STATE.convos.unshift(c); STATE.ui.convo=id; toast(`🔔 Pesan baru dari <b>${p[0]}</b> via ${p[1]}`,'success');
+  if(STATE.menu.service==='inbox'&&STATE.mod==='service') renderInbox();
+}
+/* Cases */
+R.service.cases=function(){
+  const f=STATE.ui.caseF; let rows=STATE.convos.filter(c=>f==='Semua'||caseType(c.ch)===f).map(c=>({...c,tipe:caseType(c.ch)})); rows=sortRows('case',rows);
+  return ptitle('Cases / Tickets','Model case berbeda per channel')+chips(['Semua','Chat','Ticket','Guest Request','Review Response','Event Service'],f,'setCaseF')+`<div class="card scroll-x"><table class="dt"><thead><tr>${th('case','id','ID')}${th('case','tamu','Tamu / Sumber')}<th>Channel</th>${th('case','tipe','Tipe Case')}${th('case','status','Status')}<th>SLA</th>${th('case','agent','Agen')}<th></th></tr></thead><tbody>${rows.map(c=>`<tr class="click" onclick="STATE.ui.convo='${c.id}';goTo('service','inbox')"><td>${c.id}</td><td><b>${c.tamu}</b><div class="small">${c.msgs[0].t.slice(0,60)}</div></td><td>${chIcon(c.ch)} ${c.ch}</td><td><span class="badge b-purple">${c.tipe}</span></td><td>${pill(c.status,stClass(c.status))}</td><td>${fmtSla(c.sla)}</td><td>${c.agent}</td><td><button class="btn btn-ghost btn-sm">Buka</button></td></tr>`).join('')}</tbody></table></div>`;
+};
+function setCaseF(f){ STATE.ui.caseF=f; renderContent(true); }
+/* Guest 360 */
+const GUESTS=[{nama:"Ratna Dewi",tier:"Gold",seg:"Leisure",inap:14,spend:62000000,pref:"Non-smoking, bantal tambahan, lantai tinggi",alergi:"Seafood",stays:["Okt 2026 — Deluxe 1208, 2 malam","Agu 2026 — Suite 1501, 3 malam","Mar 2026 — Deluxe 1105, 2 malam"],events:["Gathering keluarga (Ballroom B, Jun 2025)"],tickets:["CS-3301 — Kamar belum dibersihkan (Open)","CS-2988 — Request extra pillow (Resolved)"],opp:"—"},
+ {nama:"PT Garuda Cipta Abadi",tier:"Platinum",seg:"Corporate / MICE",inap:8,spend:410000000,pref:"Ballroom A, opsi vegetarian, welcome drink",alergi:"—",stays:["Des 2026 — Block 60 kamar (event tahunan)","Mar 2026 — Block 25 kamar"],events:["Annual Gathering Des 2026 (350 pax)","Product Launch Mar 2026 (180 pax)"],tickets:["CS-3305 — Checklist setup Ballroom A (On Hold)"],opp:"OP-104 Won — Rp 410 jt"}];
+R.service.guest360=function(){
+  const g=GUESTS[STATE.ui.guest]; const tc={Silver:'#8a94a3',Gold:'#C9933A',Platinum:'#0F2D52'}[g.tier];
+  return ptitle('Guest 360° Profile','Satu profil tamu dari PMS, Sales, Service, dan Loyalty')+`<div class="chips">${GUESTS.map((x,i)=>`<button class="chip ${i===STATE.ui.guest?'active':''}" onclick="STATE.ui.guest=${i};renderContent(true)">${x.nama}</button>`).join('')}</div>
+  <div class="grid g3 mb"><div class="card"><div class="flex"><div class="avatar" style="width:52px;height:52px;font-size:18px;background:${tc}">${g.nama[0]}</div><div><h3 style="margin:0">${g.nama}</h3><span class="badge" style="background:${tc};color:#fff">${g.tier}</span> <span class="badge b-info">${g.seg}</span></div></div><hr style="border:none;border-top:1px solid var(--border)"><p><b>Total menginap:</b> ${g.inap} kali</p><p><b>Lifetime spending:</b> ${fmtRp(g.spend)}</p><p><b>Preferensi:</b> ${g.pref}</p><p><b>Alergi:</b> ${g.alergi}</p></div>
+  <div class="card"><h4>Riwayat menginap</h4><ul style="padding-left:18px">${g.stays.map(s=>`<li>${s}</li>`).join('')}</ul><h4>Riwayat event</h4><ul style="padding-left:18px">${g.events.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+  <div class="card"><h4>Tiket service</h4><ul style="padding-left:18px">${g.tickets.map(s=>`<li>${s}</li>`).join('')}</ul><h4>Linked modul</h4><div class="flex"><button class="btn btn-ghost btn-sm" onclick="goTo('marketing','loyalty')">🏆 Loyalty (Marketing)</button><button class="btn btn-ghost btn-sm" onclick="goTo('sales','opportunities')">🗂️ Opportunity (Sales)</button></div><p class="small" style="margin-top:10px">Opportunity history: ${g.opp}</p></div></div>`;
+};
+/* BEO */
+const BEO_ST=['Belum Mulai','In Progress','Done'], BEO_C={'Belum Mulai':'pending','In Progress':'open','Done':'resolved'};
+R.service.beo=function(){
+  const b=STATE.beos[STATE.ui.beo]||STATE.beos[0]; const done=b.tasks.filter(t=>t.s==='Done').length;
+  return ptitle('Event Handover (BEO)','BEO diterima otomatis dari Sales setelah MICE Confirm')+`<div class="chips">${STATE.beos.map((x,i)=>`<button class="chip ${i===STATE.ui.beo?'active':''}" onclick="STATE.ui.beo=${i};renderContent(true)">${x.id}${i>0?' 🆕':''}</button>`).join('')}</div><div id="beoBox">
+  <div class="card mb"><div class="flex"><h3 style="margin:0;color:var(--navy)">${b.id} — ${b.nama}</h3><span class="sp"></span><span class="badge b-info">${b.room} · ${b.tgl} · ${b.pax} pax</span></div><div class="prog" style="margin-top:10px"><div style="width:${done/b.tasks.length*100}%"></div></div><div class="small">${done}/${b.tasks.length} tugas selesai</div></div>
+  <div class="grid g2 mb"><div class="card"><h4>Checklist per departemen</h4>${b.tasks.map((t,i)=>`<div style="padding:9px 0;border-bottom:1px solid var(--border)"><div class="flex"><span class="tag">${t.d}</span><b>${t.t}</b><span class="sp"></span><button class="pill s-${BEO_C[t.s]}" style="border:none;cursor:pointer" onclick="beoCycle(${i})" title="Klik untuk ubah status">${t.s} ⟳</button></div>${t.c.map(c=>`<div class="small">💬 ${c}</div>`).join('')}<div class="flex" style="margin-top:6px"><input class="inp" style="flex:1" id="bc${i}" placeholder="Komentar..."><button class="btn btn-ghost btn-sm" onclick="beoComment(${i})">Kirim</button><button class="btn btn-ghost btn-sm" onclick="beoAttach(${i})">📎</button></div></div>`).join('')}</div>
+  <div class="card"><h4>Timeline event (Gantt mini)</h4><div class="small">Setup — Event — Teardown</div><div class="gantt"><div style="left:2%;width:18%;background:#8a94a3">Setup</div><div style="left:20%;width:55%;background:var(--teal)">Event berlangsung</div><div style="left:75%;width:12%;background:#8a94a3">Teardown</div></div><div class="gantt"><div style="left:5%;width:15%;background:var(--navy)">Engineering</div><div style="left:20%;width:50%;background:var(--gold);color:#1b1200">F&amp;B</div></div><div class="gantt"><div style="left:2%;width:25%;background:var(--navy)">Banquet</div><div style="left:75%;width:12%;background:var(--navy)">Banquet</div></div><div class="flex small"><span>08:00</span><span class="sp"></span><span>12:00</span><span class="sp"></span><span>20:00</span></div></div></div></div>`;
+};
+function beoCycle(i){ const b=STATE.beos[STATE.ui.beo],t=b.tasks[i]; t.s=BEO_ST[(BEO_ST.indexOf(t.s)+1)%3]; toast(`${t.d}: ${t.t} → ${t.s}`,'success'); if(b.tasks.every(x=>x.s==='Done'))toast('🎉 Semua tugas BEO selesai.','success'); renderContent(true); }
+function beoComment(i){ const v=$('bc'+i).value.trim(); if(!v){toast('Tulis komentar dulu.','warn');return;} STATE.beos[STATE.ui.beo].tasks[i].c.push(v); renderContent(true); }
+function beoAttach(i){ STATE.beos[STATE.ui.beo].tasks[i].c.push('📎 Floorplan_layout.pdf dilampirkan'); toast('Attachment ditambahkan (simulasi).','success'); renderContent(true); }
+R.service.taskboard=function(){
+  const all=[]; STATE.beos.forEach((b,bi)=>b.tasks.forEach((t,ti)=>all.push({b,bi,t,ti})));
+  return ptitle('Task Board','Semua tugas event lintas BEO — klik panah untuk memindahkan')+`<div class="kanban">${BEO_ST.map((st,si)=>`<div class="kcol"><h5>${st}<span>${all.filter(x=>x.t.s===st).length}</span></h5>${all.filter(x=>x.t.s===st).map(x=>`<div class="kcard"><div class="acc">${x.t.t}</div><div class="meta"><span class="tag">${x.t.d}</span> ${x.b.id}</div><div class="flex" style="margin-top:6px">${si>0?`<button class="btn btn-ghost btn-sm" onclick="moveTask(${x.bi},${x.ti},${si-1})">←</button>`:''}${si<2?`<button class="btn btn-ghost btn-sm" onclick="moveTask(${x.bi},${x.ti},${si+1})">→</button>`:''}</div></div>`).join('')}</div>`).join('')}</div>`;
+};
+function moveTask(bi,ti,si){ STATE.beos[bi].tasks[ti].s=BEO_ST[si]; toast('Tugas dipindah ke '+BEO_ST[si],'success'); renderContent(true); }
+/* Round Robin */
+R.service.roundrobin=function(){
+  after(rrRender); const rl=STATE.rr.rules;
+  const tg=(k,l)=>`<label class="cb"><input type="checkbox" ${rl[k]?'checked':''} onchange="STATE.rr.rules.${k}=this.checked;toast('Aturan \\'${l}\\' '+(this.checked?'aktif':'nonaktif'),'success')"> ${l}</label>`;
+  return ptitle('Round Robin & Smart Assignment','Distribusi case otomatis ke agen',`<button class="btn btn-ghost btn-sm" onclick="rrAddOne()">+ 1 Case</button><button class="btn btn-primary btn-sm" id="rr3" onclick="rrAddThree()">⚡ Masukkan 3 Case Sekaligus</button>`)+`<div class="grid g3 mb"><div class="card"><h4>Antrian case (belum assigned)</h4><div id="rrQueue"></div></div><div class="card"><h4>Aturan assignment</h4>${tg('rr','Round Robin murni')}${tg('load','Load-based (case paling sedikit)')}${tg('skill','Skill-based (English, Billing, MICE…)')}${tg('vip','VIP Routing (ke agen senior)')}${tg('reassign','Auto-reassign jika tidak direspons')}<div class="fr"><label>Auto-reassign setelah (menit)</label><input type="number" class="inp" value="${STATE.rr.min}" min="1" onchange="STATE.rr.min=+this.value;toast('Auto-reassign: '+this.value+' menit','success')"></div><button class="btn btn-ghost btn-sm" onclick="rrReassign()">Simulasikan auto-reassign</button></div><div class="card"><h4>Log assignment real-time</h4><div id="rrLog" style="max-height:260px;overflow-y:auto;font-size:14px"></div></div></div><h4 style="color:var(--navy)">Round Robin board</h4><div class="grid g5" id="rrBoard"></div>`;
+};
+function rrRender(){
+  const q=$('rrQueue'); if(!q) return;
+  q.innerHTML=STATE.queue.length?STATE.queue.map(c=>`<div class="qitem" id="q-${c.id}"><div><b>${c.tamu}</b><div>${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div><button class="btn btn-ghost btn-sm" onclick="rrAssign('${c.id}')">Assign</button></div>`).join(''):'<p class="small">Antrian kosong ✓</p>';
+  $('rrBoard').innerHTML=STATE.agents.map(a=>`<div class="acard" id="ag-${a.nama}"><div class="flex"><div class="avatar">${a.nama[0]}</div><div><b>${a.nama}</b> ${a.senior?'<span class="badge b-warn">Senior</span>':''}<div class="small"><span class="sdot d-${a.status}"></span>${a.status}</div></div></div><div class="prog" style="margin:8px 0 4px"><div style="width:${a.aktif/a.maks*100}%"></div></div><div class="small">Case aktif ${a.aktif}/${a.maks}</div><div>${a.skill.map(s=>`<span class="tag">${s}</span>`).join('')}</div><div class="small">AHT ${a.aht} · CSAT ${a.csat}</div></div>`).join('');
+  $('rrLog').innerHTML=STATE.rr.log.length?STATE.rr.log.map(l=>`<div style="padding:5px 0;border-bottom:1px solid var(--border)"><span class="small">${l.t}</span> ${l.txt}</div>`).join(''):'<p class="small">Belum ada assignment. Klik “Assign” atau “Masukkan 3 Case”.</p>';
+}
+function rrPick(c){
+  const rl=STATE.rr.rules; let pool=STATE.agents.filter(a=>(a.status==='Online'||a.status==='Busy')&&a.aktif<a.maks), rule='Round Robin';
+  if(rl.vip&&c.tags.includes('VIP')){const s=pool.filter(a=>a.senior); if(s.length){pool=s;rule='VIP Routing';}}
+  if(rl.skill){for(const t of c.tags){const s=pool.filter(a=>a.skill.includes(t)); if(s.length&&['English','Billing','MICE Request','Complaint'].includes(t)){pool=s;rule=(rule==='VIP Routing'?'VIP + ':'')+'Skill-based ('+t+')';break;}}}
+  if(!pool.length) return null;
+  if(rl.load&&rule==='Round Robin'){ return {a:pool.reduce((x,y)=>y.aktif<x.aktif?y:x),rule:'Load-based'}; }
+  const n=STATE.agents.length; for(let k=1;k<=n;k++){const idx=(STATE.rr.ptr+k)%n,a=STATE.agents[idx]; if(pool.includes(a)){STATE.rr.ptr=idx;return {a,rule};}}
+  return {a:pool[0],rule};
+}
+function rrAssign(id,done){
+  const c=STATE.queue.find(x=>x.id===id); if(!c){done&&done();return;} const p=rrPick(c); if(!p){toast('Tidak ada agen tersedia (semua Offline/Away/penuh).','danger');done&&done();return;}
+  const card=$('ag-'+p.a.nama); if(card)card.classList.add('hl');
+  flyDot($('q-'+id),card,()=>{ STATE.queue=STATE.queue.filter(x=>x.id!==id); p.a.aktif++; STATE.rr.log.unshift({t:nowT(),txt:`<b>${c.tamu}</b> → <b>${p.a.nama}</b> <span class="badge b-info">${p.rule}</span>`}); toast(`${c.tamu} di-assign ke <b>${p.a.nama}</b> (${p.rule})`,'success'); rrRender(); const nc=$('ag-'+p.a.nama); if(nc){nc.classList.add('hl');setTimeout(()=>nc.classList.remove('hl'),900);} done&&done(); });
+}
+function rrAddOne(){ const pool=[['Mr. Lee (WA)',['English']],['Ibu Sari (WA)',['Bahasa Indonesia','Billing']],['CEO PT Maju (VIP)',['VIP','MICE Request']]]; const p=pool[Math.floor(Math.random()*pool.length)]; STATE.queue.push({id:'Q-'+Date.now()%100000,tamu:p[0],tags:p[1]}); rrRender(); toast('Case baru masuk ke antrian.','success'); }
+function rrAddThree(){
+  if(STATE.rr.busy) return; STATE.rr.busy=true; const ids=[]; [['Tamu A (English)',['English']],['Tamu B (Billing)',['Bahasa Indonesia','Billing']],['Tamu C (MICE)',['Bahasa Indonesia','MICE Request']]].forEach((p,i)=>{const id='Q-'+Date.now()%100000+i; ids.push(id); STATE.queue.push({id,tamu:p[0],tags:p[1]});});
+  rrRender(); toast('3 case masuk — Round Robin berjalan otomatis…','success'); let i=0; const step=()=>{ if(i>=ids.length){STATE.rr.busy=false;return;} rrAssign(ids[i++],()=>setTimeout(step,300)); }; setTimeout(step,500);
+}
+function rrReassign(){ const y=STATE.agents.find(a=>a.nama==='Yoga'),t=STATE.agents.find(a=>a.nama==='Fajar'); if(y.aktif<1){toast('Yoga tidak punya case aktif untuk dipindah.','warn');return;} y.aktif--; t.aktif++; STATE.rr.log.unshift({t:nowT(),txt:`Auto-reassign: case dari <b>Yoga</b> (Away, tidak respons ${STATE.rr.min} mnt) → <b>Fajar</b> <span class="badge b-warn">Auto-reassign</span>`}); toast('Case di-assign ulang dari Yoga ke Fajar.','warn'); rrRender(); }
+/* WFM */
+function wfmCards(){
+  const w=STATE.wfm; const ahtT=w.aht.talk+w.aht.hold+w.aht.acw;
+  return `<div class="kpis">${kpi('AHT (total)',fmtDur(ahtT),`Talk ${fmtDur(w.aht.talk)} · Hold ${fmtDur(w.aht.hold)} · ACW ${fmtDur(w.aht.acw)}`)}${kpi('Occupancy Rate',w.occ.toFixed(0)+'%','Aktif / total login')}${kpi('CSAT',w.csat.toFixed(2)+' / 5','dari survei post-resolve')}${kpi('SLA Compliance',w.sla.toFixed(1)+'%','target ≥ 95%',w.sla>=95)}</div><div class="kpis">${kpi('Backlog (lewat SLA)',Math.round(w.backlog),'case open',w.backlog<5)}${kpi('Concurrency',w.conc.toFixed(1),'chat aktif / agen')}${kpi('AUX rata-rata tim',(STATE.agents.filter(a=>a.login!=='-').reduce((s,a)=>s+a.aux,0)/4).toFixed(0)+' mnt','non-produktif')}${kpi('Agen online',STATE.agents.filter(a=>a.status==='Online'||a.status==='Busy').length+'/5','')}</div>
+  <div class="card mb scroll-x"><h4>FRT per channel — target vs aktual</h4><table class="dt"><thead><tr><th>Channel</th><th>Target</th><th>Aktual</th><th>Status</th></tr></thead><tbody>${w.channels.map(c=>{const ok=c.actual<=c.target;return `<tr><td>${chIcon(c.n)} ${c.n}</td><td>&lt; ${fmtDur(c.target)}</td><td><b>${fmtDur(c.actual)}</b></td><td>${ok?'<span class="badge b-ok">● Tercapai</span>':'<span class="badge b-bad">● Di atas target</span>'}</td></tr>`}).join('')}</tbody></table></div>`;
+}
+R.service.wfm=function(){
+  after(()=>{
+    const hrs=['08','09','10','11','12','13','14','15','16','17','18','19'], w=STATE.wfm;
+    drawChart('chW1','line',{labels:hrs.map(h=>h+':00'),datasets:[{label:'FRT (detik)',data:w.frtHour,borderColor:'#C9933A',tension:.3,yAxisID:'y'},{label:'AHT (detik)',data:w.ahtHour,borderColor:'#0F2D52',tension:.3,yAxisID:'y1'}]},{scales:{y:{position:'left'},y1:{position:'right',grid:{drawOnChartArea:false}}}});
+    drawChart('chW2','bar',{labels:Object.keys(CHAN).slice(0,6),datasets:[{label:'Case',data:w.volCh,backgroundColor:Object.values(CHAN).slice(0,6).map(c=>c[0])}]});
+    drawChart('chW3','pie',{labels:Object.keys(w.aux),datasets:[{data:Object.values(w.aux),backgroundColor:PAL}]});
+    timer(()=>{ const j=(v,a,lo,hi)=>Math.min(hi,Math.max(lo,v+(Math.random()-.5)*a)); const w=STATE.wfm; w.channels.forEach(c=>c.actual=Math.max(20,c.actual*(1+(Math.random()-.5)*.06))); w.aht.talk=j(w.aht.talk,8,240,340); w.aht.hold=j(w.aht.hold,3,30,60); w.aht.acw=j(w.aht.acw,3,50,90); w.occ=j(w.occ,3,65,92); w.csat=j(w.csat,.05,4.3,4.9); w.sla=j(w.sla,.8,88,98); w.backlog=j(w.backlog,1.5,2,12); w.conc=j(w.conc,.2,1.6,3.2); const b=$('wfmCards'); if(b)b.innerHTML=wfmCards(); },3000);
+  });
+  const ags=sortRows('wfm',STATE.agents.slice());
+  const hm=STATE.wfm.heat, mx=12, days=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+  const shifts=[['Pagi 07–15',7,15,'Fajar, Nadia','#2E8B8B'],['Siang 13–21',13,21,'Clara, Yoga','#C9933A'],['Malam 21–07',21,24,'Deni (+1 on-call)','#0F2D52']];
+  const pred=[3,5,8,9,7,6,8,9,7,4,3,2,1]; 
+  return ptitle('WFM Dashboard','Analitik performa tim CS — angka bergerak tiap 3 detik (simulasi)',`<button class="btn btn-danger btn-sm" onclick="simBreach()">🚨 Simulasikan FRT Breach</button><button class="btn btn-ghost btn-sm" onclick="staffRec()">👥 Lihat Rekomendasi Staffing</button>`)+
+  `<div id="wfmAlerts" class="mb">${STATE.wfmAlerts.map(a=>`<div class="card" style="background:#fff4d6;border-color:#f2c14e;margin-bottom:6px">⚠️ <b>Alert AUX:</b> ${a}</div>`).join('')}</div><div id="wfmCards">${wfmCards()}</div>
+  <div class="grid g3 mb">${cbox('chW1','Tren FRT & AHT per jam (hari ini)')}${cbox('chW2','Volume case per channel')}${cbox('chW3','AUX per reason code (%)')}</div>
+  <div class="card mb"><h4>Heatmap volume case: jam × hari</h4><div class="hm" style="grid-template-columns:50px repeat(13,1fr)"><div></div>${Array.from({length:13},(_,i)=>`<div class="small" style="text-align:center">${8+i}</div>`).join('')}${hm.map((r,di)=>`<div class="small">${days[di]}</div>`+r.map(v=>`<div class="hmc" style="background:rgba(15,45,82,${.12+v/mx*.88})">${v}</div>`).join('')).join('')}</div></div>
+  <div class="card mb scroll-x"><h4>Performa per agen <span class="small">(klik baris untuk detail percakapan)</span></h4><table class="dt"><thead><tr>${th('wfm','nama','Agen')}<th>Login</th>${th('wfm','aux','AUX (mnt)')}${th('wfm','handled','Case')}${th('wfm','aht','AHT')}${th('wfm','frt','FRT')}${th('wfm','csat','CSAT')}<th>Status</th></tr></thead><tbody>${ags.map(a=>`<tr class="click" onclick="agentModal('${a.nama}')"><td><b>${a.nama}</b></td><td>${a.login}</td><td class="${a.aux>30?'mb2':''}">${a.aux}${a.aux>30?' ⚠':''}</td><td>${a.handled}</td><td>${a.aht}</td><td>${a.frt}</td><td>${a.csat}</td><td><span class="sdot d-${a.status}"></span>${a.status}</td></tr>`).join('')}</tbody></table></div>
+  <div class="card"><h4>Schedule &amp; shift viewer <span class="badge b-warn">prediksi ilustrasi</span></h4>${shifts.map(s=>`<div class="flex"><div style="width:190px" class="small"><b>${s[0]}</b><br>${s[3]}</div><div style="flex:1;position:relative;height:26px;background:#eef1f6;border-radius:6px"><div style="position:absolute;left:${s[1]/24*100}%;width:${(s[2]-s[1])/24*100}%;top:3px;bottom:3px;background:${s[4]};border-radius:5px"></div></div></div>`).join('')}
+  <div class="flex" style="margin-top:6px"><div style="width:190px" class="small"><b>Prediksi volume</b></div><div style="flex:1;display:flex;align-items:flex-end;gap:2px;height:60px">${pred.map((v,i)=>`<div title="${8+i}:00" style="flex:1;background:rgba(201,147,58,${.3+v/12*.7});height:${v/12*100}%;border-radius:3px 3px 0 0"></div>`).join('')}</div></div><div class="small" style="margin-left:200px">08:00 → 20:00 (overlay prediksi volume per jam)</div></div>`;
+};
+function simBreach(){ STATE.wfm.channels[2].actual=300; toast('🚨 <b>FRT Breach</b> — Telegram melewati target. Notifikasi dikirim ke Supervisor Wulan.','danger',5000); STATE.escLog.unshift({t:nowT().slice(0,5),txt:'FRT breach Telegram (simulasi) — notifikasi ke Supervisor'}); const b=$('wfmCards'); if(b)b.innerHTML=wfmCards(); }
+function staffRec(){ openModal('Rekomendasi Staffing (ilustrasi)',`<p>Berdasarkan pola volume 4 minggu terakhir:</p><ul style="padding-left:18px;line-height:1.8"><li><b>Jumat 11.00–13.00:</b> tambah 1 agen English (volume +35%).</li><li><b>Sabtu 11.00–14.00:</b> tambah 2 agen — heatmap tertinggi (12 case/jam).</li><li><b>Minggu malam:</b> kurangi 1 agen, occupancy &lt; 55%.</li><li>Jadwalkan training Rabu 14.00–15.00 saat volume terendah.</li></ul><button class="btn btn-primary" onclick="toast('Rekomendasi diteruskan ke WFM/HR System (simulasi).','success');closeModal()">Terapkan ke jadwal</button>`); }
+function agentModal(n){ const a=STATE.agents.find(x=>x.nama===n); openModal('Percakapan hari ini — '+n,`<p class="small">Status ${a.status} · Login ${a.login} · AUX ${a.aux} mnt</p><table class="dt"><thead><tr><th>Jam</th><th>Tamu</th><th>Channel</th><th>Durasi</th><th>CSAT</th></tr></thead><tbody>${[['08:12','Ibu Ratna Dewi','WhatsApp','5m 10s',5],['09:30','Mr. John Carter','Email','12m 40s',4],['10:45','Guest #88213','OTA Messaging','4m 02s',5],['13:05','Bpk. Joko','WhatsApp','9m 30s',3]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}★</td></tr>`).join('')}</tbody></table>`,true); }
+R.service.kb=function(){
+  const q=(STATE.ui.kbQ||'').toLowerCase(); const items=D.kb.filter(k=>(k.q+k.a).toLowerCase().includes(q));
+  return ptitle('Knowledge Base','Panduan cepat untuk agen')+`<input class="inp mb" style="max-width:360px" placeholder="🔍 Cari artikel..." value="${STATE.ui.kbQ||''}" oninput="STATE.ui.kbQ=this.value;renderContent(true);this.focus()">${items.map((k,i)=>`<details class="card mb" ${i===0&&!q?'open':''}><summary style="cursor:pointer;font-weight:700;color:var(--navy)">${k.q}</summary><p style="margin:10px 0 0">${k.a}</p><button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="toast('Artikel disisipkan ke composer chat (simulasi).','success')">Sisipkan ke chat</button></details>`).join('')||'<p>Tidak ada artikel cocok.</p>'}`;
+};
+R.service.sla=function(){
+  return ptitle('SLA & Escalation','Aturan SLA per tipe case — bisa diedit (ilustrasi)')+`<div class="card mb scroll-x"><table class="dt"><thead><tr><th>Tipe Case</th><th>Channel</th><th>FRT (menit)</th><th>Resolusi (menit)</th></tr></thead><tbody>${STATE.slaRules.map((r,i)=>`<tr><td><b>${r.tipe}</b></td><td>${r.channel}</td><td><input type="number" class="inp" style="width:90px" value="${r.frt}" onchange="STATE.slaRules[${i}].frt=+this.value"></td><td><input type="number" class="inp" style="width:90px" value="${r.resolve}" onchange="STATE.slaRules[${i}].resolve=+this.value"></td></tr>`).join('')}</tbody></table><button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="toast('Aturan SLA disimpan (simulasi).','success')">Simpan Aturan</button></div>
+  <div class="grid g2"><div class="card"><h4>Aturan eskalasi otomatis</h4><div class="fr"><label>Notifikasi supervisor X menit sebelum breach</label><input type="number" class="inp" value="30" onchange="toast('Diperbarui: '+this.value+' menit sebelum breach','success')"></div><div class="cb"><input type="checkbox" checked onchange="toast('Re-assign saat breach: '+(this.checked?'aktif':'nonaktif'),'success')"> Assign ulang otomatis saat breach</div><button class="btn btn-danger btn-sm" onclick="STATE.escLog.unshift({t:nowT().slice(0,5),txt:'CS-3308 (Telegram) — breach: di-assign ulang ke Clara (simulasi)'});toast('Eskalasi terpicu.','warn');renderContent(true)">Simulasikan eskalasi</button></div><div class="card"><h4>Log eskalasi</h4>${STATE.escLog.map(l=>`<div style="padding:6px 0;border-bottom:1px solid var(--border)"><span class="small">${l.t}</span> ${l.txt}</div>`).join('')}</div></div>`;
+};
+/* Review */
+const kwHit=t=>D.revKeywords.concat(['lambat']).filter(k=>t.toLowerCase().includes(k));
+const platIcon={Google:['#4285F4','G'],'Booking.com':['#003580','B'],Agoda:['#c0392b','A'],TripAdvisor:['#2e8b57','T'],Traveloka:['#0a74d1','V']};
+const pIc=p=>`<span class="ch" style="background:${platIcon[p][0]}">${platIcon[p][1]}</span>`;
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+R.service.review=function(){
+  const t=STATE.ui.revTab;
+  return ptitle('Google Review & OTA Reputation','Feed terpadu review dari Google, Booking.com, Agoda, TripAdvisor, Traveloka',`<button class="btn btn-ghost btn-sm" onclick="simReview()">➕ Simulasikan review baru</button><button class="btn btn-danger btn-sm" onclick="simLowStar()">⭐ Simulasikan alert bintang 1–2</button>`)+`<div class="tabs"><button class="tab ${t==='feed'?'active':''}" onclick="STATE.ui.revTab='feed';renderContent(true)">Feed Review</button><button class="tab ${t==='dash'?'active':''}" onclick="STATE.ui.revTab='dash';renderContent(true)">Dashboard Reputasi</button></div>`+(t==='feed'?revFeed():revDash());
+};
+function revFeed(){
+  const f=STATE.ui.revF; const list=STATE.reviews.filter(r=>(f.p==='Semua'||r.platform===f.p)&&(f.r==='Semua'||r.rating==f.r)&&(f.s==='Semua'||r.status===f.s));
+  const sel=STATE.reviews.find(r=>r.id===STATE.ui.revSel);
+  return `<div class="flex mb"><select class="inp" style="width:160px" onchange="STATE.ui.revF.p=this.value;renderContent(true)">${['Semua','Google','Booking.com','Agoda','TripAdvisor','Traveloka'].map(x=>`<option ${x===f.p?'selected':''}>${x}</option>`).join('')}</select><select class="inp" style="width:130px" onchange="STATE.ui.revF.r=this.value;renderContent(true)">${['Semua',5,4,3,2,1].map(x=>`<option value="${x}" ${x==f.r?'selected':''}>${x==='Semua'?'Semua rating':x+' ★'}</option>`).join('')}</select><select class="inp" style="width:180px" onchange="STATE.ui.revF.s=this.value;renderContent(true)">${['Semua','Belum Direspons','Sudah Direspons','Draft Tersimpan'].map(x=>`<option ${x===f.s?'selected':''}>${x}</option>`).join('')}</select><input type="date" class="inp" style="width:150px" aria-label="Dari tanggal" value="2026-12-01"><span class="small">s/d</span><input type="date" class="inp" style="width:150px" aria-label="Sampai" value="2026-12-14"></div>
+  <div class="grid g2" style="grid-template-columns:1.1fr 1fr"><div id="revFeed">${list.map(r=>`<div class="card mb click" style="cursor:pointer;${r.id===STATE.ui.revSel?'border-color:var(--teal);':''}" onclick="STATE.ui.revSel='${r.id}';renderContent(true)"><div class="flex">${pIc(r.platform)}<b>${r.reviewer}</b><span style="color:#c98a0b">${stars(r.rating)}</span><span class="sp"></span><span class="small">${r.tgl}</span></div><p style="margin:6px 0">${r.teks}</p><div class="flex">${pill(r.status,r.status==='Belum Direspons'?'bad':r.status==='Sudah Direspons'?'ok':'pending')}${kwHit(r.teks).length?`<span class="badge b-bad">⚑ Kata kunci: ${kwHit(r.teks).join(', ')} → Case dibuat</span>`:''}</div></div>`).join('')||'<p>Tidak ada review sesuai filter.</p>'}</div>
+  <div class="card" style="position:sticky;top:0;align-self:start">${sel?`<h4>Balas ${sel.reviewer} (${sel.platform})</h4><p class="small">${sel.teks}</p><div class="fr"><label>Template</label><select id="rvT" class="inp" onchange="rvTpl()"><option value="">— pilih skenario —</option>${Object.keys(D.revTemplates).map(k=>`<option>${k}</option>`).join('')}</select></div><div class="fr"><textarea id="rvTxt" rows="6" class="inp" placeholder="Tulis respons...">${sel.draft||''}</textarea></div><div class="small">Variabel: {nama} → ${sel.reviewer}, {hotel} → ${D.hotel.nama}, {gm} → ${D.hotel.gm}</div><div class="flex" style="margin-top:10px"><button class="btn btn-ghost btn-sm" onclick="rvAI()">✨ Generate AI Response</button><button class="btn btn-ghost btn-sm" onclick="rvDraft()">Simpan Draft</button><button class="btn btn-primary btn-sm" onclick="rvPublish()">Publish</button></div>`:'<p class="small">👈 Klik sebuah review untuk membalas.</p>'}</div></div>`;
+}
+const fillVars=(t,r)=>t.replace(/{nama}/g,r.reviewer).replace(/{hotel}/g,D.hotel.nama).replace(/{gm}/g,D.hotel.gm);
+function rvTpl(){ const k=$('rvT').value; if(!k)return; $('rvTxt').value=fillVars(D.revTemplates[k],STATE.reviews.find(r=>r.id===STATE.ui.revSel)); }
+function rvAI(){ const r=STATE.reviews.find(x=>x.id===STATE.ui.revSel); const neg=r.rating<=3; $('rvTxt').value=fillVars(neg?`Yth. {nama}, terima kasih sudah berbagi pengalaman. Kami mohon maaf atas ${kwHit(r.teks).join(' dan ')||'ketidaknyamanan'} yang Anda alami di {hotel}. Tim kami sudah menindaklanjuti agar tidak terulang, dan kami ingin menghubungi Anda langsung. Hormat kami, {gm}.`:`Yth. {nama}, terima kasih atas ulasan hangat Anda! Seluruh tim {hotel} sangat senang mendengarnya. Sampai jumpa kembali. Salam, {gm}.`,r); toast('✨ Draf AI dibuat (simulasi) — silakan tinjau sebelum publish.','success'); }
+function rvDraft(){ const r=STATE.reviews.find(x=>x.id===STATE.ui.revSel); r.draft=$('rvTxt').value; r.status='Draft Tersimpan'; toast('Draft tersimpan.','success'); renderContent(true); }
+function rvPublish(){ const r=STATE.reviews.find(x=>x.id===STATE.ui.revSel); if(!$('rvTxt').value.trim()){toast('Respons masih kosong.','warn');return;} r.status='Sudah Direspons'; r.draft=''; toast(`Respons dipublikasikan ke ${r.platform} (simulasi).`,'success'); const c=STATE.convos.find(x=>x.ch==='Review'&&x.tamu.includes(r.reviewer.split(' ')[0])); if(c)c.status='Resolved'; renderContent(true); }
+function addReviewCase(r){ const kw=kwHit(r.teks); if(!kw.length) return; STATE.convos.unshift({id:'CS-'+(3340+STATE.convos.length),tamu:`${r.platform} Review — ${r.reviewer}`,ch:'Review',time:nowT().slice(0,5),status:'Open',agent:'Belum di-assign',sla:null,lang:'id',fresh:true,msgs:[{f:'g',t:`Review ${r.rating}★: ${r.teks} (Case otomatis — kata kunci: ${kw.join(', ')})`}]}); toast(`⚑ Kata kunci komplain (<b>${kw.join(', ')}</b>) → Case “Review Response” dibuat di inbox Service.`,'warn',5000); }
+function simReview(plat){ const p=D.revPool[(STATE.reviews.length)%D.revPool.length]; const r={id:'R'+(STATE.reviews.length+1),reviewer:p.reviewer,platform:plat||p.platform,rating:p.rating,teks:p.teks,tgl:'2026-12-14',status:'Belum Direspons'}; STATE.reviews.unshift(r); toast(`Review baru dari <b>${r.reviewer}</b> di ${r.platform} (${r.rating}★)`,'success'); addReviewCase(r); if(r.rating<=2) toast('🚨 Review bintang '+r.rating+' — notifikasi ke General Manager.','danger',5000); if(STATE.menu.service==='review'&&STATE.mod==='service') renderContent(true); }
+function simLowStar(){ toast('🚨 <b>Alert:</b> review bintang 1 masuk (Agoda, Siska M.) — notifikasi dikirim ke Manajer.','danger',5000); }
+function revDash(){
+  after(()=>{ const pl=Object.keys(platIcon); pl.forEach((p,i)=>{const rs=STATE.reviews.filter(r=>r.platform===p); const avg=rs.length?rs.reduce((a,r)=>a+r.rating,0)/rs.length:[4.3,4.5,4.1,4.4,4.2][i]; drawChart('gg'+i,'doughnut',{datasets:[{data:[avg,5-avg],backgroundColor:[avg>=4?'#177a45':avg>=3?'#d6a01a':'#c0392b','#e6ebf3'],borderWidth:0}]},{circumference:180,rotation:-90,cutout:'72%',plugins:{legend:{display:false},tooltip:{enabled:false}}}); const l=$('gl'+i); if(l)l.textContent=avg.toFixed(1);});
+    drawChart('chRT','line',{labels:['Jul','Agu','Sep','Okt','Nov','Des'],datasets:[{label:'Rating rata-rata',data:[4.1,4.2,4.2,4.3,4.4,4.3],borderColor:'#C9933A',tension:.3}]},{scales:{y:{min:3.5,max:5}}}); });
+  const ans=STATE.reviews.filter(r=>r.status==='Sudah Direspons').length, pct=Math.round(ans/STATE.reviews.length*100), avgAll=STATE.reviews.reduce((a,r)=>a+r.rating,0)/STATE.reviews.length, idx=Math.round(avgAll/5*70+pct/100*30);
+  const words=[['ramah',5,1],['sarapan',3,1],['strategis',3,1],['membantu',4,1],['bersih',3,1],['bising',4,0],['lambat',4,0],['kotor',3,0],['AC',3,0],['mahal',2,0],['lancar',3,1],['kecewa',3,0]];
+  return `<div class="grid g5 mb">${Object.keys(platIcon).map((p,i)=>`<div class="cbox" style="text-align:center"><h4>${pIc(p)} ${p}</h4><div class="cv sm"><canvas id="gg${i}"></canvas></div><div style="margin-top:-34px;font-size:22px;font-weight:800;color:var(--navy)" id="gl${i}">–</div><div class="small">dari 5,0</div></div>`).join('')}</div>
+  <div class="grid g3 mb"><div class="kpi"><div class="l">Reputation Index <span class="badge b-warn">ilustrasi</span></div><div class="v" style="font-size:36px">${idx}/100</div></div><div class="kpi"><div class="l">Review terjawab</div><div class="v">${pct}%</div><div class="prog" style="margin-top:6px"><div style="width:${pct}%"></div></div><div class="small">${ans} terjawab · ${STATE.reviews.length-ans} belum</div></div><div class="kpi"><div class="l">Case dari review</div><div class="v">${STATE.convos.filter(c=>c.ch==='Review').length}</div></div></div>
+  <div class="grid g2">${cbox('chRT','Tren rating 6 bulan')}<div class="cbox"><h4>Word cloud (hijau positif · merah negatif)</h4><div class="cloud">${words.map(w=>`<span style="font-size:${14+w[1]*5}px;color:${w[2]?'#177a45':'#c0392b'}">${w[0]}</span>`).join('')}</div></div></div>`;
+}
+/* Survey */
+function npsCalc(){ const s=STATE.surveys,p=s.filter(x=>x.nps>=9).length,d=s.filter(x=>x.nps<=6).length; return {nps:Math.round((p-d)/s.length*100),csat:(s.reduce((a,x)=>a+x.csat,0)/s.length).toFixed(2),n:s.length,p,d}; }
+function sendSurveySim(n,ch){ setTimeout(()=>{ const sc=7+Math.floor(Math.random()*4); STATE.surveys.unshift({tamu:n||'Tamu',nps:sc,csat:Math.max(3,Math.round(sc/2)),ch:ch==='Email'?'Email':'WhatsApp',txt:sc>=9?'Penanganan cepat dan ramah.':'Cukup membantu.'}); STATE.wfm.csat=Math.min(4.9,STATE.wfm.csat+.01); if(STATE.mod==='service'&&STATE.menu.service==='survey')renderContent(true); },1500); }
+R.service.survey=function(){
+  const n=npsCalc(); after(()=>drawChart('chN','doughnut',{labels:['Promoter (9–10)','Passive (7–8)','Detractor (0–6)'],datasets:[{data:[n.p,n.n-n.p-n.d,n.d],backgroundColor:['#177a45','#d6a01a','#c0392b']}]}));
+  return ptitle('Survey / NPS','Survei dikirim otomatis setelah case resolved',`<button class="btn btn-primary btn-sm" onclick="surveySend()">📤 Kirim survei (simulasi)</button>`)+`<div id="surveyBox"><div class="kpis">${kpi('NPS',n.nps,'dari '+n.n+' respons')}${kpi('CSAT',n.csat+' / 5','linked ke WFM Dashboard')}${kpi('Promoter',n.p,'')}${kpi('Detractor',n.d,'',false)}</div>
+  <div class="grid g2"><div class="card"><div class="cv"><canvas id="chN"></canvas></div><div class="wa" style="margin-top:10px"><b>Preview WhatsApp:</b><br>Halo! Terima kasih sudah menginap di ${D.hotel.nama}. Dari 0–10, seberapa mungkin Anda merekomendasikan kami? Balas dengan angka.</div></div>
+  <div class="card scroll-x"><h4>Verbatim feedback</h4><table class="dt"><tbody>${STATE.surveys.map(s=>`<tr><td><b>${s.tamu}</b><div class="small">${s.ch} · NPS ${s.nps} · CSAT ${s.csat}★</div></td><td>“${s.txt}”</td><td><button class="btn btn-ghost btn-sm" onclick="goTo('service','guest360')">Guest 360°</button></td></tr>`).join('')}</tbody></table></div></div></div>`;
+};
+function surveySend(){ toast('Survei dikirim ke tamu via WhatsApp (simulasi). Respons masuk sebentar lagi…','success'); sendSurveySim('Tamu event PT Telko','WhatsApp'); }
+
+/* =====================================================================
+   BAGIAN 6 — MODUL MARKETING
+===================================================================== */
+R.marketing.dashboard=function(){
+  after(()=>{drawChart('chMf','bar',{labels:['Lead Marketing','Qualified','Opportunity','Won'],datasets:[{label:'Jumlah',data:[480+STATE.leads.length,190,74,31],backgroundColor:['#2E8B8B','#0F2D52','#C9933A','#177a45']}]},{indexAxis:'y'});
+    drawChart('chMt','line',{labels:['Jul','Agu','Sep','Okt','Nov','Des'],datasets:[{label:'Open rate %',data:[26,28,31,33,35,38],borderColor:'#2E8B8B',tension:.3},{label:'Konversi %',data:[1.4,1.8,2.1,2.4,2.9,3.2],borderColor:'#C9933A',tension:.3}]});
+    drawChart('chMr','bar',{labels:D.attrib.channels,datasets:[{label:'ROI %',data:D.attrib.revenue.map((r,i)=>Math.round((r-D.attrib.biaya[i])/D.attrib.biaya[i]*100)),backgroundColor:'#0F2D52'}]});});
+  return ptitle('Dashboard Marketing',D.hotel.nama)+`<div class="kpis">${kpi('Total Leads Bulan Ini',480+STATE.leads.length,'▲ 14%')}${kpi('Conversion Rate','3,2%','▲ 0,4 pt')}${kpi('Revenue Attributed','Rp 1,11 M','▲ 18%')}${kpi('Member Loyalty Aktif',STATE.members.filter(m=>m.status==='Aktif').length*1000+212,'▲ 5%')}</div><div class="grid g3">${cbox('chMf','Funnel marketing → sales')}${cbox('chMt','Tren campaign')}${cbox('chMr','ROI per channel (%)')}</div>`;
+};
+/* Segments */
+const SEG_CRIT={'Tier = Gold/Platinum':.22,'Tier = Silver':.45,'Sumber data = PMS':.7,'Buka email 30 hari terakhir':.4,'Klik WhatsApp 30 hari terakhir':.28,'Tidak buka email >30 hari':.35,'Menginap >3 kali':.3,'Spending > Rp 5 juta':.26,'Tag industri = Banking':.12,'Pernah booking MICE':.15};
+function segCount(){ const cr=STATE.ui.segCrit; if(!cr.length) return 8200; const f=cr.map(c=>SEG_CRIT[c.k]); return Math.max(1,Math.round(8200*(STATE.ui.segOp==='AND'?f.reduce((a,x)=>a*x,1):1-f.reduce((a,x)=>a*(1-x),1)))); }
+R.marketing.segments=function(){
+  const cr=STATE.ui.segCrit;
+  return ptitle('Segments','Daftar segment dan segment builder')+`<div class="card mb scroll-x" id="segList"><table class="dt"><thead><tr><th>Nama Segment</th><th>Kriteria</th><th>Kontak</th><th>Update</th><th></th></tr></thead><tbody>${STATE.segments.map((s,i)=>`<tr><td><b>${s.n}</b></td><td class="small">${s.krit}</td><td>${s.jml.toLocaleString('id-ID')}</td><td>${s.upd}</td><td><button class="btn btn-ghost btn-sm" onclick="goCampaignWith(${i})">Buat campaign</button></td></tr>`).join('')}</tbody></table></div>
+  <div class="card"><h4>Segment Builder</h4><div class="flex mb"><span>Logika antar kriteria:</span><button class="chip ${STATE.ui.segOp==='AND'?'active':''}" onclick="STATE.ui.segOp='AND';renderContent(true)">AND</button><button class="chip ${STATE.ui.segOp==='OR'?'active':''}" onclick="STATE.ui.segOp='OR';renderContent(true)">OR</button></div>
+  ${cr.map((c,i)=>`<div class="flex" style="margin-bottom:8px"><select class="inp" style="max-width:340px" onchange="STATE.ui.segCrit[${i}].k=this.value;renderContent(true)">${Object.keys(SEG_CRIT).map(k=>`<option ${k===c.k?'selected':''}>${k}</option>`).join('')}</select><button class="btn btn-ghost btn-sm" onclick="STATE.ui.segCrit.splice(${i},1);renderContent(true)">✕ Hapus</button></div>`).join('')}
+  <button class="btn btn-ghost btn-sm" onclick="STATE.ui.segCrit.push({k:'Menginap >3 kali'});renderContent(true)">+ Tambah kriteria</button>
+  <div class="sim-box" style="margin-top:14px"><span class="small">Estimasi kontak (real-time)</span><div style="font-size:32px;font-weight:800;color:var(--navy)">${segCount().toLocaleString('id-ID')}</div><div class="prog"><div style="width:${segCount()/82}%"></div></div></div>
+  <div class="flex" style="margin-top:12px"><input class="inp" id="segName" style="max-width:340px" placeholder="Nama segment baru"><button class="btn btn-primary" onclick="saveSeg()">Simpan Segment</button></div></div>`;
+};
+function saveSeg(){ const n=$('segName').value.trim(); if(!n){toast('Beri nama segment dulu.','warn');return;} STATE.segments.push({n,jml:segCount(),upd:'2026-12-14',krit:STATE.ui.segCrit.map(c=>c.k).join(' '+STATE.ui.segOp+' ')}); toast(`Segment <b>${n}</b> disimpan (${segCount()} kontak).`,'success'); renderContent(true); }
+function goCampaignWith(i){ STATE.wiz={...STATE.wiz,step:2,seg:i,nama:'Campaign — '+STATE.segments[i].n.slice(0,30)}; STATE.ui.mkt={view:'wizard'}; goTo('marketing','campaigns'); }
+/* Campaigns */
+const campStat={Draft:'pending',Scheduled:'info',Running:'open',Completed:'resolved',Paused:'onhold'};
+R.marketing.campaigns=function(){
+  const v=STATE.ui.mkt.view; if(v==='wizard') return campWizard(); if(v==='detail') return campDetail();
+  return ptitle('Campaigns','Email, WhatsApp, Push, SMS, dan Social',`<button class="btn btn-primary" onclick="STATE.wiz={step:1,tipe:'Email Blast',nama:'',seg:null,tpl:'T1',when:'now',date:'2026-12-18'};STATE.ui.mkt={view:'wizard'};renderContent()">+ Buat Campaign Baru</button>`)+`<div class="card scroll-x" id="campTable"><table class="dt"><thead><tr><th>Campaign</th><th>Tipe</th><th>Status</th><th>Target</th><th>Penerima</th><th>Open</th><th>Click</th><th>Konv.</th><th>Revenue</th><th></th></tr></thead><tbody>${STATE.campaigns.map(c=>`<tr><td><b>${c.nama}</b>${c.sim?`<div class="prog" style="margin-top:4px"><div style="width:${c.sim.sent/c.penerima*100}%"></div></div><div class="small">Terkirim ${c.sim.sent} · Opened ${c.sim.open} · Clicked ${c.sim.click}</div>`:''}</td><td>${c.tipe}</td><td>${pill(c.status,campStat[c.status])}</td><td class="small">${c.target}</td><td>${c.penerima.toLocaleString('id-ID')}</td><td>${c.open||'-'}${c.open?'%':''}</td><td>${c.click||'-'}${c.click?'%':''}</td><td>${c.konv||'-'}${c.konv?'%':''}</td><td>${fmtRp(c.revenue)}</td><td><div class="flex" style="gap:4px"><button class="btn btn-ghost btn-sm" onclick="STATE.ui.mkt={view:'detail',cid:'${c.id}'};renderContent()">Detail</button>${['Scheduled','Draft','Paused'].includes(c.status)?`<button class="btn btn-teal btn-sm" onclick="runCampaign('${c.id}')">▶ Jalankan</button>`:''}</div></td></tr>`).join('')}</tbody></table></div>`;
+};
+function runCampaign(id){
+  const c=STATE.campaigns.find(x=>x.id===id); if(c.penerima===0)c.penerima=500; c.status='Running'; c.sim=c.sim||{sent:0,open:0,click:0}; toast(`Campaign <b>${c.nama}</b> berjalan…`,'success');
+  const iv=timer(()=>{ c.sim.sent=Math.min(c.penerima,c.sim.sent+Math.ceil(c.penerima/20)); c.sim.open=Math.round(c.sim.sent*.38); c.sim.click=Math.round(c.sim.sent*.11);
+    if(c.sim.sent>=c.penerima){ clearInterval(iv); c.status='Completed'; c.open=38; c.click=11; c.konv=3.1; c.revenue=c.revenue||Math.round(c.penerima*28000); toast(`✓ Campaign <b>${c.nama}</b> selesai.`,'success'); }
+    if(STATE.mod==='marketing'&&STATE.menu.marketing==='campaigns') renderContent(true); },700);
+  renderContent(true);
+}
+function campWizard(){
+  const w=STATE.wiz, steps=['Tipe & nama','Segment','Template','Jadwal'], tp=STATE.templates.find(t=>t.id===w.tpl)||STATE.templates[0];
+  let body='';
+  if(w.step===1) body=`<div class="fr"><label>Tipe campaign</label><select id="wT" class="inp" onchange="STATE.wiz.tipe=this.value">${['Email Blast','WhatsApp Broadcast','Push Notif','SMS','Social Post'].map(t=>`<option ${t===w.tipe?'selected':''}>${t}</option>`).join('')}</select></div><div class="fr"><label>Nama campaign</label><input class="inp" id="wN" value="${w.nama}" placeholder="mis. Promo Imlek 2027" oninput="STATE.wiz.nama=this.value"></div>`;
+  if(w.step===2) body=STATE.segments.map((s,i)=>`<label class="card mb" style="display:block;cursor:pointer;${w.seg===i?'border-color:var(--teal);background:#eaf6f6':''}"><input type="radio" name="wS" ${w.seg===i?'checked':''} onchange="STATE.wiz.seg=${i};renderContent(true)"> <b>${s.n}</b> <span class="badge b-info">${s.jml} kontak</span></label>`).join('');
+  if(w.step===3) body=`<div class="grid g2"><div>${STATE.templates.map(t=>`<label class="card mb" style="display:block;cursor:pointer;${w.tpl===t.id?'border-color:var(--teal);background:#eaf6f6':''}"><input type="radio" name="wTp" ${w.tpl===t.id?'checked':''} onchange="STATE.wiz.tpl='${t.id}';renderContent(true)"> <b>${t.n}</b> <span class="small">${t.ch}</span></label>`).join('')}</div><div class="sim-box"><b>Live preview</b><div class="wa" style="margin-top:8px;white-space:pre-line;background:${tp.ch==='Email'?'#fff':'#dcf8c6'}">${tp.ch==='Email'?`<b>Subjek: ${tpl(tp.subj)}</b>\n\n`:''}${tpl(tp.body)}</div></div></div>`;
+  if(w.step===4) body=`<div class="flex mb"><button class="chip ${w.when==='now'?'active':''}" onclick="STATE.wiz.when='now';renderContent(true)">Kirim sekarang</button><button class="chip ${w.when==='sched'?'active':''}" onclick="STATE.wiz.when='sched';renderContent(true)">Jadwalkan</button></div>${w.when==='sched'?`<div class="fr"><label>Tanggal &amp; jam</label><input type="datetime-local" class="inp" style="max-width:260px" value="${w.date}T09:00" onchange="STATE.wiz.date=this.value.slice(0,10)"></div>`:''}<div class="sim-box"><b>Ringkasan</b><br>${w.tipe} · <b>${w.nama||'(tanpa nama)'}</b><br>Segment: ${w.seg!==null?STATE.segments[w.seg].n:'—'}<br>Template: ${tp.n}</div>`;
+  return ptitle('Buat Campaign Baru','Wizard 4 langkah',`<button class="btn btn-ghost btn-sm" onclick="STATE.ui.mkt={view:'list'};renderContent()">✕ Batal</button>`)+`<div class="stepper mb">${steps.map((s,i)=>`<div class="stp"><div class="n" style="background:${i+1<=w.step?'var(--navy)':'#b9c3d3'}">${i+1}</div><p>${s}</p></div>`).join('')}</div><div class="card">${body}<div class="flex" style="margin-top:14px">${w.step>1?'<button class="btn btn-ghost" onclick="wizMove(-1)">← Kembali</button>':''}<span class="sp"></span><button class="btn btn-primary" onclick="wizMove(1)">${w.step===4?(w.when==='now'?'🚀 Kirim Sekarang':'📅 Jadwalkan'):'Lanjut →'}</button></div></div>`;
+}
+const tpl=t=>t.replace(/{nama}/g,'Ibu Maria').replace(/{hotel}/g,D.hotel.nama);
+function wizMove(d){
+  const w=STATE.wiz; if(d>0){ if(w.step===1&&!w.nama.trim()){toast('Isi nama campaign.','warn');return;} if(w.step===2&&w.seg===null){toast('Pilih segment target.','warn');return;} }
+  if(d>0&&w.step===4){ const id='C'+(STATE.campaigns.length+1); STATE.campaigns.unshift({id,nama:w.nama,tipe:w.tipe,status:w.when==='now'?'Running':'Scheduled',target:STATE.segments[w.seg].n,penerima:STATE.segments[w.seg].jml,open:0,click:0,konv:0,revenue:0,biaya:3000000}); STATE.ui.mkt={view:'list'}; toast(`Campaign <b>${w.nama}</b> ${w.when==='now'?'dikirim':'dijadwalkan'}.`,'success'); renderContent(); if(w.when==='now')runCampaign(id); return; }
+  w.step=Math.max(1,Math.min(4,w.step+d)); renderContent(true);
+}
+function campDetail(){
+  const c=STATE.campaigns.find(x=>x.id===STATE.ui.mkt.cid), n=c.penerima||1, s=c.sim; const sent=s?s.sent:n, del=Math.round(sent*.97), op=s?s.open:Math.round(n*c.open/100), cl=s?s.click:Math.round(n*c.click/100), cv=Math.round(n*c.konv/100);
+  after(()=>{drawChart('chCf','bar',{labels:['Sent','Delivered','Opened','Clicked','Converted'],datasets:[{data:[sent,del,op,cl,cv],backgroundColor:['#0F2D52','#16407a','#2E8B8B','#C9933A','#177a45']}]},{indexAxis:'y'}); drawChart('chCh','line',{labels:['08','10','12','14','16','18','20'],datasets:[{label:'Open rate %',data:[12,34,41,30,26,38,22],borderColor:'#2E8B8B',tension:.35,fill:true,backgroundColor:'rgba(46,139,139,.12)'}]});});
+  return ptitle('Campaign: '+c.nama,c.tipe+' · '+c.status,`<button class="btn btn-ghost btn-sm" onclick="STATE.ui.mkt={view:'list'};renderContent()">← Kembali</button>`)+`<div class="grid g2 mb">${cbox('chCf','Funnel: Sent → Converted')}${cbox('chCh','Open rate per jam')}</div><div class="card scroll-x" id="clickers"><h4>Lead yang klik</h4><table class="dt"><tbody>${D.clickers.map((k,i)=>`<tr><td><b>${k.n}</b></td><td>${k.p}</td><td>${STATE.leads.some(l=>l.nama===k.p)?'<span class="badge b-ok">Sudah di Sales</span>':`<button class="btn btn-primary btn-sm" onclick="addLeadFromCampaign(${i})">Jadikan Opportunity di Sales</button>`}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function addLeadFromCampaign(i){ const k=D.clickers[i||0]; if(STATE.leads.some(l=>l.nama===k.p)){return;} STATE.leads.unshift({id:'L-'+(100+STATE.leads.length),nama:k.p,pic:'Dinda',status:'New',sumber:'Campaign Email (klik)',tgl:'2026-12-14'}); toast(`<b>${k.p}</b> masuk sebagai Lead baru di modul Sales.`,'success',5000); if(STATE.mod==='marketing'&&STATE.menu.marketing==='campaigns'&&STATE.ui.mkt.view==='detail')renderContent(true); }
+/* Events */
+function venueStatus(venue,tgl){ const i=dayIdx(tgl); if(tgl<'2026-12-12'||tgl>'2026-12-16') return ['ok','Tersedia (di luar jendela sinkron demo)']; const b=STATE.bookings[venue+'|'+i]; if(!b) return ['ok','✓ Tersedia']; if(b.mine&&b.status==='tentative')return['warn','Di-hold Sales (Anda)']; if(b.status==='tentative'||b.status==='other') return ['warn','Di-hold Sales: '+b.nama]; return ['bad','⚠ Konflik: '+b.nama+' ('+b.sumber+')']; }
+R.marketing.events=function(){
+  const mths=[['Desember 2026',2026,11],['Januari 2027',2027,0]], [lbl,yr,mo]=mths[STATE.ui.evMonth]; const first=new Date(yr,mo,1).getDay(), dim=new Date(yr,mo+1,0).getDate(); let cells='';
+  ['Min','Sen','Sel','Rab','Kam','Jum','Sab'].forEach(h=>cells+=`<div class="h">${h}</div>`); for(let i=0;i<first;i++)cells+='<div></div>';
+  for(let d=1;d<=dim;d++){const key=`${yr}-${String(mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; cells+=`<div class="day"><b>${d}</b>${STATE.events.filter(e=>e.tgl===key).map(e=>`<div class="ev" onclick="eventModal('${e.id}')">${e.nama}</div>`).join('')}</div>`;}
+  return ptitle('Event Management','Event promosi hotel — terhubung ke MICE availability',`<button class="btn btn-primary btn-sm" onclick="STATE.ui.evNew=!STATE.ui.evNew;renderContent(true)">+ Buat Event Baru</button>`)+(STATE.ui.evNew?evForm():'')+`<div class="card"><div class="flex mb"><button class="btn btn-ghost btn-sm" onclick="STATE.ui.evMonth=0;renderContent(true)">◀ Des 2026</button><b style="color:var(--navy)">${lbl}</b><button class="btn btn-ghost btn-sm" onclick="STATE.ui.evMonth=1;renderContent(true)">Jan 2027 ▶</button></div><div class="cal">${cells}</div></div>`;
+};
+function evForm(){
+  const e=STATE.ui.evDraft||(STATE.ui.evDraft={nama:'',tipe:'Public',tgl:'2026-12-14',venue:'Ballroom A',kap:200,budget:30000000}); const [c,t]=venueStatus(e.venue,e.tgl);
+  return `<div class="card mb"><h4>Event baru</h4><div class="fg"><div class="fr"><label>Nama event</label><input class="inp" value="${e.nama}" oninput="STATE.ui.evDraft.nama=this.value"></div><div class="fr"><label>Tipe</label><select class="inp" onchange="STATE.ui.evDraft.tipe=this.value">${['Public','Invite-only','Hybrid'].map(x=>`<option ${x===e.tipe?'selected':''}>${x}</option>`).join('')}</select></div><div class="fr"><label>Tanggal</label><input type="date" class="inp" value="${e.tgl}" onchange="STATE.ui.evDraft.tgl=this.value;renderContent(true)"></div><div class="fr"><label>Venue (dari MICE availability)</label><select class="inp" onchange="STATE.ui.evDraft.venue=this.value;renderContent(true)">${D.miceRooms.map(r=>`<option ${r.nama===e.venue?'selected':''}>${r.nama}</option>`).join('')}</select></div><div class="fr"><label>Kapasitas</label><input type="number" class="inp" value="${e.kap}" onchange="STATE.ui.evDraft.kap=+this.value"></div><div class="fr"><label>Budget (Rp)</label><input type="number" class="inp" value="${e.budget}" onchange="STATE.ui.evDraft.budget=+this.value"></div></div><div class="badge ${c==='ok'?'b-ok':c==='warn'?'b-warn':'b-bad'}" style="margin-bottom:10px">Status venue: ${t}</div><div class="flex"><button class="btn btn-primary" onclick="saveEvent()">Simpan Event</button><button class="btn btn-ghost" onclick="goTo('sales','mice')">Buka MICE Integration</button></div></div>`;
+}
+function saveEvent(){ const e=STATE.ui.evDraft; if(!e.nama.trim()){toast('Isi nama event.','warn');return;} if(venueStatus(e.venue,e.tgl)[0]==='bad'){toast('Venue konflik pada tanggal itu — pilih venue/tanggal lain.','danger');return;} STATE.events.push({id:'E'+(STATE.events.length+1),nama:e.nama,tgl:e.tgl,tipe:e.tipe,venue:e.venue,kap:e.kap,reg:0,budget:e.budget,pic:'Marketing'}); STATE.ui.evDraft=null; STATE.ui.evNew=false; toast('Event tersimpan.','success'); renderContent(true); }
+function eventModal(id){
+  const e=STATE.events.find(x=>x.id===id), pct=Math.round(e.reg/e.kap*100);
+  openModal(e.nama,`<p><b>${e.tgl}</b> · ${e.tipe} · ${e.venue} · PIC ${e.pic} · Budget ${fmtRp(e.budget)}</p><p>Status venue: <b>${venueStatus(e.venue,e.tgl)[1]}</b></p><div class="prog"><div style="width:${pct}%"></div></div><p class="small" id="evReg">Pendaftar ${e.reg}/${e.kap} (${pct}%)</p>
+  <h4>Tiket</h4><table class="dt"><tbody><tr><td>Gratis</td><td>Rp 0</td><td>Kuota 100</td></tr><tr><td>Early Bird</td><td>Rp 150.000</td><td>Kuota 80</td></tr><tr><td>Berbayar</td><td>Rp 250.000</td><td>Kuota 100</td></tr><tr><td>VIP</td><td>Rp 750.000</td><td>Kuota 20</td></tr></tbody></table><p class="small">Link registrasi: https://reg.crm-demo.example/${e.id.toLowerCase()} (dummy)</p>
+  <div class="flex"><button class="btn btn-ghost btn-sm" onclick="evAddReg('${e.id}')">+10 pendaftar (simulasi)</button><button class="btn btn-ghost btn-sm" onclick="evQR()">📱 Simulasi QR check-in</button><button class="btn btn-primary btn-sm" onclick="evCampaign('${e.id}')">Buat Campaign untuk Event Ini</button></div><div id="qrHost"></div>
+  <h4 style="margin-top:14px">Post-event (ilustrasi)</h4><div class="grid g2"><div class="sim-box">Kehadiran: <b>${Math.round(e.reg*.82)}</b> (${82}%)<br>Lead terkumpul: <b>${Math.round(e.reg*.2)}</b> → Sales<br>Survei peserta: NPS 62 → Service/Survey</div><div class="sim-box">Atribusi revenue 30 hari: <b>${fmtRp(e.reg*95000)}</b><br><span class="small">booking oleh peserta event (ilustrasi)</span></div></div>`,true);
+}
+function evAddReg(id){ const e=STATE.events.find(x=>x.id===id); e.reg=Math.min(e.kap,e.reg+10); eventModal(id); toast('10 pendaftar baru (simulasi).','success'); }
+function evQR(){ let h=''; for(let i=0;i<225;i++){const x=i%15,y=Math.floor(i/15),corner=(x<4&&y<4)||(x>10&&y<4)||(x<4&&y>10); h+=`<i style="background:${corner||(i*7+x*y)%3===0?'#000':'#fff'}"></i>`;} $('qrHost').innerHTML=`<div class="flex" style="margin-top:12px"><div class="qr">${h}</div><div><b>Scan QR…</b><div class="small" id="qrRes">Menunggu scan</div></div></div>`; setTimeout(()=>{const r=$('qrRes'); if(r){r.innerHTML='<span class="badge b-ok">✓ Check-in berhasil — Maria Oktaviani (VIP)</span>';toast('Check-in QR berhasil (simulasi).','success');}},1200); }
+function evCampaign(id){ const e=STATE.events.find(x=>x.id===id); closeModal(); STATE.wiz={step:2,tipe:'Email Blast',nama:'Undangan: '+e.nama,seg:0,tpl:'T1',when:'now',date:e.tgl}; STATE.ui.mkt={view:'wizard'}; toast('Campaign diprefill dengan detail event.','success'); goTo('marketing','campaigns'); }
+/* Journey */
+R.marketing.journey=function(){
+  const j=STATE.journeys[STATE.ui.jny]; const log=STATE.ui.journeyLog;
+  return ptitle('Journey Builder','Canvas drag-and-drop — klik node untuk edit',`<button class="btn btn-primary btn-sm" onclick="runJourney()">▶ Jalankan Simulasi</button>`)+`<div class="chips">${STATE.journeys.map((x,i)=>`<button class="chip ${i===STATE.ui.jny?'active':''}" onclick="STATE.ui.jny=${i};STATE.ui.journeyLog=[];renderContent(true)">${i+1}. ${x.n} (${x.nodes.length} node)</button>`).join('')}</div>
+  <div class="card mb"><b>Palet node</b> <span class="small">(drag ke canvas atau klik)</span><div>${['trigger','condition','action'].map(t=>`<div style="margin-top:6px"><span class="small" style="text-transform:uppercase;font-weight:700">${t==='trigger'?'Trigger':t==='condition'?'Kondisi':'Aksi'}:</span> ${D.jOpts[t].map(l=>`<span class="pchip" draggable="true" ondragstart="event.dataTransfer.setData('text','${t}|${l}')" onclick="jAdd('${t}','${l}')">${l}</span>`).join('')}</div>`).join('')}</div></div>
+  <div class="jcanvas" id="jcanvas" ondragover="event.preventDefault()" ondrop="event.preventDefault();const p=event.dataTransfer.getData('text').split('|');jAdd(p[0],p[1])">${j.nodes.map((n,i)=>`${i?'<span class="jarrow">→</span>':''}<div class="jn ${n.t}" id="jn${i}" onclick="jEdit(${i})"><small>${n.t==='trigger'?'Trigger':n.t==='condition'?'Kondisi':'Aksi'}</small>${n.l}${n.t==='condition'?'<span class="small">Ya ↓ / Tidak ✕</span>':''}</div>`).join('')}</div>
+  <div class="card" style="margin-top:14px"><div class="flex"><b>Hasil simulasi</b><label class="cb" style="margin:0"><input type="checkbox" id="jCond" checked> Anggap semua kondisi = Ya</label></div><div id="jLog">${log.length?log.map(l=>`<div>${l}</div>`).join(''):'<p class="small">Klik “Jalankan Simulasi” untuk melihat token melintasi node.</p>'}</div></div>`;
+};
+function jAdd(t,l){ STATE.journeys[STATE.ui.jny].nodes.push({t,l}); toast(`Node “${l}” ditambahkan.`,'success'); renderContent(true); }
+function jEdit(i){ const n=STATE.journeys[STATE.ui.jny].nodes[i]; openModal('Edit node',`<div class="fr"><label>Jenis ${n.t}</label><select id="jeS" class="inp">${D.jOpts[n.t].map(o=>`<option ${o===n.l?'selected':''}>${o}</option>`).join('')}</select></div><div class="flex"><button class="btn btn-primary" onclick="jSave(${i})">Simpan</button><button class="btn btn-danger" onclick="jDel(${i})">Hapus node</button></div>`); }
+function jSave(i){ STATE.journeys[STATE.ui.jny].nodes[i].l=$('jeS').value; closeModal(); toast('Node diperbarui.','success'); renderContent(true); }
+function jDel(i){ STATE.journeys[STATE.ui.jny].nodes.splice(i,1); closeModal(); toast('Node dihapus.','warn'); renderContent(true); }
+function runJourney(){
+  const nodes=STATE.journeys[STATE.ui.jny].nodes; const yes=$('jCond')?$('jCond').checked:true; STATE.ui.journeyLog=[]; document.querySelectorAll('.jn').forEach(e=>e.classList.remove('run','passed')); $('jLog').innerHTML=''; let i=0;
+  const step=()=>{ if(i>=nodes.length){ $('jLog').insertAdjacentHTML('beforeend','<div class="mg">✓ Journey selesai.</div>'); toast('Simulasi journey selesai.','success'); return; }
+    const n=nodes[i],el=$('jn'+i); if(!el)return; if(i)$('jn'+(i-1)).classList.replace('run','passed'); el.classList.add('run'); let msg=`🔵 ${n.l}`,stop=false;
+    if(n.t==='condition'){ msg=`🔶 ${n.l} → <b>${yes?'Ya, lanjut':'Tidak — keluar dari journey'}</b>`; stop=!yes; } if(n.t==='action') msg=`⚙️ Menjalankan: ${n.l}`;
+    $('jLog').insertAdjacentHTML('beforeend',`<div>${msg}</div>`); STATE.ui.journeyLog.push(msg); i++; if(stop){ el.classList.replace('run','passed'); toast('Token keluar di kondisi “Tidak”.','warn'); return; } setTimeout(step,900); };
+  step();
+}
+/* Templates */
+R.marketing.templates=function(){
+  const t=STATE.templates[STATE.ui.tpl||0]||STATE.templates[0];
+  return ptitle('Email/WA Templates','Edit template dan lihat preview langsung')+`<div class="grid g3 mb">${STATE.templates.map((x,i)=>`<div class="card" style="cursor:pointer;${i===(STATE.ui.tpl||0)?'border-color:var(--teal)':''}" onclick="STATE.ui.tpl=${i};renderContent(true)"><b>${x.n}</b><div class="small">${x.ch}</div></div>`).join('')}</div>
+  <div class="grid g2"><div class="card"><div class="fr"><label>Nama</label><input class="inp" value="${t.n}" oninput="STATE.templates[${STATE.ui.tpl||0}].n=this.value"></div><div class="fr"><label>Subjek</label><input class="inp" id="tS" value="${t.subj}" oninput="tplLive()"></div><div class="fr"><label>Isi pesan (variabel: {nama}, {hotel})</label><textarea id="tB" rows="8" class="inp" oninput="tplLive()">${t.body}</textarea></div><button class="btn btn-primary btn-sm" onclick="tplSave()">Simpan Template</button></div><div class="sim-box"><b>Live preview</b><div class="wa" id="tPrev" style="margin-top:8px;white-space:pre-line;background:${t.ch==='Email'?'#fff':'#dcf8c6'}"></div></div></div>`+`<script>1<\/script>`.replace(/<script>.*<\/script>/,'')+(after(tplLive),'');
+};
+function tplLive(){ const t=STATE.templates[STATE.ui.tpl||0]; if(!$('tB'))return; t.subj=$('tS').value; t.body=$('tB').value; $('tPrev').innerHTML=(t.ch==='Email'?`<b>Subjek: ${tpl(t.subj)}</b>\n\n`:'')+tpl(t.body).replace(/</g,'&lt;'); }
+function tplSave(){ tplLive(); toast('Template disimpan.','success'); }
+/* Lead forms */
+R.marketing.leadforms=function(){
+  const f=STATE.forms[STATE.ui.form||0];
+  return ptitle('Lead Forms','Form web yang langsung membuat Lead di Sales')+`<div class="chips">${STATE.forms.map((x,i)=>`<button class="chip ${i===(STATE.ui.form||0)?'active':''}" onclick="STATE.ui.form=${i};renderContent(true)">${x.n}</button>`).join('')}</div><div class="grid g2"><div class="card"><h4>Field aktif</h4>${Object.keys(f.fields).map(k=>`<label class="cb"><input type="checkbox" ${f.fields[k]?'checked':''} onchange="STATE.forms[${STATE.ui.form||0}].fields['${k}']=this.checked;renderContent(true)"> ${k}</label>`).join('')}</div>
+  <div class="card"><h4>Preview &amp; uji kirim</h4>${Object.keys(f.fields).filter(k=>f.fields[k]).map(k=>`<div class="fr"><label>${k}</label><input class="inp" id="lf_${k.replace(/\W/g,'')}" placeholder="${k}"></div>`).join('')}<button class="btn btn-primary" onclick="submitForm()">Kirim Form (simulasi)</button></div></div>`;
+};
+function submitForm(){ const el=document.querySelector('[id^="lf_Perusahaan"]')||document.querySelector('[id^="lf_Nama"]'); const nm=(el&&el.value.trim())||'Calon Klien Form Web'; STATE.leads.unshift({id:'L-'+(100+STATE.leads.length),nama:nm,pic:'Rama',status:'New',sumber:'Lead Form: '+STATE.forms[STATE.ui.form||0].n,tgl:'2026-12-14'}); toast(`Form terkirim — <b>${nm}</b> muncul sebagai Lead baru di Sales.`,'success'); }
+/* Loyalty */
+const tierFor=p=>[...D.tiers].reverse().find(t=>p>=t.min).n;
+function calcPoints(type,val,bday,early){ const r=STATE.rules,k={Rooms:r.rooms,'F&B':r.fnb,MICE:r.mice}[type]; let p=Math.floor(val/10000*k); if(bday)p*=r.bday; if(early)p+=r.early; return p; }
+R.marketing.loyalty=function(){
+  const t=STATE.ui.loyTab, tabs=[['tiers','Tier & Benefit'],['members','Member'],['engine','Poin Engine'],['sim','Simulasi Member'],['dash','Dashboard']];
+  const campBtn=`<button class="btn btn-ghost btn-sm" onclick="loyCampaign()">📣 Buat Campaign Khusus Member</button>`;
+  let body='';
+  if(t==='tiers') body=`<div class="grid g3">${D.tiers.map(x=>`<div class="card" style="border-top:5px solid ${x.warna}"><div style="font-size:34px">${x.icon}</div><h3 style="color:${x.warna}">${x.n}</h3><p class="small">Syarat: ≥ ${x.min.toLocaleString('id-ID')} poin</p><ul style="padding-left:18px">${x.benefit.map(b=>`<li>${b}</li>`).join('')}</ul></div>`).join('')}</div>`;
+  if(t==='members'){ const rows=sortRows('mem',STATE.members.slice()); body=`<div class="card scroll-x"><table class="dt"><thead><tr>${th('mem','nama','Nama')}${th('mem','tier','Tier')}${th('mem','poin','Poin')}${th('mem','exp','Poin kadaluarsa')}${th('mem','inap','Menginap')}${th('mem','spend','Spending')}${th('mem','join','Bergabung')}<th>Status</th></tr></thead><tbody>${rows.map(m=>`<tr class="click" onclick="memberModal('${m.nama}')"><td><b>${m.nama}</b></td><td><span class="tag">${m.tier}</span></td><td>${m.poin.toLocaleString('id-ID')}</td><td>${m.exp}</td><td>${m.inap}</td><td>${fmtRp(m.spend)}</td><td>${m.join}</td><td>${pill(m.status,m.status==='Aktif'?'ok':'bad')}</td></tr>`).join('')}</tbody></table></div>`; }
+  if(t==='engine'){ const r=STATE.rules; const inp=(k,l,u)=>`<div class="fr"><label>${l}</label><div class="flex"><input type="number" step="0.5" class="inp" style="width:110px" value="${r[k]}" oninput="STATE.rules.${k}=+this.value;engineCalc()"> <span class="small">${u}</span></div></div>`;
+    after(engineCalc); body=`<div class="grid g2"><div class="card"><h4>Aturan earn</h4>${inp('rooms','Rooms','poin per Rp 10.000')}${inp('fnb','F&B','poin per Rp 10.000')}${inp('mice','MICE','poin per Rp 10.000')}${inp('bday','Ulang tahun','× multiplier')}${inp('early','Early booking >30 hari','+ poin bonus')}<h4>Aturan redeem</h4>${inp('redeemPoin','Poin ditukar','poin')}${inp('redeemNilai','Setara diskon','Rp')}${inp('minRedeem','Minimum redeem','poin')}${inp('expiry','Kadaluarsa','bulan')}</div><div class="card" id="engCalc"></div></div>`; }
+  if(t==='sim'){ const m=STATE.members[STATE.ui.lyMember]||STATE.members[0]; body=`<div class="grid g2" id="loyaltySim"><div class="card"><div class="fr"><label>Pilih tamu</label><select class="inp" onchange="STATE.ui.lyMember=+this.value;renderContent(true)">${STATE.members.map((x,i)=>`<option value="${i}" ${i===STATE.ui.lyMember?'selected':''}>${x.nama} (${x.tier})</option>`).join('')}</select></div><div class="sim-box mb"><span class="small">Poin saat ini</span><div style="font-size:32px;font-weight:800;color:var(--navy)" id="lyPts">${m.poin.toLocaleString('id-ID')}</div><span class="badge" style="background:${D.tiers.find(t=>t.n===m.tier).warna};color:#fff" id="lyTier">${m.tier}</span></div>
+    <div class="fg"><div class="fr"><label>Tipe transaksi</label><select id="lyT" class="inp"><option>Rooms</option><option>F&B</option><option>MICE</option></select></div><div class="fr"><label>Nilai (Rp)</label><input type="number" id="lyV" class="inp" value="5000000"></div></div><label class="cb"><input type="checkbox" id="lyB"> Ulang tahun (×2)</label><label class="cb"><input type="checkbox" id="lyE"> Early booking >30 hari (+bonus)</label><button class="btn btn-primary" onclick="loySim()">+ Tambah Transaksi</button><div id="lyNotif"></div></div>
+    <div class="card"><h4>Alur integrasi PMS</h4><p class="small">Tamu check-out di PMS → webhook → poin ditambahkan → notifikasi ke tamu.</p><div class="syncs"><div class="sstep" id="lp1"><div class="c">1</div>Check-out PMS</div>→<div class="sstep" id="lp2"><div class="c">2</div>Webhook</div>→<div class="sstep" id="lp3"><div class="c">3</div>Poin + Notifikasi</div></div><button class="btn btn-teal" onclick="loyPMS()">▶ Simulasikan check-out</button></div></div>`; }
+  if(t==='dash'){ after(()=>{ const c={Silver:0,Gold:0,Platinum:0}; STATE.members.forEach(m=>c[m.tier]++); drawChart('lyD','doughnut',{labels:['Silver','Gold','Platinum'],datasets:[{data:[1840+c.Silver*100,920+c.Gold*100,260+c.Platinum*100],backgroundColor:['#8a94a3','#C9933A','#0F2D52']}]}); drawChart('lyP','bar',{labels:['Beredar','Redeemed'],datasets:[{data:[8.4,2.1],backgroundColor:['#2E8B8B','#C9933A']}]},{plugins:{legend:{display:false}}}); drawChart('lyN','line',{labels:['Jul','Agu','Sep','Okt','Nov','Des'],datasets:[{label:'Member baru',data:[120,140,135,170,190,220],borderColor:'#0F2D52',tension:.3}]}); drawChart('lyR','bar',{labels:['Member','Non-member'],datasets:[{label:'Revenue (Rp jt)',data:[1180,640],backgroundColor:['#C9933A','#8a94a3']}]},{plugins:{legend:{display:false}}}); });
+    const top=STATE.members.slice().sort((a,b)=>b.spend-a.spend); body=`<div class="grid g3 mb">${cbox('lyD','Member aktif per tier')}${cbox('lyP','Poin beredar vs redeemed (juta)')}${cbox('lyN','Tren member baru')}</div><div class="grid g3"><div class="card"><h4>Top 10 member (lifetime spending)</h4><ol style="padding-left:18px;margin:0">${top.map(m=>`<li>${m.nama} — ${fmtRp(m.spend)}</li>`).join('')}</ol></div><div class="card"><h4>Retention vs churn</h4><div class="prog"><div style="width:84%"></div></div><p class="small">Retention 84% · Churn 16%</p></div>${cbox('lyR','Revenue member vs non-member')}</div>`; }
+  return ptitle('Loyalty Program','Tier, poin, member, dan integrasi PMS',campBtn)+`<div class="tabs">${tabs.map(x=>`<button class="tab ${x[0]===t?'active':''}" onclick="STATE.ui.loyTab='${x[0]}';renderContent(true)">${x[1]}</button>`).join('')}</div>${body}`;
+};
+function engineCalc(){ const e=$('engCalc'); if(!e) return; const r=STATE.rules; e.innerHTML=`<h4>Ilustrasi kalkulasi (real-time)</h4><table class="dt"><tbody><tr><td>Rooms Rp 5.000.000</td><td><b>${calcPoints('Rooms',5e6)} poin</b></td></tr><tr><td>F&amp;B Rp 2.000.000</td><td><b>${calcPoints('F&B',2e6)} poin</b></td></tr><tr><td>MICE Rp 100.000.000</td><td><b>${calcPoints('MICE',1e8).toLocaleString('id-ID')} poin</b></td></tr><tr><td>Rooms Rp 5 jt + ulang tahun + early booking</td><td><b>${calcPoints('Rooms',5e6,true,true)} poin</b></td></tr></tbody></table><div class="sim-box" style="margin-top:12px">Redeem: ${r.redeemPoin} poin = ${fmtRp(r.redeemNilai)} · minimum ${r.minRedeem} poin · kadaluarsa ${r.expiry} bulan.<br>Contoh: 2.000 poin → diskon <b>${fmtRp(Math.floor(2000/r.redeemPoin)*r.redeemNilai)}</b></div>`; }
+function addPoints(m,type,val,b,e){ const add=calcPoints(type,val,b,e), old=m.poin, ot=m.tier; m.poin+=add; m.spend+=val; m.inap+=type==='Rooms'?1:0; m.tier=tierFor(m.poin); return {add,old,up:ot!==m.tier,ot}; }
+function animCount(id,from,to){ let cur=from; const step=Math.max(1,Math.ceil((to-from)/25)); const iv=setInterval(()=>{cur=Math.min(to,cur+step); const el=$(id); if(el)el.textContent=cur.toLocaleString('id-ID'); if(cur>=to)clearInterval(iv);},40); }
+function loySim(){
+  const m=STATE.members[STATE.ui.lyMember], v=+$('lyV').value||0; if(v<=0){toast('Isi nilai transaksi.','warn');return;} const r=addPoints(m,$('lyT').value,v,$('lyB').checked,$('lyE').checked);
+  animCount('lyPts',r.old,m.poin); toast(`+${r.add} poin untuk <b>${m.nama}</b>`,'success'); $('lyTier').textContent=m.tier; $('lyTier').style.background=D.tiers.find(t=>t.n===m.tier).warna;
+  $('lyNotif').innerHTML=r.up?`<div class="wa" style="margin-top:12px"><b>WhatsApp</b><br>🎉 Selamat ${m.nama}! Kamu naik ke tier <b>${m.tier}</b> di ${D.hotel.nama}. Nikmati benefit baru Anda.</div>`:`<p class="small" style="margin-top:10px">Poin bertambah ${r.add}. Belum ada kenaikan tier (${m.tier}).</p>`; if(r.up) toast(`🏆 ${m.nama} naik ke tier <b>${m.tier}</b>! Notifikasi WA/Email terkirim.`,'success',5000);
+}
+function loyPMS(){ [1,2,3].forEach(n=>setTimeout(()=>{const el=$('lp'+n); if(el){el.classList.add('done');el.querySelector('.c').textContent='✓';} if(n===3){ const m=STATE.members[STATE.ui.lyMember]||STATE.members[0]; const r=addPoints(m,'Rooms',3500000,false,false); const p=$('lyPts'); if(p)animCount('lyPts',r.old,m.poin); toast(`Check-out tercatat: +${r.add} poin untuk ${m.nama}; notifikasi terkirim.`+(r.up?` 🏆 Naik ke ${m.tier}!`:''),'success',5000);} },n*700)); }
+function loyCampaign(){ const i=STATE.segments.findIndex(s=>s.n.includes('Silver')); STATE.wiz={step:2,tipe:'WhatsApp Broadcast',nama:'Double Poin Akhir Tahun — Member',seg:i<0?0:i,tpl:'T3',when:'now',date:'2026-12-20'}; STATE.ui.mkt={view:'wizard'}; toast('Campaign member diprefill (segment tier).','success'); goTo('marketing','campaigns'); }
+function memberModal(n){ const m=STATE.members.find(x=>x.nama===n); openModal('Profil member — '+n,`<div class="flex"><span class="badge b-warn">${m.tier}</span>${pill(m.status,m.status==='Aktif'?'ok':'bad')}<span class="small">Bergabung ${m.join}</span></div><p><b>${m.poin.toLocaleString('id-ID')}</b> poin · ${m.inap} menginap · ${fmtRp(m.spend)}</p><table class="dt"><thead><tr><th>Tanggal</th><th>Transaksi</th><th>Earned</th><th>Redeemed</th></tr></thead><tbody><tr><td>2026-11-30</td><td>Rooms 2 malam</td><td>+360</td><td>—</td></tr><tr><td>2026-11-30</td><td>F&B restoran</td><td>+80</td><td>—</td></tr><tr><td>2026-09-15</td><td>Redeem diskon kamar</td><td>—</td><td>−500</td></tr></tbody></table><div class="flex" style="margin-top:12px"><button class="btn btn-ghost btn-sm" onclick="closeModal();goTo('service','guest360')">Buka Guest 360° (Service)</button></div>`,true); }
+/* Attribution */
+R.marketing.attribution=function(){
+  const A=D.attrib, sf=A.seg[STATE.ui.attrSeg], ty=STATE.ui.attrType; const dig=['Email','WhatsApp','Google Ads','OTA']; const idx=A.channels.map((c,i)=>i).filter(i=>ty==='Semua'||(ty==='Digital'?dig.includes(A.channels[i]):!dig.includes(A.channels[i])));
+  after(()=>{drawChart('chAt','bar',{labels:idx.map(i=>A.channels[i]),datasets:[{label:'Revenue (Rp jt)',data:idx.map(i=>Math.round(A.revenue[i]*sf)),backgroundColor:'#C9933A'}]}); drawChart('chAr','line',{labels:['Jul','Agu','Sep','Okt','Nov','Des'],datasets:[{label:'Revenue ter-atribusi (Rp jt)',data:A.trend.map(v=>Math.round(v*sf)),borderColor:'#0F2D52',tension:.3}]});});
+  const L=STATE.leads.length;
+  return ptitle('Attribution & ROI','Revenue per kanal, funnel end-to-end, dan ROI campaign')+`<div id="attrBox"><div class="flex mb"><label class="small">Segment: <select class="inp" style="width:170px;display:inline-block" onchange="STATE.ui.attrSeg=this.value;renderContent(true)">${Object.keys(A.seg).map(s=>`<option ${s===STATE.ui.attrSeg?'selected':''}>${s}</option>`).join('')}</select></label><label class="small">Tipe kanal: <select class="inp" style="width:140px;display:inline-block" onchange="STATE.ui.attrType=this.value;renderContent(true)">${['Semua','Digital','Offline'].map(s=>`<option ${s===ty?'selected':''}>${s}</option>`).join('')}</select></label></div>
+  <div class="grid g2 mb">${cbox('chAt','Revenue per kanal (Rp juta)')}${cbox('chAr','Tren 6 bulan')}</div>
+  <div class="card mb"><h4>Funnel end-to-end</h4><div class="stepper"><div class="stp"><div class="n" style="width:auto;padding:0 12px;border-radius:20px">${480+L}</div><p>Marketing Lead</p></div><div class="stp"><div class="n" style="width:auto;padding:0 12px;border-radius:20px">74</div><p>Sales Opportunity</p></div><div class="stp"><div class="n" style="width:auto;padding:0 12px;border-radius:20px">${31+(STATE.mice.confirmed?1:0)}</div><p>Won</p></div><div class="stp"><div class="n" style="width:auto;padding:0 12px;border-radius:20px;background:var(--teal)">${fmtRp((1110+(STATE.mice.confirmed?cpqCalc(STATE.cpq.f).total/1e6:0))*1e6)}</div><p>Revenue</p></div></div>${STATE.mice.confirmed?'<p class="mg" style="margin:0">✓ Termasuk deal PT Telko Jaya (dari campaign email) yang baru di-confirm.</p>':''}</div>
+  <div class="card scroll-x"><h4>ROI per campaign = (revenue − biaya) / biaya × 100%</h4><table class="dt"><thead><tr><th>Campaign</th><th>Biaya</th><th>Revenue</th><th>ROI</th></tr></thead><tbody>${STATE.campaigns.filter(c=>c.biaya>0).map(c=>{const roi=(c.revenue-c.biaya)/c.biaya*100;return `<tr><td>${c.nama}</td><td>${fmtRp(c.biaya)}</td><td>${fmtRp(c.revenue)}</td><td class="${roi>=100?'mg':roi>=0?'mm':'mb2'}">${roi.toFixed(0)}%</td></tr>`}).join('')}</tbody></table></div></div>`;
+};
+
+/* =====================================================================
+   BAGIAN 7 — INTEGRATION MAP
+===================================================================== */
+function buildIntegMap(){
+  const el=$('integMap'), n=D.integrations.length; let lines='',nodes='';
+  D.integrations.forEach((it,i)=>{ const a=-Math.PI/2+i*2*Math.PI/n, x=50+40*Math.cos(a), y=50+39*Math.sin(a); lines+=`<line x1="50" y1="50" x2="${x}" y2="${y}" stroke="#c3cddd" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>`; nodes+=`<button class="inode" id="in${i}" style="left:${x}%;top:${y}%" onclick="showInteg(${i})">${it.ic}<br>${it.n}</button>`; });
+  el.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg><div class="hub">CRM<br>Hub</div>${nodes}`;
+}
+function showInteg(i){
+  const it=D.integrations[i]; document.querySelectorAll('.inode').forEach(n=>n.classList.remove('active')); $('in'+i).classList.add('active');
+  $('integPanel').innerHTML=`<h3 style="color:var(--navy)">${it.ic} ${it.n}</h3><div class="grid g2"><div><p><b>⬇ Data masuk ke CRM:</b><br>${it.masuk}</p><p><b>⬆ Data keluar dari CRM:</b><br>${it.keluar}</p></div><div><p><b>🔄 Frekuensi sinkronisasi:</b><br>${it.freq}</p><p><b>🧩 Dipakai oleh modul:</b><br>${it.mod}</p></div></div>`;
+}
+
+/* =====================================================================
+   BAGIAN 8 — GUIDED TOUR
+===================================================================== */
+const TOUR=[
+ {mod:'marketing',menu:'segments',sel:'#segList',t:'1. Marketing — Segmentasi',x:'Mulai dari segment “Corporate pernah MICE >100 pax”. Segment ini jadi target kampanye email.'},
+ {mod:'marketing',menu:'campaigns',sel:'#campTable',t:'2. Campaign & lead capture',x:'Campaign email berjalan. Saat penerima klik, klik “Detail” lalu “Jadikan Opportunity di Sales”.',act:()=>addLeadFromCampaign(0),actL:'Simulasikan lead klik'},
+ {mod:'sales',menu:'leads',sel:'#leadTable',t:'3. Sales — Lead masuk',x:'Lead dari campaign tampil di sini. Qualify lalu konversi jadi Opportunity.',act:()=>{const l=STATE.leads.find(x=>x.nama==='PT Telko Jaya Nusantara'&&x.sumber.includes('klik'))||STATE.leads[0]; l.status='Qualified'; convertLead(l.id);},actL:'Qualify & konversi'},
+ {mod:'sales',menu:'cpq',sel:'#cpqPreview',t:'4. CPQ & approval',x:'Pilih paket, harga dihitung otomatis. Diskon 8% butuh approval Sales Manager.',act:cpqApprove,actL:'Approve diskon'},
+ {mod:'sales',menu:'cogs',sel:'#cogsBox',t:'5. COGS & Margin',x:'Geser slider diskon: margin berubah real-time dan muncul peringatan di bawah 15%.'},
+ {mod:'sales',menu:'mice',sel:'#miceActions',t:'6. MICE Integration',x:'Cek matrix, Hold, Confirm: sinkron PMS → Booking Engine → OTA → BEO ke Service.',act:miceAutoRun,actL:'Hold & Confirm otomatis'},
+ {mod:'service',menu:'beo',sel:'#beoBox',t:'7. Service — BEO diterima',x:'BEO baru muncul dengan checklist per departemen. Klik status tugas untuk mengubahnya.'},
+ {mod:'service',menu:'inbox',sel:'#inboxList',t:'8. Pesan tamu masuk',x:'Pesan WhatsApp tamu masuk ke inbox terpadu, lengkap dengan SLA countdown.',act:()=>simIncoming('WhatsApp'),actL:'Simulasikan pesan WA'},
+ {mod:'service',menu:'roundrobin',sel:'#rrBoard',t:'9. Round Robin',x:'Case di antrian didistribusikan ke agen sesuai aturan.',act:rrAddThree,actL:'Masukkan 3 case'},
+ {mod:'service',menu:'survey',sel:'#surveyBox',t:'10. Resolve & Survei NPS',x:'Setelah case resolved, survei NPS dikirim otomatis dan hasilnya masuk ke sini.',act:surveySend,actL:'Kirim survei'},
+ {mod:'marketing',menu:'loyalty',sel:'.tabs',t:'11. Post-event — Loyalty',x:'Tamu check-out di PMS → poin bertambah → notifikasi tier upgrade. Buka tab “Simulasi Member”.',act:()=>{STATE.ui.loyTab='sim';renderContent();setTimeout(loyPMS,300);},actL:'Simulasikan check-out'},
+ {mod:'service',menu:'review',sel:'.tabs',t:'12. Review di Reputation',x:'Tamu menulis review negatif di Google: kata kunci memicu case otomatis.',act:()=>{STATE.ui.revTab='feed';simReview('Google');},actL:'Simulasikan review Google'},
+ {mod:'marketing',menu:'attribution',sel:'#attrBox',t:'13. Atribusi revenue',x:'Revenue dari deal tadi tercatat di funnel end-to-end. Selesai! 🎉'}];
+let tourI=0;
+function startTour(){ window._tourOn=true; tourI=0; scrollToDemo(); setTimeout(tourShow,500); }
+function tourShow(){
+  const s=TOUR[tourI]; document.querySelectorAll('.tour-hl').forEach(e=>e.classList.remove('tour-hl')); goTo(s.mod,s.menu);
+  setTimeout(()=>{ const el=s.sel?document.querySelector('#crmContent '+s.sel):null; if(el){el.classList.add('tour-hl'); el.scrollIntoView({block:'center',behavior:'smooth'});} tourPop(); setTimeout(tourPlace,450); },150);
+}
+function tourPop(){
+  const s=TOUR[tourI]; let p=$('tourPop'); if(!p){p=document.createElement('div');p.id='tourPop';p.className='tour-pop';document.body.appendChild(p);}
+  p.innerHTML=`<div class="small" style="color:#d5e0f1">Langkah ${tourI+1} / ${TOUR.length}</div><h4 style="color:var(--gold2);margin:4px 0">${s.t}</h4><p style="margin:0 0 10px">${s.x}</p>${s.act?`<button class="btn btn-primary btn-sm" style="margin-bottom:10px" onclick="tourAct()">▶ ${s.actL}</button>`:''}<div class="flex"><button class="btn btn-ghost btn-sm" onclick="tourMove(-1)" ${tourI?'':'disabled'}>← Kembali</button><span class="sp"></span><button class="btn btn-ghost btn-sm" onclick="endTour()">Tutup</button><button class="btn btn-primary btn-sm" onclick="tourMove(1)">${tourI===TOUR.length-1?'Selesai':'Lanjut →'}</button></div>`;
+}
+function tourPlace(){ const p=$('tourPop'); if(!p)return; const el=document.querySelector('.tour-hl'); let top=window.innerHeight-p.offsetHeight-20,left=window.innerWidth-p.offsetWidth-20; if(el){const r=el.getBoundingClientRect(); if(r.bottom+p.offsetHeight+16<window.innerHeight){top=r.bottom+12;left=Math.max(12,Math.min(r.left,window.innerWidth-p.offsetWidth-12));} else if(r.top-p.offsetHeight-16>0){top=r.top-p.offsetHeight-12;left=Math.max(12,Math.min(r.left,window.innerWidth-p.offsetWidth-12));}} p.style.top=top+'px'; p.style.left=left+'px'; }
+function tourAct(){ const s=TOUR[tourI]; s.act(); setTimeout(()=>{ if(STATE.mod===s.mod&&!['mice','inbox','roundrobin','loyalty'].includes(s.menu)){const b=document.querySelector('.tour-hl'); } },200); }
+function tourMove(d){ tourI+=d; if(tourI>=TOUR.length){endTour();toast('Guided Tour selesai. Silakan eksplor bebas.','success');return;} tourShow(); }
+function endTour(){ window._tourOn=false; const p=$('tourPop'); if(p)p.remove(); document.querySelectorAll('.tour-hl').forEach(e=>e.classList.remove('tour-hl')); }
+window.addEventListener('resize',()=>{if(window._tourOn)tourPlace();}); window.addEventListener('scroll',()=>{if(window._tourOn)tourPlace();},{passive:true});
+
+/* =====================================================================
+   BAGIAN 9 — INISIALISASI
+===================================================================== */
+buildIntegMap(); renderMenu(); renderContent();
+</script>
+</body>
+</html>
