@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospitality CRM – Service CRM for Healthcare</title>
+<style>
+/* ===== PALETTE: change here ===== */
+:root{--navy:#0E3A5B;--teal:#1BA39C;--soft:#E8F6F3;--coral:#E4572E;--bg:#F5F8FA;--bd:#DCE5EB;--tx:#1B2B38;--mu:#5C6F7E;--gr:#BFE8CF;--rd:#F2B1B1;--yl:#FBE39A;--gy:#C9CFD6;--bl:#B5CFF7;--pu:#D6C4F2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:14.5px/1.5 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background:var(--bg)}
+h1,h2,h3,h4,h5{margin:0 0 8px;color:var(--navy)}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+section.blk{padding:56px 0}section.alt{background:#fff}
+.btn{display:inline-block;border:0;border-radius:8px;padding:9px 16px;font:600 14px inherit;cursor:pointer;background:var(--teal);color:#fff;text-decoration:none;transition:all .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.btn.sec{background:#fff;color:var(--navy);border:1px solid var(--bd)}.btn.nv{background:var(--navy)}.btn.rd{background:var(--coral)}
+.btn.gh{background:#E6EEF3;color:var(--navy)}.btn.sm{padding:5px 10px;font-size:13px}.btn.out{background:transparent;border:1.5px solid #fff}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.mbanner{display:none;background:var(--coral);color:#fff;padding:8px;text-align:center;font-weight:600}
+.hero{background:linear-gradient(135deg,#0E3A5B,#12507a 60%,#0b2f4a);color:#fff;padding:70px 0 84px}
+.hero h1{color:#fff;font-size:38px;line-height:1.25;max-width:800px}.hero p{font-size:18px;color:#d3e6ee;max-width:720px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.14);padding:4px 12px;border-radius:20px;font-size:13px;margin-bottom:14px}
+.hb{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.g2,.g3,.g4{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px;box-shadow:0 2px 10px rgba(14,58,91,.06)}
+.card.pain{border-top:4px solid var(--coral)}.card.sec{border-top:4px solid var(--teal)}
+.ic{width:42px;height:42px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.ic svg{width:24px;height:24px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pain .ic{background:#FDECE7}.pain .ic svg{stroke:var(--coral)}
+.sh{text-align:center;max-width:720px;margin:0 auto 30px}.eyebrow{color:var(--teal);font-weight:700;font-size:13px;letter-spacing:.07em;text-transform:uppercase}
+.sh h2{font-size:28px}.note{font-size:13px;color:var(--mu)}
+.ind{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.it{border:1.5px solid var(--bd);background:#fff;border-radius:10px;padding:11px 20px;font:600 14px inherit;color:var(--mu);text-decoration:none;cursor:pointer}
+.it.on{background:var(--navy);color:#fff;border-color:var(--teal)}.it:disabled{background:#EEF2F5;cursor:not-allowed}
+.it em{font-style:normal;font-size:12px;background:var(--teal);color:#fff;padding:1px 7px;border-radius:10px;margin-left:6px}
+.prin{counter-reset:p}.prin .card{position:relative;padding-left:52px}.prin .card::before{counter-increment:p;content:counter(p);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.flow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.flow span{background:#fff;border:1px solid var(--bd);border-radius:24px;padding:8px 14px;font-weight:600;color:var(--navy)}.flow span::before{content:attr(data-n);background:var(--teal);color:#fff;border-radius:50%;display:inline-block;width:22px;height:22px;text-align:center;line-height:22px;font-size:12px;margin-right:8px}
+.stat{text-align:center}.stat b{display:block;font-size:30px;color:var(--navy)}
+/* ===== DEMO FRAME ===== */
+.ctl{display:flex;gap:10px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+.demo{overflow-x:auto}.frame{min-width:1060px;background:#dbe5ec;border-radius:18px;padding:14px;box-shadow:0 12px 32px rgba(14,58,91,.18)}
+.fbar{padding:4px 10px 10px;display:flex;gap:6px;align-items:center}.fbar i{width:11px;height:11px;border-radius:50%;display:block}
+.fbar i:nth-child(1){background:#ff5f56}.fbar i:nth-child(2){background:#ffbd2e}.fbar i:nth-child(3){background:#27c93f}
+.fbar span{margin-left:12px;background:#fff;border-radius:7px;padding:5px 14px;font-size:13px;color:var(--mu);flex:1}
+.app{display:flex;height:840px;border:1px solid #c5d1da;border-radius:12px;overflow:hidden;background:var(--bg)}
+.sw{width:236px;background:var(--navy);color:#fff;display:flex;flex-direction:column;flex-shrink:0}
+.logo{padding:16px 18px 6px;font-weight:800;font-size:18px;color:#7be0d8}.hosp{padding:0 18px 10px;font-size:12px;color:#a9c6d6}
+.side{flex:1;overflow-y:auto;padding:0 8px 8px}.side h6{margin:12px 10px 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7fa3b8}
+.side button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#dbe9f1;padding:8px 12px;border-radius:8px;font:14px inherit;cursor:pointer;margin-bottom:1px}
+.side button:hover{background:rgba(255,255,255,.1)}.side button.on{background:var(--teal);color:#fff;font-weight:700}
+.sf{padding:10px;border-top:1px solid rgba(255,255,255,.15);display:flex;flex-direction:column;gap:8px}
+.col{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:58px;background:#fff;border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 14px;gap:10px;flex-shrink:0}
+.top input.search{flex:1;max-width:320px;background:#EEF3F6;border:0;border-radius:8px;padding:8px 12px}
+.sp{flex:1}.bell{width:36px;height:36px;border:0;border-radius:8px;background:#EEF3F6;cursor:pointer;position:relative}
+.av{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.main{flex:1;padding:18px;overflow:auto}.mt{margin-bottom:10px}
+select,input[type=text],input[type=number],input[type=email],input[type=date],textarea{font:14px inherit;padding:7px 9px;border:1px solid #B5C4CF;border-radius:7px;background:#fff;color:var(--tx);max-width:100%}
+textarea{width:100%;min-height:60px}label{font-size:13px;color:var(--mu);display:block;margin-bottom:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.kpi small{color:var(--mu)}.kpi b{display:block;font-size:21px;color:var(--navy)}.kpi span{font-size:12.5px}
+.chw{position:relative;height:220px}.pad{padding:14px;background:#fff;border:1px solid var(--bd);border-radius:10px;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--bd);border-radius:10px;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}th{background:#EDF3F6;text-align:left;padding:8px 10px;color:var(--navy);cursor:pointer;white-space:nowrap}
+td{padding:7px 10px;border-top:1px solid var(--bd);vertical-align:middle}tr:hover td{background:#FAFCFD}
+.bd{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.bd.gr{background:#DDF3E6;color:#14683A}.bd.yl{background:#FFF1CC;color:#7A5600}.bd.rd{background:#FBE0DA;color:#9B2E12}.bd.bl{background:#DDE9FC;color:#1D4DA3}
+.bd.pu{background:#EADFFA;color:#5B35A5}.bd.gy{background:#E5E9ED;color:#44525F}.bd.tl{background:#D9F3F1;color:#0B6E67}.bd.or{background:#FDE6CB;color:#8A4B00}
+.syn{font-size:11px;background:#EEF3F6;color:var(--mu);border-radius:6px;padding:1px 6px;margin-left:4px}
+.vt{display:inline-flex;background:#E4ECF1;border-radius:8px;padding:3px;margin-bottom:10px}.vt button{border:0;background:transparent;padding:5px 12px;border-radius:6px;font:600 13px inherit;cursor:pointer;color:var(--navy)}.vt button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.kb{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}.kcol{min-width:170px;flex:1;background:#E7EEF3;border-radius:10px;padding:8px;min-height:180px}
+.kcol.ov{background:#CFE5F0}.kcol h5{font-size:13px;display:flex;justify-content:space-between;margin:0 0 6px}
+.kcard{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:8px;margin-bottom:6px;cursor:grab;font-size:13px}
+.inbox{display:grid;grid-template-columns:270px 1fr 290px;gap:10px;height:690px}.inbox>div{background:#fff;border:1px solid var(--bd);border-radius:10px;overflow:auto}
+.cv{padding:9px 10px;border-bottom:1px solid var(--bd);cursor:pointer}.cv:hover{background:#F4F9FA}.cv.on{background:var(--soft);border-left:4px solid var(--teal)}.cv.rf{background:#FDECE7}
+.cv small{color:var(--mu)}.cvn{animation:flash 1.6s 2}@keyframes flash{0%,100%{background:#fff}50%{background:#CDEFEA}}
+.chd{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.msgs{padding:12px;min-height:250px}.msg{padding:8px 12px;border-radius:12px;margin:6px 0;max-width:78%}.msg.c{background:#E7EEF3}.msg.a{background:#D9F3F1;margin-left:auto}.msg.b{background:#EADFFA}.msg.n{background:#FFF1CC;margin-left:auto;font-size:13px}
+.rfb{background:var(--coral);color:#fff;padding:10px 14px;font-weight:700;animation:flash2 1s infinite}@keyframes flash2{50%{opacity:.7}}
+.mxw{overflow-x:auto;background:#fff;border:1px solid var(--bd);border-radius:10px;margin-bottom:10px}.mxw table{font-size:12px}.mxw td,.mxw th{padding:2px;text-align:center;border:1px solid #fff}
+.mxw td.u{text-align:left;white-space:nowrap;padding:3px 8px;font-size:13px}
+span.c{width:46px;height:26px;border-radius:4px;display:block;margin:auto;font-size:11px;line-height:26px;cursor:pointer;transition:all .2s}
+span.c.g{background:var(--gr)}span.c.r{background:var(--rd)}span.c.y{background:var(--yl)}span.c.x{background:var(--gy);cursor:not-allowed}span.c.b{background:var(--bl);cursor:not-allowed}span.c.j{background:repeating-linear-gradient(45deg,var(--pu),var(--pu) 4px,#fff 4px,#fff 7px);cursor:not-allowed}
+span.c.sel{outline:3px solid var(--navy)}.lg span{display:inline-block;margin-right:12px;font-size:13px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.pill{display:inline-block;padding:3px 10px;border-radius:12px;background:#D9F3F1;color:#0B6E67;font-size:13px;font-weight:600;margin-right:6px}.pill::before{content:"● ";color:var(--teal)}
+.log{background:var(--navy);color:#d3ecf2;border-radius:8px;padding:10px;font:13px ui-monospace,Menlo,monospace;max-height:170px;overflow:auto}
+.bar{height:10px;border-radius:6px;background:#DFE8ED;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);transition:width .5s}
+.tg{position:relative;display:inline-block;width:40px;height:22px;vertical-align:middle}.tg input{opacity:0;width:0;height:0}.tg span{position:absolute;inset:0;background:#B5C4CF;border-radius:22px;transition:.2s;cursor:pointer}
+.tg span::before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.tg input:checked+span{background:var(--teal)}.tg input:checked+span::before{transform:translateX(18px)}
+.hubmap{position:relative;height:620px;background:#fff;border-radius:14px;border:1px solid var(--bd);overflow:hidden}.hubmap svg{position:absolute;inset:0;width:100%;height:100%}.hubmap line{stroke:#bccdd8;stroke-width:1.5;stroke-dasharray:5 4}
+.hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:130px;height:130px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;box-shadow:0 12px 32px rgba(14,58,91,.25)}
+.chip{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1.5px solid #bccdd8;border-radius:10px;font:700 12.5px inherit;color:var(--navy);padding:6px 10px;cursor:pointer;white-space:nowrap}.chip:hover,.chip.on{background:var(--soft);border-color:var(--teal)}.chip.off{background:#E5E9ED;color:#7b8893;border-style:dashed}
+.ovl{position:fixed;inset:0;background:rgba(14,58,91,.55);z-index:200;display:none;align-items:center;justify-content:center;padding:16px}.ovl.on{display:flex}
+.mdl{background:#fff;border-radius:12px;max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:20px}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:300;display:flex;flex-direction:column;gap:8px}.toast{background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:340px;font-size:14px}
+#tour{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:250;background:var(--navy);color:#fff;border-radius:12px;padding:14px 18px;width:min(720px,94vw);display:none;border:2px solid var(--teal)}#tour.on{display:block}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form .full{grid-column:1/-1}.form input,.form select{width:100%}
+.fcta{background:var(--navy);color:#fff;border-radius:18px;padding:38px}.fcta h2{color:#fff}.fcta input{padding:12px 14px;border:0;border-radius:8px;width:100%}
+.ok{background:#DDF3E6;color:#14683A;padding:12px;border-radius:8px;font-weight:600}
+.warn{background:#FFF1CC;border:1px solid #E8C65A;border-radius:8px;padding:8px 12px;margin:8px 0;color:#6b4d00}
+.lock{background:var(--soft);border:1px solid #bfe3de;border-radius:8px;padding:8px 12px;margin-bottom:10px;color:#0B6E67;font-weight:600}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wg.full{grid-column:1/-1}.wgh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.wgh .btn{margin-left:3px}
+.rbl{display:grid;grid-template-columns:300px 1fr;gap:12px}.rbl select{width:100%}.chk{display:flex;flex-wrap:wrap;gap:4px 12px}.chk label{display:flex;gap:4px;align-items:center;color:var(--tx);font-size:13px}
+.bign{font-size:46px;font-weight:800;color:var(--navy);text-align:center;padding:28px 0 4px}
+footer{text-align:center;padding:26px;color:var(--mu);font-size:14px}
+@media(max-width:900px){.g2,.g3,.g4,.grid2{grid-template-columns:1fr}.hero h1{font-size:28px}}@media(max-width:768px){.mbanner{display:block}}
+</style></head>
+<body>
+<div class="mbanner">Best viewed on desktop.</div>
+<header class="hero"><div class="wrap"><span class="tag">🏥 Service CRM for Healthcare</span>
+<h1>One screen for every patient question: answered faster, shared fairly, measured clearly.</h1>
+<p>Hospitality CRM brings WhatsApp, phone, web, app, email, and public reviews together, without replacing your HIS/EMR and without showing any clinical data.</p>
+<div class="hb"><a class="btn" href="#demo" id="ctaDemo">▶ Try the Interactive Demo</a></div></div></header>
+
+<section class="blk"><div class="wrap"><div class="sh"><div class="eyebrow">Common problems</div><h2>Four service bottlenecks in healthcare</h2></div>
+<div class="g4" id="pains"></div></div></section>
+
+<section class="blk alt"><div class="wrap"><div class="sh"><div class="eyebrow">Choose an industry</div><h2>This demo is built for Healthcare</h2></div>
+<div class="ind"><button class="it on">Healthcare</button><a class="it" href="[URL_HOSPITALITY]" target="_blank" rel="noopener">Hospitality</a><a class="it" href="[URL_LOGISTIK]" target="_blank" rel="noopener">Logistics</a>
+<button class="it" disabled>Property <em>Coming Soon</em></button><button class="it" disabled>Education <em>Coming Soon</em></button></div></div></section>
+
+<section class="blk"><div class="wrap"><div class="sh"><div class="eyebrow">Key principles</div><h2>Safe for patients, with clear boundaries</h2></div>
+<div class="g3 prin">
+<div class="card"><h4>CRM does not replace HIS/EMR</h4><p class="note">The HIS (SIMRS), EMR (RME), and queue system remain the source of truth. The CRM only shows administrative context based on role.</p></div>
+<div class="card"><h4>No clinical data on the agent screen</h4><p class="note">Diagnoses, lab results, and medical summaries are never shown. Only statuses, e.g. "MCU results ready for pickup".</p></div>
+<div class="card"><h4>Bot &amp; agents give no medical advice</h4><p class="note">Emergency keywords are immediately redirected to the ER / 119 and flagged as Red Flag for clinical staff.</p></div>
+<div class="card"><h4>JKN queue stays separate</h4><p class="note">Managed by the hospital queue system; in the CRM it is read-only and cannot be reassigned.</p></div>
+<div class="card"><h4>Personal data protection (PDP Law)</h4><p class="note">Data masking, role-based access, audit trail, and promotional consent kept separate from service notifications.</p></div></div></div></section>
+
+<section class="blk alt" id="demo"><div class="wrap"><div class="sh"><div class="eyebrow">Interactive demo</div><h2>Try it live: this is the app, not a video</h2><p class="note">Synthetic data. Click any menu and switch personas at the top right.</p></div>
+<div class="ctl"><button class="btn" data-act="tour">🧭 Guided Tour</button><button class="btn gh" data-act="reset">↺ Reset Demo</button></div>
+<div class="demo"><div class="frame"><div class="fbar"><i></i><i></i><i></i><span>🔒 demo/healthcare-service-crm</span></div>
+<div class="app"><aside class="sw"><div class="logo">✚ Hospitality CRM</div><div class="hosp">RS Medika Harapan Nusantara <span class="syn">fictional</span></div><div class="side" id="side"></div>
+<div class="sf"><button class="btn gh sm" data-act="tour">🧭 Guided Tour</button><button class="btn gh sm" data-act="reset">↺ Reset Demo</button></div></aside>
+<div class="col"><div class="top"><input class="search" id="gs" placeholder="🔍 Search name / MRN / booking no. / case no." data-ch="gsearch"><span class="sp"></span>
+<select id="persona" data-ch="persona" aria-label="Persona"></select><button class="bell" data-act="bell">🔔</button><div class="av" id="avt">CS</div></div>
+<main class="main" id="main"></main></div></div></div></div></div></section>
+
+<section class="blk"><div class="wrap"><div class="sh"><div class="eyebrow">Service business flow</div><h2>From first contact to service improvement</h2></div>
+<div class="flow" id="flow"></div></div></section>
+
+<section class="blk alt"><div class="wrap"><div class="sh"><div class="eyebrow">Integration map</div><h2>The CRM as a hub, not another silo</h2><p class="note">Click a node to see the data exchanged.</p></div>
+<div class="hubmap" id="hubmap"></div><div class="card" id="intP" style="margin-top:12px"><span class="note">👆 Select a node on the map.</span></div></div></section>
+
+<section class="blk"><div class="wrap"><div class="sh"><div class="eyebrow">Security &amp; privacy</div><h2>Designed around PDP Law principles</h2></div><div class="g4" id="secs"></div></div></section>
+
+<section class="blk alt"><div class="wrap"><div class="sh"><div class="eyebrow">Expected outcomes <span class="bd or">illustrative</span></div><h2>Typical targets</h2></div>
+<div class="g4">
+<div class="card stat"><b>FRT ↓</b>faster first response<br><span class="bd or">illustrative</span></div>
+<div class="card stat"><b>Abandoned ↓</b>fewer unanswered calls<br><span class="bd or">illustrative</span></div>
+<div class="card stat"><b>SLA ✓</b>complaints resolved within SLA<br><span class="bd or">illustrative</span></div>
+<div class="card stat"><b>No-show ↓</b>fewer empty slots<br><span class="bd or">illustrative</span></div></div>
+<div class="g4" style="margin-top:16px;grid-template-columns:1fr"><div class="card stat"><b>Rating ↑</b>higher public review rating<br><span class="bd or">illustrative</span></div></div></div></section>
+
+<section class="blk"><div class="wrap"><div class="fcta"><h2>See how it works for your healthcare facility</h2><p>Leave your details and our team will schedule a short presentation.</p>
+<div id="ctaBox"><form id="ctaForm" class="form" style="margin-top:14px">
+<input required placeholder="Name" aria-label="Name"><input required placeholder="Healthcare facility name" aria-label="Healthcare facility name">
+<input required type="number" min="1" placeholder="Number of beds" aria-label="Beds"><input required placeholder="Job title" aria-label="Job title">
+<input required type="email" placeholder="Email" aria-label="Email"><input required placeholder="WhatsApp number" aria-label="WhatsApp">
+<div class="full"><button class="btn" type="submit">Submit &amp; Schedule</button> <a class="btn sec" href="[LINK_JADWAL]" target="_blank" rel="noopener">Pick a time now</a></div></form></div></div></div></section>
+<footer>© Use Case CRM Healthcare · All data in this demo is dummy data for illustration.</footer>
+
+<div class="ovl" id="ov"><div class="mdl" id="mdl"></div></div><div id="toasts"></div>
+<div id="tour"><div style="display:flex;justify-content:space-between;gap:10px"><b id="tourT"></b><button class="btn sec sm" data-act="tourx">✕ Close</button></div><p id="tourD" style="margin:8px 0"></p>
+<div style="display:flex;gap:8px;align-items:center"><button class="btn sec sm" data-act="tourp">← Previous</button><button class="btn sm" data-act="tourn">Next →</button><span id="tourN" style="margin-left:auto;font-size:13px"></span></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<script>
+/* ===================== DEMO_DATA (edit dummy data here) ===================== */
+const DEMO_DATA={
+ hospital:{name:'RS Medika Harapan Nusantara',city:'South Jakarta',beds:220,clinics:24,doctors:60,mcuStations:8,branch:'Tangerang Clinic'},
+ patients:[
+  {id:'P1',name:'Sari Wulandari',rm:'RM-004218',dob:'1988-03-14',phone:'081234567789',ins:'Insurance/TPA',lang:'Indonesian',svc:true,promo:false,visits:[['2026-12-10','Obstetrics','Dr. Anita Wijaya, OB-GYN','Completed'],['2026-10-02','Obstetrics','Dr. Anita Wijaya, OB-GYN','Completed']],bill:'Paid',res:'Lab results ready for pickup',score:9},
+  {id:'P2',name:'Hendra Kusuma',rm:'RM-003377',dob:'1975-08-22',phone:'081355502144',ins:'Insurance/TPA',lang:'Indonesian',svc:true,promo:true,visits:[['2026-11-20','Internal Medicine','Dr. Bayu Pranoto, Internist','Completed']],bill:'Awaiting guarantor',res:'-',score:8},
+  {id:'P3',name:'Maya Anggraini',rm:'RM-005901',dob:'1993-01-30',phone:'087811223344',ins:'Self-pay',lang:'Indonesian',svc:true,promo:false,visits:[['2026-12-15','Obstetrics','Dr. Anita Wijaya, OB-GYN','Completed']],bill:'No bill yet',res:'-',score:10},
+  {id:'P4',name:'Budi Santoso',rm:'RM-002145',dob:'1969-11-05',phone:'082177788899',ins:'JKN',lang:'Indonesian',svc:true,promo:false,visits:[['2026-12-01','Cardiology','Dr. Dimas Hartono, Cardiologist','Completed']],bill:'Covered by JKN',res:'-',score:7},
+  {id:'P5',name:'Linda Tanuwijaya',rm:'RM-006120',dob:'1990-06-18',phone:'081998877001',ins:'Self-pay',lang:'Mandarin',svc:true,promo:false,visits:[['2026-12-17','Pediatrics','Dr. Citra Lestari, Pediatrician','Completed']],bill:'Paid',res:'-',score:4},
+  {id:'P6',name:'Nadia Pratama',rm:'RM-004999',dob:'1996-09-09',phone:'085211100022',ins:'Corporate',lang:'English',svc:true,promo:true,visits:[['2026-11-11','Dermatology','Dr. Eka Putri, Dermatologist','Completed']],bill:'Paid',res:'-',score:9}],
+ doctors:[{id:'D1',n:'Dr. Anita Wijaya, OB-GYN',poli:'Obstetrics'},{id:'D2',n:'Dr. Bayu Pranoto, Internist',poli:'Internal Medicine'},{id:'D3',n:'Dr. Citra Lestari, Pediatrician',poli:'Pediatrics'},{id:'D4',n:'Dr. Dimas Hartono, Cardiologist',poli:'Cardiology'},{id:'D5',n:'Dr. Eka Putri, Dermatologist',poli:'Dermatology'}],
+ stations:[['Registration',10],['Lab/Sampling',8],['X-ray',6],['ECG',6],['Treadmill',3],['Audiometry',6],['Spirometry',6],['Physical Exam',8]],
+ corp:[{id:'K1',n:'PT Sinar Pangan',pkg:'Executive MCU',pic:'Rina (HR)',emp:120},{id:'K2',n:'PT Mitra Otoparts',pkg:'Standard MCU',pic:'Hendra (HR)',emp:60},{id:'K3',n:'Bank Karya Nusantara',pkg:'Premium MCU',pic:'Maya (HR)',emp:85}],
+ agents:[{n:'Rina',skill:['Booking','English'],st:'Online',cap:5,load:2,aht:210,csat:4.7},{n:'Dewi',skill:['Corporate MCU','VIP/Executive'],st:'Online',cap:5,load:1,aht:260,csat:4.8},{n:'Anto',skill:['Guarantor/Insurance','Billing'],st:'Online',cap:5,load:3,aht:300,csat:4.4},{n:'Siska',skill:['Complaint','Mandarin'],st:'Busy',cap:4,load:3,aht:340,csat:4.6},{n:'Joko',skill:['Booking','Billing'],st:'Away',cap:5,load:0,aht:240,csat:4.3}],
+ cases:[
+  {id:'C-101',name:'Sari Wulandari',pid:'P1',ch:'WhatsApp',time:'08:02',type:'Booking',tag:'Returning Patient',status:'Open',prio:'Normal',sla:150,agent:'Rina',msgs:[['c','I need to move my appointment with Dr. Anita tomorrow. Could it be Thursday instead?']]},
+  {id:'C-102',name:'Hendra Kusuma',pid:'P2',ch:'Phone',time:'07:48',type:'Guarantor',tag:'Returning Patient',status:'Pending',prio:'Normal',sla:900,agent:'Anto',msgs:[['c','(Call log 02:41 · dummy recording) Asking about the insurance guarantee status for an inpatient admission.']]},
+  {id:'C-103',name:'Maya Anggraini',pid:'P3',ch:'Web Chat',time:'07:40',type:'Billing',tag:'Returning Patient',status:'Open',prio:'Normal',sla:420,agent:'Anto',msgs:[['c','What is the estimated cost of a normal delivery in a class 2 room?']]},
+  {id:'C-104',name:'HR PT Sinar Pangan',pid:null,ch:'Email',time:'07:30',type:'MCU',tag:'Corporate',status:'Open',prio:'High',sla:3600,agent:'Dewi',msgs:[['c','We have 120 MCU participants. Can we book them all on Saturday morning?']]},
+  {id:'C-105',name:'Budi Santoso',pid:'P4',ch:'Patient App',time:'07:12',type:'Documents',tag:'Returning Patient',status:'Open',prio:'Normal',sla:1200,agent:'Rina',msgs:[['c','I would like a copy of the documents from my visit last month.']]},
+  {id:'C-106',name:'Linda Tanuwijaya',pid:'P5',ch:'Instagram DM',time:'06:55',type:'Complaint',tag:'Returning Patient',status:'On Hold',prio:'High',sla:5400,agent:'Siska',msgs:[['c','The wait at the pediatric clinic yesterday was far too long, almost 2 hours.']]},
+  {id:'C-107',name:'Agus Prakoso',pid:null,ch:'Facebook Messenger',time:'06:30',type:'Compliment',tag:'New Patient',status:'Resolved',prio:'Low',sla:0,agent:'Joko',msgs:[['c','Thank you, the doctors and nurses were very friendly.'],['a','Thank you for your kind words, we will pass them on to the team.']]}],
+ comps:[
+  {id:'CP-01',who:'Linda Tanuwijaya',ch:'Instagram DM',cat:'Waiting time',unit:'Outpatient Clinic',sev:'Moderate',stage:'Investigation',h:30,note:'Pediatric clinic queue exceeded 90 minutes.',safety:false},
+  {id:'CP-02',who:'Hendra Kusuma',ch:'Phone',cat:'Billing',unit:'Cashier',sev:'Minor',stage:'Verification',h:60,note:'Gap between the estimate and the final bill.',safety:false},
+  {id:'CP-03',who:'Maya Anggraini',ch:'Email',cat:'Staff attitude',unit:'Inpatient',sev:'Severe',stage:'Received',h:20,note:'Staff were slow to respond during the night shift.',safety:true}],
+ reviews:[
+  {id:1,src:'Google Business',loc:'Main Hospital',star:5,t:'Friendly doctors and fast registration.',st:'Replied',linked:false},
+  {id:2,src:'Google Business',loc:'Main Hospital',star:2,t:'The clinic waiting time is too long, almost two hours.',st:'New',linked:false},
+  {id:3,src:'Play Store',loc:'Patient App',star:4,t:'The app makes booking easy.',st:'New',linked:false},
+  {id:4,src:'Google Business',loc:'Tangerang Clinic',star:1,t:'Parking was full and the staff were unfriendly.',st:'New',linked:false},
+  {id:5,src:'Instagram',loc:'Main Hospital',star:5,t:'Thanks to the MCU team, the process was well organised!',st:'New',linked:false}],
+ surveys:[{c:'Sari Wulandari',poli:'Obstetrics',s:10,v:'The doctor was patient and clear.'},{c:'Budi Santoso',poli:'Cardiology',s:8,v:'The queue was a bit long.'},{c:'Linda Tanuwijaya',poli:'Pediatrics',s:4,v:'Waited far too long.'},{c:'Nadia Pratama',poli:'Dermatology',s:9,v:'Fast and well organised.'},{c:'Maya Anggraini',poli:'Obstetrics',s:10,v:'Friendly.'}],
+ kb:[{id:1,cat:'Schedule',t:'Doctor practice schedule',b:'The latest practice schedule is available in the patient app and is updated every Monday at 06:00.'},{id:2,cat:'Inpatient',t:'Inpatient admission requirements',b:'Bring your ID card, guarantor card, and a referral or admission letter from the doctor. Register at Admission on the 1st floor.'},{id:3,cat:'MCU',t:'MCU preparation',b:'Fast for 8 to 10 hours before the check-up (water is allowed). Bring your ID card and participant card.'},{id:4,cat:'Guarantor',t:'Guarantor process',b:'Insurance/TPA guarantees are verified by the Guarantor unit, estimated within 1x24 business hours.'},{id:5,cat:'Costs',t:'Room rates (illustrative)',b:'Class 1, 2, 3, and VIP. Actual rates are confirmed by the Cashier unit.'},{id:6,cat:'General',t:'Parking location',b:'Parking is available in basements 1 and 2 and in the lot beside Building B.'}],
+ sla:[['WhatsApp','FRT < 3 minutes'],['Email','FRT < 4 hours'],['Phone','ASA < 30 seconds'],['Web Chat','FRT < 2 minutes'],['Red Flag','Immediate (< 1 minute)'],['Severe complaint','1 business day + escalation to Service Manager']],
+ scenarios:[
+  {name:'Anisa Putri',ch:'WhatsApp',text:'What time is the pediatrician available on Wednesday?',type:'Booking',bot:true},
+  {name:'Rudi Hartanto',ch:'Web Chat',text:'What are the requirements for inpatient admission?',type:'Guarantor',bot:true},
+  {name:'Wulan Sari',ch:'Patient App',text:'I want to cancel my dermatology appointment tomorrow.',type:'Booking'},
+  {name:'Dedi Kurniawan',ch:'Email',text:'Please send the payment receipt for this month.',type:'Billing'},
+  {name:'Mega Lestari',ch:'WhatsApp',text:'Our company MCU participants want to move their session to Monday.',type:'MCU',tag:'Corporate'},
+  {name:'Tono Setiawan',ch:'Phone',text:'The cashier staff earlier were not very friendly.',type:'Complaint'}],
+ reportTemplates:[
+  {name:'Cases by type',src:'cases',cols:['id','name','ch','type','status'],flt:{},group:'type',agg:'count',mf:'sla',vis:'bar',sort:'desc',top:0},
+  {name:'Cases by channel',src:'cases',cols:['id','name','ch','type','status'],flt:{},group:'ch',agg:'count',mf:'sla',vis:'doughnut',sort:'desc',top:0},
+  {name:'Open cases by agent',src:'cases',cols:['id','name','agent','status','prio'],flt:{status:'Open'},group:'agent',agg:'count',mf:'sla',vis:'hbar',sort:'desc',top:0},
+  {name:'Complaints by unit',src:'comps',cols:['id','who','cat','unit','sev','stage'],flt:{},group:'unit',agg:'count',mf:'h',vis:'bar',sort:'desc',top:0},
+  {name:'Average review rating by location',src:'reviews',cols:['src','loc','star','st'],flt:{},group:'loc',agg:'avg',mf:'star',vis:'bar',sort:'desc',top:0},
+  {name:'Agent CSAT',src:'agents',cols:['n','st','load','aht','csat'],flt:{},group:'n',agg:'avg',mf:'csat',vis:'hbar',sort:'desc',top:0},
+  {name:'Booked slots by doctor',src:'bookings',cols:['doc','poli','day','time','src'],flt:{st:'Booked'},group:'doc',agg:'count',mf:'booked',vis:'hbar',sort:'desc',top:0},
+  {name:'Booking source mix',src:'bookings',cols:['doc','day','time','src'],flt:{st:'Booked'},group:'src',agg:'count',mf:'booked',vis:'doughnut',sort:'desc',top:0},
+  {name:'NPS groups',src:'surveys',cols:['c','poli','s','band'],flt:{},group:'band',agg:'count',mf:'s',vis:'doughnut',sort:'desc',top:0},
+  {name:'Total open complaints',src:'comps',cols:['id','who','cat','stage'],flt:{},group:'',agg:'count',mf:'h',vis:'kpi',sort:'desc',top:0}],
+ dashDefault:{kpis:['open','today','frt','sla','comp','rating','nps','noshow'],widgets:[0,1,3,6]}
+};
+/* ===================== HELPERS ===================== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const bd=(t,c)=>`<span class="bd ${c||'gy'}">${t}</span>`;
+const btn=(l,a,x,y,c)=>`<button class="btn ${c||''}" data-act="${a}"${x!==undefined?` data-a="${x}"`:''}${y!==undefined?` data-b="${y}"`:''}>${l}</button>`;
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),3400)};
+const modal=h=>{$('#mdl').innerHTML=h+'<p style="text-align:right;margin-top:14px">'+btn('Close','mclose','','','sec')+'</p>';$('#ov').classList.add('on')};
+const sel=(id,opts,val,ch)=>`<select id="${id}"${ch?` data-ch="${ch}"`:''}>${opts.map(o=>`<option${String(o)===String(val)?' selected':''}>${o}</option>`).join('')}</select>`;
+const kp=a=>'<div class="kpis">'+a.map(k=>`<div class="kpi"><small>${k[0]}</small><b>${k[1]}</b><span style="color:${k[3]||'#14683A'}">${k[2]||''}</span></div>`).join('')+'</div>';
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)};
+const TYPEC={Booking:'bl','MCU':'gr',Guarantor:'pu',Billing:'or',Documents:'gy',Complaint:'rd',Compliment:'tl','Red Flag':'rd'};
+const CHC={WhatsApp:['#25D366','W'],Phone:['#0E3A5B','T'],'Web Chat':['#1BA39C','C'],'Patient App':['#6C5CE7','A'],Email:['#E4A11B','E'],'Instagram DM':['#D6249F','I'],'Facebook Messenger':['#1877F2','F'],'Google Business':['#4285F4','G'],'Play Store':['#34A853','P'],Instagram:['#D6249F','I']};
+const chd=c=>{const x=CHC[c]||['#888','?'];return `<span class="chd" style="background:${x[0]}" title="${c}">${x[1]}</span>`};
+const ICON={cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',chat:'<path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-5.5A8 8 0 1 1 21 12z"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.2 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',steth:'<path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/>'};
+const ic=n=>`<div class="ic"><svg viewBox="0 0 24 24">${ICON[n]}</svg></div>`;
+const maskPhone=p=>p.slice(0,4)+'****'+p.slice(-3);
+const tnow=()=>new Date().toLocaleTimeString('en-GB');
+let CHT=[],AFTER=[],TM=[];
+function chart(id,type,labels,sets,opt){AFTER.push(()=>{const e=document.getElementById(id);if(!e||typeof Chart==='undefined')return;CHT.push(new Chart(e,{type,data:{labels,datasets:sets},options:Object.assign({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:sets.length>1||type==='doughnut'}}},opt||{})}))});return `<div class="chw"><canvas id="${id}"></canvas></div>`}
+function tbl(id,cols,rows){const so=S.sort[id];if(so)rows=rows.slice().sort((a,b)=>(a[so.k]>b[so.k]?1:a[so.k]<b[so.k]?-1:0)*so.d);
+ return '<div class="tw"><table><thead><tr>'+cols.map(c=>`<th data-act="sort" data-a="${id}" data-b="${c.k}">${c.l}${so&&so.k===c.k?(so.d>0?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+(c.f?c.f(r):r[c.k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const KBS={};
+function kban(name,stages,items,field,card){KBS[name]={items,field};return '<div class="kb">'+stages.map(s=>{const it=items.filter(i=>i[field]===s);return `<div class="kcol" data-kb="${name}" data-stage="${s}"><h5>${s} <span>(${it.length})</span></h5>${it.map(i=>`<div class="kcard" draggable="true" data-kb="${name}" data-id="${i.id}">${card(i)}</div>`).join('')}</div>`}).join('')+'</div>'}
+const vt=(v,a1,a2,l1,l2)=>`<div class="vt"><button class="${v===a1?'on':''}" data-act="${a1}">${l1}</button><button class="${v===a2?'on':''}" data-act="${a2}">${l2}</button></div>`;
+const nowT=(add)=>{const d=new Date(Date.now()+(add||0)*1000);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)};
+/* ===================== STATE ===================== */
+let S={},ACT={},CHG={},R={},tourI=-1,CNT={case:107,comp:3,bk:2200,rv:5,wg:0};
+const DAYS=[...Array(7)].map((_,i)=>{const d=new Date(2026,11,19+i);return {l:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' '+d.getDate(),d}});
+const SLOTS=[...Array(12)].map((_,i)=>('0'+(8+Math.floor(i/2))).slice(-2)+':'+(i%2?'30':'00'));
+const SRC=['HIS','Patient App','WhatsApp','Call Center'];
+const MDAYS=['Mon','Tue','Wed','Thu','Fri','Sat'];
+function genSlots(){const o={};DEMO_DATA.doctors.forEach((d,di)=>{for(let day=0;day<7;day++)for(let s=0;s<12;s++){const v=(day*7+s*3+di*5)%11;const k=`${d.id}|${day}|${s}`;
+ if(v<5||v===10)o[k]={st:'g'};else if(v<8)o[k]={st:'r',src:SRC[(s+day)%4],no:'BK-'+(2000+day*40+s*3+di)};else if(v===8)o[k]={st:'j',src:'Hospital Queue System (JKN)'};else o[k]={st:'g'};}});
+ o['D1|5|3']={st:'g'};o['D1|5|4']={st:'g'};o['D1|5|5']={st:'g'};o['D1|5|6']={st:'g'};o['D1|4|3']={st:'r',src:'WhatsApp',no:'BK-2201',pid:'P1'};o['D1|5|2']={st:'g'};return o}
+function genMcu(){const o={};DEMO_DATA.stations.forEach((st,si)=>{for(let day=0;day<6;day++)for(let h=0;h<9;h++){let used=(day*3+h*2+si)%Math.max(2,st[1]-1);if(st[0]==='Treadmill'&&day===5&&h<5)used=st[1];if(h===4)used=0;o[`${si}|${day}|${h}`]=Math.min(used,st[1])}});return o}
+function genPart(){const f=['Andi','Budi','Citra','Dewi','Eko','Fitri','Gita','Hadi','Indra','Joko','Kiki','Lina'],l=['Saputra','Wijaya','Santoso','Pratama','Lestari','Nugroho','Hidayat','Kusuma'];return [...Array(120)].map((_,i)=>({id:i+1,n:f[i%12]+' '+l[(i*3)%8]+' '+(i+1),batch:'-',att:'Pending',res:'Not ready'}))}
+const PERS={'CS Agent':{m:'inbox',k:['inbox','cases','p360','kb','booking','reminder','sla','survey'],av:'CS'},'Admission/Patient Access':{m:'booking',k:['booking','reminder','inbox','cases','p360','kb','mcu'],av:'AD'},'Complaint Officer':{m:'complaints',k:['complaints','reputation','survey','sla','cases','p360','inbox','dash','reports'],av:'CO'},'Corporate Client Service (MCU)':{m:'mcu',k:['mcu','inbox','cases','booking','reminder','kb','survey'],av:'MC'},'Contact Center Supervisor':{m:'wfm',k:'all',av:'SV'}};
+const MENU=[['Contact Center',[['inbox','Omnichannel Inbox ⭐'],['cases','Cases'],['p360','Patient 360° (Admin)'],['kb','Knowledge Base']]],['Patient Access',[['booking','Booking & Capacity Hub ⭐'],['mcu','MCU Corporate Service'],['reminder','Reminders & No-show']]],['Quality',[['complaints','Complaint Management'],['reputation','Reputation (Reviews)'],['survey','Survey & NPS'],['sla','SLA & Escalation']]],['Supervisor',[['rr','Round Robin & Assignment'],['wfm','WFM Dashboard'],['dash','Service Dashboard'],['reports','Report Builder'],['audit','Audit Log']]]];
+function init(){const D=clone(DEMO_DATA);
+ S={d:D,menu:'inbox',persona:'CS Agent',sort:{},sel:'C-101',verified:{},unm:{},slots:genSlots(),mcuCap:genMcu(),bd:5,bt:'poli',selSlot:null,hold:null,resch:null,offer:null,affected:null,bkAudit:[],
+  wait:{D1:['Nadia Pratama','Maya Anggraini','Linda Tanuwijaya']},part:genPart(),mcuAcc:'K1',batchApplied:false,instr:false,hrView:false,imported:false,
+  view:{cases:'table',comp:'kanban'},cf:{type:'All',ch:'All',status:'All',prio:'All',agent:'All'},
+  rr:{mode:'Skill-based',corp:true,sticky:true,reassign:true,ptr:0},rrLog:[],queue:[],last:{},aux:{Break:18,Prayer:12,Briefing:10,Training:8,Admin:22,Away:6},me:'Online',meAux:'',
+  defl:7,botTotal:19,audit:[],rv:2,rvDraft:'',rvWarn:false,esc:[],rem:{h1:true,h3:true},unconf:[['Sari Wulandari','Obstetrics','Tomorrow 09:00'],['Hendra Kusuma','Internal Medicine','Tomorrow 10:30'],['Maya Anggraini','Obstetrics','Tomorrow 11:00'],['Budi Santoso','Cardiology','In 2 days 08:30']],
+  kbq:'',kbc:'All',auf:'All',wfm:{frt:{WhatsApp:2.4,'Web Chat':1.6,Email:138,Phone:22},aht:312,asa:24,ab:7.5,occ:78,conc:1.8,adh:91,sla:94,backlog:12,csat:4.6},fresh:false,newId:null,draft:'',rbEdit:null,saved:[],kpiOpen:false};
+ S.rb=rbDefault('cases');dashDef();
+ S.d.reviews.filter(r=>r.star<=2).forEach(r=>revToComp(r,true));
+ addAudit('System','Demo initialised','-')}
+function addAudit(u,a,t,why){S.audit.unshift({at:tnow(),u,a,t,why:why||'-'})}
+const P=id=>S.d.patients.find(p=>p.id===id);const C=id=>S.d.cases.find(c=>c.id===id);
+const pm=()=>PERS[S.persona];
+const maskDob=d=>'**-**-'+d.slice(0,4);
+const showP=p=>S.unm[p.id];
+/* ===================== LANDING STATIC ===================== */
+$('#pains').innerHTML=[['chat','Patient messages are scattered','Many WhatsApp numbers, phone lines, and social media accounts; lots of messages go unanswered.'],['phone','Registration lines are busy','At peak hours patients wait too long and give up.'],['cal','Manual rescheduling','Doctor and MCU slots clash or go to waste.'],['star','Complaints are not tracked','Bad reviews go unmonitored; supervisors have no performance data.']].map(p=>`<div class="card pain">${ic(p[0])}<h4>${p[1]}</h4><p class="note">${p[2]}</p></div>`).join('');
+$('#secs').innerHTML=[['shield','Role-based access','Each role sees only the menus and fields it needs.'],['steth','Data masking','Phone number, date of birth, and MRN are masked; unmasking requires a reason.'],['cal','Audit trail','Every profile view, export, and booking change is logged.'],['chat','Consent management','Service consent is kept separate from promotional consent.']].map(p=>`<div class="card sec">${ic(p[0])}<h4>${p[1]}</h4><p class="note">${p[2]}</p></div>`).join('');
+$('#flow').innerHTML=['Incoming contact','Identification & verification','Case classification','Round Robin','Handling','Resolution','Survey','Analytics & service improvement'].map((t,i)=>`<span data-n="${i+1}">${t}</span>`).join('');
+const NODES=[['HIS (SIMRS)','Administrative patient & visit data','In: admin profile, visits. Out: new bookings.','Real-time / event','Agents, Admission'],['Doctor & Clinic Schedule','Doctor practice slots','In: schedules, leave. Out: hold/confirm.','Real-time','Agents, Admission'],['Hospital Queue System','Queue numbers; JKN read-only','In: queue status. Out: confirmed bookings.','Real-time','Admission, Supervisor'],['Billing/Cashier','Estimates & bill status','In: bill status. Out: payment receipt requests.','15 minutes','Agents, Cashier'],['Insurance/TPA/Guarantor','Guarantee status','In: guarantee status. Out: verification requests.','30 minutes','Agents, Guarantor unit'],['Lab/Radiology','Only "results ready" status','In: ready status. Result content NEVER comes in.','30 minutes','Agents, Corporate'],['Telephony/IVR','Call logs, recordings','In: calls, ASA. Out: click-to-call.','Real-time','Agents, Supervisor'],['WhatsApp Business','Messages & notifications','Two-way, with service consent.','Real-time','Agents'],['Email','Service inbox','Two-way.','Real-time','Agents'],['Web Chat & Patient App','Chat & self-service booking','Two-way.','Real-time','Agents'],['Google Business & App Reviews','Public reviews','In: reviews. Out: replies (privacy-checked).','15 minutes','Complaint Officer'],['WFM/HR','Agent shifts','In: shift schedule. Out: AUX, adherence.','Daily','Supervisor'],['BI/Reporting','Analytics','Out: service metrics.','Daily','Management'],['EMR (RME)','Not accessed by the CRM: clinical data stays in the EMR','No data exchanged.','-','-']];
+(function(){const el=$('#hubmap');let h='<svg>';const cx=50,cy=50,pos=NODES.map((n,i)=>{const a=i/NODES.length*Math.PI*2-Math.PI/2;return [cx+Math.cos(a)*38,cy+Math.sin(a)*40]});
+ pos.forEach(p=>h+=`<line x1="50%" y1="50%" x2="${p[0]}%" y2="${p[1]}%"/>`);h+='</svg><div class="hub">Hospitality CRM<br>Service CRM</div>';
+ NODES.forEach((n,i)=>h+=`<div class="chip${i===13?' off':''}" style="left:${pos[i][0]}%;top:${pos[i][1]}%" data-act="node" data-a="${i}">${n[0]}</div>`);el.innerHTML=h})();
+/* ===================== RENDER ===================== */
+function allowed(k){const p=pm();return p.k==='all'||p.k.includes(k)}
+function render(){CHT.forEach(c=>c.destroy());CHT=[];AFTER=[];TM.forEach(clearTimeout);TM=[];
+ if(!allowed(S.menu))S.menu=pm().m;
+ const lbl=MENU.flatMap(g=>g[1]).find(m=>m[0]===S.menu)[1];
+ $('#main').innerHTML=`<h3 class="mt">${lbl.replace(' ⭐','')} <span class="syn">Synthetic data</span></h3>`+R[S.menu]();AFTER.forEach(f=>f());
+ $('#side').innerHTML=MENU.map(g=>{const it=g[1].filter(m=>allowed(m[0]));return it.length?`<h6>${g[0]}</h6>`+it.map(m=>`<button data-act="menu" data-a="${m[0]}" class="${m[0]===S.menu?'on':''}">${m[1]}</button>`).join(''):''}).join('');
+ $('#avt').textContent=pm().av;
+ const ib=$('#main .cvn');if(ib)ib.scrollIntoView({block:'nearest'})}
+const go=m=>{S.menu=m;render()};
+$('#persona').innerHTML=Object.keys(PERS).map(p=>`<option>${p}</option>`).join('');
+/* ===================== 1. INBOX ===================== */
+function slaTxt(c){return c.status==='Resolved'?'—':mmss(c.sla)}
+function convItem(c){const tags=[bd(c.type==='MCU'?'Corporate MCU':c.type,TYPEC[c.type]),c.tag==='Corporate'?bd('Corporate','gr'):c.tag==='Red Flag'?bd('Red Flag','rd'):bd(c.tag,'gy'),bd(c.status,c.status==='Resolved'?'gr':c.status==='Open'?'bl':'yl')];
+ return `<div class="cv${S.sel===c.id?' on':''}${c.type==='Red Flag'?' rf':''}${S.newId===c.id?' cvn':''}" data-act="pick" data-a="${c.id}"><div style="display:flex;gap:8px;align-items:center">${chd(c.ch)}<b style="flex:1">${c.name}</b><small>${c.time}</small></div><small>${c.msgs[c.msgs.length-1][1].slice(0,60)}</small><div style="margin-top:3px">${tags.join(' ')}</div><small>⏱ <span class="slat" data-id="${c.id}">${slaTxt(c)}</span> · ${c.agent}</small></div>`}
+R.inbox=function(){const c=C(S.sel)||S.d.cases[0],p=c.pid?P(c.pid):null,ver=S.verified[c.id];
+ const left=S.d.cases.map(convItem).join('');
+ const msgs=c.msgs.map(m=>`<div class="msg ${m[0]}">${m[1]}</div>`).join('');
+ const bot=c.bot?`<div class="msg b"><b>Hospital Bot:</b> Hello! Please choose a service:<br><div style="margin-top:6px">${['Doctor Schedule','Make Appointment','MCU','Guarantor','Talk to an Agent'].map(x=>btn(x,'botpick',x,'','sm sec')).join(' ')}</div></div>`:'';
+ let ctx='<div class="pad" style="margin:8px">';
+ if(p){ctx+=`<h4>${ver||showP(p)?p.name:p.name.split(' ')[0]+' ***'} <span class="syn">Synthetic data</span></h4><p class="note">${bd(ver?'Verified':'Not verified',ver?'gr':'yl')}</p>
+ <p style="margin:4px 0">MRN: ${showP(p)?p.rm:p.rm.slice(0,4)+'•••'+p.rm.slice(-2)}<br>Date of birth: ${showP(p)?p.dob:maskDob(p.dob)}<br>Phone: ${showP(p)?p.phone:maskPhone(p.phone)}<br>Guarantor: ${p.ins}<br>Language: ${p.lang}<br>Consent: service ${p.svc?'✓':'✗'} · promotional ${p.promo?'✓':'✗'}</p>
+ <p style="margin:4px 0"><b>Visit/Booking:</b> ${c.id==='C-101'?'Wed 23 Dec 09:30, Dr. Anita Wijaya, Obstetrics (BK-2201)':p.visits[0][0]+' '+p.visits[0][1]}</p><p style="margin:4px 0">Bill status: ${p.bill}<br>Results: ${p.res}</p>`}
+ else ctx+=`<h4>${c.name}</h4><p class="note">Corporate contact / not yet identified.</p>`;
+ ctx+=`<p class="note">Related cases: ${S.d.cases.filter(x=>x.pid&&x.pid===c.pid&&x.id!==c.id).map(x=>x.id).join(', ')||'-'}</p><p class="note">Internal notes: ${(c.notes||[]).join(' | ')||'-'}</p><div class="lock">Clinical information is available in the EMR and is not shown in the CRM.</div></div>`;
+ let rs='';if(S.resch&&S.resch.cid===c.id){const fr=Object.keys(S.slots).filter(k=>k.startsWith('D1|5|')&&S.slots[k].st==='g').slice(0,6);rs=`<div class="pad"><b>Inline Booking Hub – Dr. Anita, Thursday</b> (old slot: Wed 09:30, BK-2201)<div class="row" style="margin-top:6px">${fr.map(k=>btn(SLOTS[+k.split('|')[2]],'inbk',k,'','sm sec')).join('')||'No slots available.'}</div><span class="note">The old slot turns green again automatically. <a href="#" data-act="menu" data-a="booking">Open full matrix</a></span></div>`}
+ const rf=c.type==='Red Flag'?'<div class="rfb">🚨 RED FLAG – ER/119 instructions sent automatically. Clinical staff notified. Not routed to the regular queue.</div>':'';
+ const me=S.me;
+ return `<div class="row"><button class="btn" data-act="simin">Simulate Incoming Message</button><button class="btn rd" data-act="simrf">🚨 Simulate Emergency Message</button><span class="sp"></span><div><label>Agent status (you: Rina)</label>${sel('me',['Online','Busy','Away','Offline'],me,'me')} ${me==='Away'?sel('meAux',['Break','Prayer','Briefing','Training','Admin','Away'],S.meAux||'Break','meaux'):''}</div></div>
+ <div class="inbox"><div>${left}</div><div>${rf}<div style="padding:10px 12px;border-bottom:1px solid var(--bd)">${chd(c.ch)} <b>${c.name}</b> ${bd(c.type,TYPEC[c.type])} ${bd(c.status,c.status==='Resolved'?'gr':'bl')} <small>${c.id} · SLA ${slaTxt(c)}</small></div>
+ <div class="msgs">${msgs}${bot}</div>${rs}
+ <div style="padding:10px;border-top:1px solid var(--bd)"><div class="row"><div>${sel('tpl',['— Quick template —','Confirm appointment','Request verification','Thank you'],'','tpl')}</div><div>${sel('xfer',['— Transfer to —','Admission','Cashier','Guarantor unit','Medical Records unit','Complaint Officer','Clinical staff'],'','xfer')}</div></div>
+ <textarea id="cmp" placeholder="Type a reply or an internal note…">${S.draft||''}</textarea>
+ <div class="row" style="margin-top:6px">${btn('Send','send','','','sm')}${btn('Internal Note','note','','','sm gh')}${btn('Verify Identity','verify','','','sm gh')}${btn('Escalate','escal','','','sm gh')}${btn('Resolve','resolve','','','sm nv')}${btn('Create Booking','mkbk','','','sm gh')}${btn('Reschedule','resch','','','sm gh')}${btn('Create Complaint','mkcomp','','','sm gh')}</div></div></div><div>${ctx}</div></div>`};
+ACT.pick=id=>{S.sel=id;S.newId=null;S.draft='';render()};
+CHG.me=t=>{S.me=t.value;const a=S.d.agents[0];a.st=t.value;toast('Rina status: '+t.value+' (linked to WFM)');render()};
+CHG.meaux=t=>{S.meAux=t.value;S.aux[t.value]=(S.aux[t.value]||0)+5;toast('AUX '+t.value+' logged to WFM')};
+CHG.tpl=t=>{const c=C(S.sel),p=c.pid?P(c.pid):null,n=p?p.name.split(' ')[0]:'Sir/Madam';
+ const m={'Confirm appointment':`Hello ${n}, your appointment with Dr. Anita (Obstetrics) is confirmed for Thursday, 24 Dec at 09:00. Booking number BK-${CNT.bk}.`,'Request verification':`Hello ${n}, to protect your data please share your full name, date of birth, and the last 4 digits of your phone number.`,'Thank you':`Thank you ${n} for contacting RS Medika Harapan Nusantara.`}[t.value];if(m){S.draft=m;render()}};
+CHG.xfer=t=>{if(t.selectedIndex>0){const c=C(S.sel);c.notes=(c.notes||[]).concat('Transferred to '+t.value);c.agent=t.value;toast('Case '+c.id+' transferred to '+t.value);addAudit('Rina','Case transfer',c.id);render()}};
+ACT.send=()=>{const v=$('#cmp').value.trim();if(!v)return toast('Type a message first');const c=C(S.sel);if(/diagnos|lab result|which medicine|what medication/i.test(v)){return toast('Agents do not share medical information or advice.')}c.msgs.push(['a',v]);S.draft='';if(c.sla>0)c.sla=0;c.status=c.status==='Open'?'Pending':c.status;toast('Sent via '+c.ch);render()};
+ACT.note=()=>{const v=$('#cmp').value.trim();if(!v)return;const c=C(S.sel);c.msgs.push(['n','📝 '+v]);c.notes=(c.notes||[]).concat(v);S.draft='';render()};
+ACT.verify=()=>{const c=C(S.sel);if(!c.pid)return toast('This contact is not linked to a patient.');const p=P(c.pid);modal(`<h3>Verify Identity</h3><p class="note">Match against the patient's answers.</p><label><input type="checkbox" class="vc"> Full name matches (${p.name.split(' ')[0]} ***)</label><label><input type="checkbox" class="vc"> Date of birth matches (${maskDob(p.dob)})</label><label><input type="checkbox" class="vc"> Last 4 digits of phone match (••••${p.phone.slice(-4)})</label><p>${btn('Verify','vdone')}</p>`)};
+ACT.vdone=()=>{if($$('.vc').some(x=>!x.checked))return toast('All items must be checked');S.verified[S.sel]=true;addAudit('Rina','Identity verified & profile opened',S.sel);$('#ov').classList.remove('on');toast('Identity verified');render()};
+ACT.escal=()=>{const c=C(S.sel);c.prio='High';S.esc.unshift({at:nowT(),c:c.id,l:'Agent → Supervisor'});toast('Case escalated to Supervisor');render()};
+ACT.resolve=()=>{const c=C(S.sel);c.status='Resolved';c.sla=0;toast('Resolved → WhatsApp survey sent if service consent is active');if(c.pid&&P(c.pid).svc)S.d.surveys.unshift({c:c.name,poli:'CS Service',s:9,v:'(Awaiting response – simulation)',pend:true});render()};
+ACT.mkbk=()=>go('booking');
+ACT.resch=()=>{const c=C(S.sel);S.resch={cid:c.id,old:'D1|4|3'};render()};
+ACT.inbk=k=>{const c=C(S.sel);bookConfirm(k,()=>{c.msgs.push(['a','Your appointment has been moved to Thursday '+SLOTS[+k.split('|')[2]]+'. Confirmation sent via WhatsApp.']);c.status='Resolved';S.resch=null;render()})};
+ACT.mkcomp=()=>{const c=C(S.sel);newComp({who:c.name,ch:c.ch,cat:'Communication',unit:'Outpatient Clinic',sev:'Moderate',note:c.msgs[0][1]});toast('Complaint created from '+c.id)};
+ACT.botpick=x=>{const c=C(S.sel);c.msgs.push(['c',x]);if(x==='Talk to an Agent'){c.bot=false;c.msgs.push(['b','Sure, connecting you to an agent. (Round Robin running)']);const r=rrPick(c);c.agent=r.agent;toast('Routed to '+r.agent+' ('+r.rule+')')}else{c.msgs.push(['b',{'Doctor Schedule':'The practice schedule is available in the patient app (updated every Monday).','Make Appointment':'Please choose a clinic and date; we will connect you to an agent.','MCU':'MCU preparation: fast for 8 to 10 hours. For corporate bookings, please contact an agent.','Guarantor':'Guarantee verification takes 1x24 business hours.'}[x]]);S.defl++;S.botTotal++;toast('Answered by bot: counted as deflected')}render()};
+function newCase(o){const id='C-'+(++CNT.case);const c=Object.assign({id,pid:null,time:nowT(),tag:'New Patient',status:'Open',prio:'Normal',sla:180,agent:'-',msgs:[]},o);const r=rrPick(c);if(c.agent==='-')c.agent=r.agent;S.d.cases.unshift(c);S.newId=id;S.rrLog.unshift(`${tnow()} · ${id} (${c.type}) → ${c.agent} · rule: ${r.rule}`);return c}
+ACT.simin=()=>{const sc=S.d.scenarios[Math.floor(Math.random()*6)];const pt=S.d.patients.find(p=>p.name===sc.name);const c=newCase({name:sc.name,pid:pt?pt.id:null,ch:sc.ch,type:sc.type,tag:sc.tag||'New Patient',msgs:[['c',sc.text]],bot:!!sc.bot});S.sel=c.id;if(sc.bot){c.msgs.push(['b','Automatic answer: this information is in the Knowledge Base. (deflected)']);S.defl++;S.botTotal++}toast('New message from '+sc.name+' → '+c.agent);if(S.menu!=='inbox')S.menu='inbox';render()};
+ACT.simrf=()=>{const c=newCase({name:'Patient (Anonymous)',ch:'WhatsApp',type:'Red Flag',tag:'Red Flag',prio:'Critical',sla:60,agent:'Clinical staff',msgs:[['c','Help, my father is short of breath and has chest pain!'],['b','⚠ For health complaints, please consult a doctor. If this is an emergency, go to the ER immediately or call 119. Our clinical staff have been notified.']]});c.agent='Clinical staff';S.sel=c.id;S.rrLog.unshift(`${tnow()} · ${c.id} RED FLAG → Clinical staff (outside rotation)`);addAudit('System','Red Flag detected',c.id);toast('🚨 RED FLAG: clinical staff notified');S.menu='inbox';render()};
+/* ===================== ROUND ROBIN ===================== */
+const SKILL={Booking:'Booking',MCU:'Corporate MCU',Guarantor:'Guarantor/Insurance',Billing:'Billing',Complaint:'Complaint',Documents:'Booking',Compliment:'Booking'};
+function rrPick(c){const A=S.d.agents;if(c.type==='Red Flag')return {agent:'Clinical staff',rule:'Red Flag direct'};
+ if(S.rr.sticky&&c.pid&&S.last[c.pid]&&A.find(a=>a.n===S.last[c.pid]&&a.st==='Online'))return {agent:S.last[c.pid],rule:'Sticky agent'};
+ if(S.rr.corp&&(c.type==='MCU'||c.tag==='Corporate'))return {agent:'Dewi',rule:'Corporate routing'};
+ let pool=A.filter(a=>a.st==='Online'&&a.load<a.cap),rule='Round Robin';
+ if(S.rr.mode==='Skill-based'){const sk=pool.filter(a=>a.skill.includes(SKILL[c.type]));if(sk.length){pool=sk;rule='Skill-based ('+SKILL[c.type]+')'}}
+ if(S.rr.mode==='Load-based'){pool=pool.slice().sort((a,b)=>a.load-b.load);rule='Load-based';}
+ if(!pool.length)return {agent:'Queue',rule:'No agent online'};
+ const a=S.rr.mode==='Load-based'?pool[0]:pool[S.rr.ptr++%pool.length];a.load++;if(c.pid)S.last[c.pid]=a.n;return {agent:a.n,rule}}
+R.rr=function(){
+ return `<div class="row"><div>${btn('Add 5 Cases at Once','rr5')}</div><div class="note">Red Flag cases are excluded from rotation.</div></div>
+ <div class="pad"><b>Routing rules</b><div class="row" style="margin-top:8px"><div><label>Main mode</label>${sel('rrm',['Pure Round Robin','Load-based','Skill-based'],S.rr.mode,'rrm')}</div>
+ ${[['corp','Corporate routing'],['sticky','Sticky agent (24 hours)'],['reassign','Auto-reassign if no response in 5 minutes']].map(t=>`<div><label>${t[1]}</label><label class="tg"><input type="checkbox" data-ch="rrt" data-k="${t[0]}"${S.rr[t[0]]?' checked':''}><span></span></label></div>`).join('')}</div></div>
+ <div style="margin-bottom:12px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px">${S.d.agents.map((a,i)=>`<div class="card" id="ag${i}" style="padding:10px;text-align:center"><div class="av" style="margin:0 auto 4px">${a.n[0]}</div><b>${a.n}</b><br>${bd(a.st,a.st==='Online'?'gr':a.st==='Busy'?'yl':'gy')}<br><small>Cases ${a.load}/${a.cap}</small><div class="bar"><i style="width:${a.load/a.cap*100}%"></i></div><small>${a.skill.join(', ')}<br>AHT ${mmss(a.aht)} · CSAT ${a.csat}</small></div>`).join('')}</div>
+ <h4>Unassigned queue</h4><div class="tw"><table><tr><th>Case</th><th>Type</th><th>Skill tag</th></tr>${S.d.cases.filter(c=>c.agent==='-'||c.agent==='Queue').map(c=>`<tr><td>${c.id}</td><td>${c.type}</td><td>${bd(SKILL[c.type]||'-','tl')}</td></tr>`).join('')||'<tr><td colspan="3" class="note">Queue is empty.</td></tr>'}</table></div>
+ <h4>Assignment log</h4><div class="log" id="rrlog">${S.rrLog.join('<br>')||'No assignments yet.'}</div>`};
+CHG.rrm=t=>{S.rr.mode=t.value;toast('Mode: '+t.value)};CHG.rrt=t=>{S.rr[t.dataset.k]=t.checked;toast(t.checked?'Rule enabled':'Rule disabled')};
+ACT.rr5=()=>{const sc=S.d.scenarios;let i=0;const t=setInterval(()=>{const s=sc[i%6];const c=newCase({name:s.name+' '+(i+1),ch:s.ch,type:s.type,tag:s.tag||'New Patient',msgs:[['c',s.text]]});const idx=S.d.agents.findIndex(a=>a.n===c.agent);if(S.menu==='rr'){render();const el=$('#ag'+idx);if(el){el.style.outline='3px solid var(--teal)';el.insertAdjacentHTML('afterbegin','<div style="color:var(--teal);font-weight:700">➜ new case</div>')}}if(++i>=5){clearInterval(t);toast('5 cases assigned')}},800);TM.push(t)};
+/* ===================== 2. CASES ===================== */
+R.cases=function(){const f=S.cf,c=S.d.cases,rows=c.filter(x=>(f.type==='All'||x.type===f.type)&&(f.ch==='All'||x.ch===f.ch)&&(f.status==='All'||x.status===f.status)&&(f.prio==='All'||x.prio===f.prio)&&(f.agent==='All'||x.agent===f.agent));
+ const fl=(k,l,o)=>`<div><label>${l}</label>${sel('cf-'+k,['All',...o],f[k],'cf')}</div>`;
+ const ag=[...new Set(c.map(x=>x.agent))];
+ return `<div class="row">${vt(S.view.cases,'cvtable','cvkan','☰ Table','⬛ Kanban')}${fl('type','Type',Object.keys(TYPEC))}${fl('ch','Channel',[...new Set(c.map(x=>x.ch))])}${fl('status','Status',['Open','Pending','On Hold','Resolved'])}${fl('prio','Priority',['Low','Normal','High','Critical'])}${fl('agent','Agent',ag)}<span class="sp"></span>${btn('+ New Case','ncase')}</div>`+
+ (S.view.cases==='table'?tbl('cs',[{k:'id',l:'Case'},{k:'name',l:'Name'},{k:'ch',l:'Channel',f:r=>chd(r.ch)+' '+r.ch},{k:'type',l:'Type',f:r=>bd(r.type,TYPEC[r.type])},{k:'status',l:'Status'},{k:'prio',l:'Priority'},{k:'sla',l:'SLA',f:r=>slaTxt(r)},{k:'agent',l:'Agent'},{k:'_',l:'',f:r=>btn('Details','cdet',r.id,'','sm sec')}],rows):
+ '<p class="note">Drag cards between columns to change status.</p>'+kban('cs',['Open','Pending','On Hold','Resolved'],rows,'status',i=>`<b>${i.id} · ${i.name}</b><br>${bd(i.type,TYPEC[i.type])} <small>${i.agent}</small>`))};
+ACT.cvtable=()=>{S.view.cases='table';render()};ACT.cvkan=()=>{S.view.cases='kanban';render()};
+CHG.cf=t=>{S.cf[t.id.slice(3)]=t.value;render()};
+ACT.cdet=id=>{const c=C(id);addAudit(pm().av==='SV'?'Supervisor':S.persona,'Opened case',id);modal(`<h3>${c.id} · ${c.name}</h3><p>${bd(c.type,TYPEC[c.type])} ${bd(c.status,'bl')} SLA ${slaTxt(c)} · Agent ${c.agent}</p><h4>Cross-channel timeline</h4>${c.msgs.map(m=>`<p style="margin:4px 0">${chd(c.ch)} <small>${c.time}</small> ${m[0]==='c'?'Customer':m[0]==='a'?'Agent':m[0]==='b'?'Bot':'Note'}: ${m[1]}</p>`).join('')}<p class="note">Related cases: ${S.d.cases.filter(x=>x.pid&&x.pid===c.pid&&x.id!==c.id).map(x=>x.id).join(', ')||'-'} · Audit: opened by ${S.persona} (${tnow()})</p>`)};
+ACT.ncase=()=>modal(`<h3>New Case</h3><div class="form"><div><label>Name</label><input type="text" id="nc-n"></div><div><label>Channel</label>${sel('nc-c',Object.keys(CHC).slice(0,7),'WhatsApp')}</div><div><label>Type</label>${sel('nc-t',Object.keys(TYPEC).filter(x=>x!=='Red Flag'),'Booking')}</div><div><label>Priority</label>${sel('nc-p',['Low','Normal','High'],'Normal')}</div><div class="full"><label>Summary</label><textarea id="nc-m"></textarea></div></div><p>${btn('Save Case','ncsave')}</p>`);
+ACT.ncsave=()=>{const n=$('#nc-n').value.trim();if(!n)return toast('Enter a name');const c=newCase({name:n,ch:$('#nc-c').value,type:$('#nc-t').value,prio:$('#nc-p').value,msgs:[['c',$('#nc-m').value||'(no summary)']]});$('#ov').classList.remove('on');toast(c.id+' created → '+c.agent);render()};
+/* ===================== 3. PATIENT 360 ===================== */
+R.p360=function(){const p=P(S.p360||'P1');const sv=pm().av==='SV';const cs=S.d.cases.filter(c=>c.pid===p.id),cp=S.d.comps.filter(k=>k.who===p.name);
+ return `<div class="lock">Clinical information is available in the EMR and is not shown in the CRM.</div><div class="row"><div><label>Patient (synthetic)</label>${sel('p360s',S.d.patients.map(x=>x.id+' · '+x.name),p.id+' · '+p.name,'p360')}</div>${sv?(showP(p)?btn('Re-mask','relock',p.id,'','sm gh'):btn('Unmask','unm',p.id,'','sm')):'<button class="btn sm" disabled title="Supervisor only">Unmask (Supervisor)</button>'}</div>
+ <div class="grid2"><div class="pad"><h4>${showP(p)?p.name:p.name.split(' ')[0]+' ***'} <span class="syn">Synthetic data</span></h4><p>MRN: ${showP(p)?p.rm:p.rm.slice(0,4)+'•••'+p.rm.slice(-2)}<br>Date of birth: ${showP(p)?p.dob:maskDob(p.dob)}<br>Phone: ${showP(p)?p.phone:maskPhone(p.phone)}<br>Guarantor: ${p.ins}<br>Language: ${p.lang}</p><p>Consent: service ${p.svc?bd('✓','gr'):bd('✗','rd')} promotional ${p.promo?bd('✓','gr'):bd('✗','gy')}</p><p>Active booking: ${p.id==='P1'?'Wed 23 Dec · Dr. Anita · BK-2201':'-'}<br>Survey score: ${p.score}/10</p></div>
+ <div class="pad"><h4>Interactions &amp; complaints</h4>${cs.map(c=>`<p style="margin:3px 0">${chd(c.ch)} ${c.id} ${bd(c.type,TYPEC[c.type])} ${c.status}</p>`).join('')||'<p class="note">No interactions yet.</p>'}${cp.map(k=>`<p style="margin:3px 0">${bd('Complaint','rd')} ${k.id} ${k.cat} – ${k.stage}</p>`).join('')}</div></div>
+ <h4>Visit history (no diagnosis)</h4>${tbl('vis',[{k:0,l:'Date'},{k:1,l:'Clinic'},{k:2,l:'Doctor'},{k:3,l:'Status'}],p.visits)}`};
+CHG.p360=t=>{S.p360=t.value.split(' · ')[0];addAudit(S.persona,'Opened patient profile',S.p360);render()};
+ACT.unm=id=>modal(`<h3>Unmask Data</h3><p class="note">A reason is required and will be recorded in the Audit Log.</p><textarea id="why" placeholder="Reason for unmasking…"></textarea><p>${btn('Unmask &amp; Log','unmok',id)}</p>`);
+ACT.unmok=id=>{const w=$('#why').value.trim();if(w.length<5)return toast('A reason is required');S.unm[id]=true;addAudit('Supervisor','Unmasked data',id,w);$('#ov').classList.remove('on');toast('Data unmasked & logged in the Audit Log');render()};
+ACT.relock=id=>{delete S.unm[id];render()};
+/* ===================== 4. BOOKING HUB ===================== */
+const LGD='<div class="lg"><span><i style="background:var(--gr)"></i>Available</span><span><i style="background:var(--rd)"></i>Booked</span><span><i style="background:var(--yl)"></i>Hold</span><span><i style="background:var(--gy)"></i>Leave/closed/maintenance</span><span><i style="background:var(--bl)"></i>Held by another agent</span><span><i style="background:repeating-linear-gradient(45deg,var(--pu),var(--pu) 4px,#fff 4px,#fff 7px)"></i>JKN quota (read-only)</span></div>';
+R.booking=function(){const d=S.d,sk=S.selSlot,sl=sk?S.slots[sk]:null;
+ let h=`<div class="row">${['HIS','Doctor Schedule','Hospital Queue System (JKN read-only)','Patient App'].map(x=>`<span class="pill">${x} Connected ✓</span>`).join('')}<span class="note">Last sync: <b id="sync">3</b> seconds ago</span></div>
+ <div class="row"><div class="vt">${[['poli','Outpatient Clinics'],['mcu','MCU']].map(t=>`<button class="${S.bt===t[0]?'on':''}" data-act="btab" data-a="${t[0]}">${t[1]}</button>`).join('')}</div>${S.bt==='poli'?`<div><label>Day</label>${sel('bday',DAYS.map((x,i)=>i+' · '+x.l),S.bd+' · '+DAYS[S.bd].l,'bday')}</div>`:`<div><label>Day (Mon–Sat)</label>${sel('mday',MDAYS,MDAYS[S.mday===undefined?5:S.mday],'mday')}</div>`}</div>`+LGD;
+ if(S.bt==='poli'){h+='<div class="mxw"><table><tr><th>Doctor</th>'+SLOTS.map(s=>`<th style="cursor:default">${s}</th>`).join('')+'</tr>'+d.doctors.map(dc=>`<tr><td class="u"><b>${dc.n}</b><br><small>${dc.poli}</small></td>`+SLOTS.map((s,i)=>{const k=`${dc.id}|${S.bd}|${i}`,c=S.slots[k];const tip=c.st==='r'?`Source: ${c.src} · ${c.no}`:c.st==='y'?`Held by ${c.agent} until ${c.until}`:c.st==='b'?c.agent+' until '+c.until:c.st==='j'?'JKN queue quota (read-only)':c.st==='x'?'Doctor on leave/closed':'Available';return `<td><span class="c ${c.st}${sk===k?' sel':''}" title="${tip}" data-act="slot" data-a="${k}">${c.st==='r'?'●':c.st==='y'?'⏳':''}</span></td>`}).join('')+'</tr>').join('')+'</table></div>';
+  h+=`<div class="pad"><b>Selected slot:</b> ${sk?`${d.doctors.find(x=>x.id===sk.split('|')[0]).n} · ${DAYS[+sk.split('|')[1]].l} ${SLOTS[+sk.split('|')[2]]} ${bd(({g:'Available',r:'Booked',y:'Hold',x:'Closed',b:'Other agent',j:'JKN'})[sl.st],'tl')}`:'<span class="note">Click a green slot.</span>'}
+  ${S.hold?`<br>Hold expires in <b id="holdT">${mmss((S.hold.until-Date.now())/1000)}</b>`:''}
+  <div class="row" style="margin-top:8px">${btn('Hold (10 minutes)','hold','','','sm sec')}${btn('Confirm','confirm','','','sm')}${sl&&sl.st==='r'?btn('Cancel Booking','cancelb','','','sm rd'):''}${btn('Simulate another agent picking the same slot','conflict','','','sm gh')}${btn('Doctor on sudden leave (Dr. Anita)','leave','','','sm rd')}${S.resch?`<span class="bd or">Reschedule mode: ${S.resch.cid}</span>`:''}</div>
+  ${S.offer?`<div class="warn">The old slot (${S.offer}) is green again. ${btn('Offer to Waiting List','offer','','','sm')}</div>`:''}</div>`;
+  if(S.affected)h+=`<div class="pad"><h4>Need to Contact (${S.affected.length})</h4>${S.affected.map(a=>`<p style="margin:3px 0">${a.n} – slot ${a.t} · replacement: Friday ${a.t}</p>`).join('')}<p>${btn('Send Bulk Notification (WhatsApp)','massa')}</p></div>`;
+  h+=`<div class="grid2"><div class="pad"><h4>Dr. Anita waiting list</h4>${(S.wait.D1||[]).map((n,i)=>`<p style="margin:3px 0">${i+1}. ${n} <span class="note">(by registration time)</span></p>`).join('')||'<span class="note">Empty.</span>'}</div><div class="pad"><h4>Booking audit trail</h4><div class="log">${S.bkAudit.join('<br>')||'No activity yet.'}</div></div></div>`}
+ else{const dy=S.mday===undefined?5:S.mday;h+='<div class="mxw"><table><tr><th>Station (cap./slot)</th>'+[...Array(9)].map((_,i)=>`<th style="cursor:default">${('0'+(7+i)).slice(-2)}:00</th>`).join('')+'</tr>'+d.stations.map((st,si)=>`<tr><td class="u"><b>${st[0]}</b> <small>(${st[1]})</small></td>`+[...Array(9)].map((_,h2)=>{const u=S.mcuCap[`${si}|${dy}|${h2}`],cl=h2===4?'x':u>=st[1]?'r':u>=st[1]*.7?'y':'g';return `<td><span class="c ${cl}" style="cursor:default" title="Used ${u}/${st[1]}${h2===4?' · break':''}">${h2===4?'—':u+'/'+st[1]}</span></td>`}).join('')+'</tr>').join('')+'</table></div><p class="note">Yellow = nearly full (≥70%), red = full. Treadmill is full on Saturday morning → see MCU Corporate Service.</p>'}
+ return h};
+ACT.btab=t=>{S.bt=t;render()};CHG.bday=t=>{S.bd=+t.value.split(' · ')[0];S.selSlot=null;render()};CHG.mday=t=>{S.mday=MDAYS.indexOf(t.value);render()};
+const bka=t=>S.bkAudit.unshift(tnow()+' · '+t);
+ACT.slot=k=>{const c=S.slots[k];if(c.st==='j')return toast('JKN quota is read-only: managed by the Hospital Queue System.');if(c.st==='b')return toast('This slot is held by '+c.agent+' until '+c.until+'.');if(c.st==='x')return toast('Slot closed (leave/maintenance).');if(c.st==='y'&&!(S.hold&&S.hold.k===k))return;S.selSlot=k;render()};
+ACT.hold=()=>{const k=S.selSlot;if(!k||S.slots[k].st!=='g')return toast('Select a green slot first');if(S.hold)releaseHold();S.slots[k]={st:'y',agent:'You (Rina)',until:nowT(600)};S.hold={k,until:Date.now()+600000};bka('HOLD '+k);toast('Slot held for 10 minutes');render()};
+function releaseHold(){if(S.hold){S.slots[S.hold.k]={st:'g'};bka('AUTO-RELEASE '+S.hold.k);S.hold=null}}
+function bookConfirm(k,cb){const steps=['HIS: booking recorded','Hospital Queue System: queue number issued','WhatsApp: confirmation sent to patient'];modal(`<h3>Booking Confirmation</h3>${steps.map((x,i)=>`<p id="bs${i}" style="margin:8px 0;color:var(--mu)">⏳ ${x}</p>`).join('')}`);$('#mdl').lastChild.remove();
+ steps.forEach((x,i)=>setTimeout(()=>{const e=$('#bs'+i);if(e){e.innerHTML='✅ '+x;e.style.color='#14683A'}if(i===2)setTimeout(()=>{const no='BK-'+(++CNT.bk);if(S.hold&&S.hold.k===k)S.hold=null;S.slots[k]={st:'r',src:'Call Center',no,pid:'P1'};
+  if(S.resch){const o=S.resch.old;S.slots[o]={st:'g'};S.offer=o;S.resch=null;S.wait.D1=S.wait.D1||[];bka('RESCHEDULE '+o+' → '+k+' ('+no+')');addAudit('Rina','Booking rescheduled',no)}else{bka('CONFIRM '+k+' '+no);addAudit('Rina','Booking confirmed',no)}
+  $('#ov').classList.remove('on');toast('Booking '+no+' confirmed');if(cb)cb();else render()},500)},700*(i+1)))}
+ACT.confirm=()=>{const k=S.selSlot;if(!k)return toast('Select a slot');const c=S.slots[k];if(c.st!=='y'&&c.st!=='g')return toast('This slot cannot be confirmed');if(c.st==='g'){toast('Please Hold the slot first');return}bookConfirm(k)};
+ACT.cancelb=()=>{const k=S.selSlot,c=S.slots[k];if(!c||c.st!=='r')return;S.slots[k]={st:'g'};S.offer=k;bka('CANCEL '+c.no);addAudit('Rina','Booking cancelled',c.no);toast('Booking cancelled; slot is green again');render()};
+ACT.offer=()=>{const n=(S.wait.D1||[]).shift();toast(n?'Slot offered to '+n+' via WhatsApp (first in line)':'Waiting list is empty');bka('OFFER waiting list → '+(n||'-'));S.offer=null;render()};
+ACT.conflict=()=>{let k=S.selSlot&&S.slots[S.selSlot].st==='g'?S.selSlot:Object.keys(S.slots).find(x=>x.startsWith('D1|'+S.bd+'|')&&S.slots[x].st==='g');if(!k)return toast('No green slot available');const until=nowT(420);S.slots[k]={st:'b',agent:'Siska (another agent)',until};if(S.selSlot===k)S.selSlot=null;bka('CONFLICT '+k+' held by Siska');toast('This slot is held by Siska until '+until+'.');render()};
+ACT.leave=()=>{const ks=Object.keys(S.slots).filter(k=>k.startsWith('D1|'+S.bd+'|'));S.affected=ks.filter(k=>S.slots[k].st==='r').map(k=>({n:['Nadia P.','Andi S.','Citra L.','Dewi W.'][(+k.split('|')[2])%4],t:SLOTS[+k.split('|')[2]]}));ks.forEach(k=>{if(S.slots[k].st!=='j')S.slots[k]={st:'x'}});bka('DOCTOR LEAVE D1 on '+DAYS[S.bd].l);addAudit('System','Doctor leave – slots closed','D1');toast('Dr. Anita on leave: '+S.affected.length+' patients need to be contacted');render()};
+ACT.massa=()=>{toast('WhatsApp notification sent to '+S.affected.length+' patients (simulation)');S.affected=null;render()};
+/* ===================== 5. MCU ===================== */
+R.mcu=function(){const a=S.d.corp.find(x=>x.id===S.mcuAcc),P2=S.part;const bc=[1,2,3].map(b=>P2.filter(x=>x.batch===b).length);
+ let h=`<div class="lock">Service for contracted companies (not a price quotation process).</div>${tbl('corp',[{k:'n',l:'Company'},{k:'pkg',l:'Agreed package'},{k:'pic',l:'HR contact'},{k:'emp',l:'Participants'},{k:'_',l:'',f:r=>btn('Select','mcuacc',r.id,'','sm sec')}],S.d.corp)}
+ <div class="pad"><h4>${a.n} – ${a.pkg}</h4><div class="row">${btn('⬆ Import Participants (simulation)','mimp')}<div><label>Location</label>${sel('mloc',['At hospital','On-site (MCU van)'],S.mloc||'At hospital','mloc')}</div>${btn('Send Preparation Instructions (WhatsApp/Email)','minst','','','gh')}${btn('HR Portal (mockup)','mhr','','','sec')}</div>${S.mloc==='On-site (MCU van)'?'<p class="note">On-site team & equipment checked: 1 MCU van available Saturday morning, 2 examination teams ✓.</p>':''}${S.instr?'<p class="ok">Instructions (fast 8–10 hours, bring ID card) sent to '+P2.length+' participants.</p>':''}`;
+ if(S.imported){const tr=S.d.stations[4],free=[0,1,2,3,5].reduce((s,x)=>s+(tr[1]-S.mcuCap[`4|5|${x}`]),0);
+  h+=`<div class="warn"><b>Batch scheduler:</b> HR requested all 120 participants on Saturday morning. Available Treadmill capacity on Saturday morning is only ${free} slots → not enough. Proposal: 3 batches (Sat 07:00, Sat 09:30, Mon 07:00) of 40 participants each. ${S.batchApplied?bd('Applied','gr'):btn('Apply','mbatch','','','sm')}</div>`;
+  h+=`<div class="row">${[1,2,3].map((b,i)=>`<div class="kpi" style="min-width:170px"><small>Batch ${b} · ${['Sat 07:00','Sat 09:30','Mon 07:00'][i]}</small><b>${bc[i]} participants</b><span>Attended ${P2.filter(x=>x.batch===b&&x.att==='Attended').length} · Rescheduled ${P2.filter(x=>x.batch===b&&x.att==='Rescheduled').length}</span></div>`).join('')}</div>`+
+  tbl('part',[{k:'id',l:'#'},{k:'n',l:'Participant (synthetic)'},{k:'batch',l:'Batch'},{k:'att',l:'Attendance',f:r=>bd(r.att,r.att==='Attended'?'gr':r.att==='Rescheduled'?'yl':'gy')},{k:'_',l:'',f:r=>btn('Move session','mmove',r.id,'','sm sec')}],P2.slice(0,10))+'<p class="note">Showing 10 of 120 participants.</p>'}
+ if(S.hrView)h+=`<div class="pad" style="border:2px solid var(--teal)"><h4>HR Portal – ${a.n} (mockup)</h4><div class="lock">HR only sees attendance status and "results ready / not ready", never individual examination results.</div>${tbl('hr',[{k:'n',l:'Participant'},{k:'att',l:'Attendance'},{k:'res',l:'Results'}],P2.slice(0,6))}</div>`;
+ return h+'</div>'};
+ACT.mcuacc=id=>{S.mcuAcc=id;render()};CHG.mloc=t=>{S.mloc=t.value;render()};
+ACT.mimp=()=>{S.imported=true;toast('120 participants imported (simulation)');addAudit(S.persona,'Imported MCU participants','K1');render()};
+ACT.mbatch=()=>{S.part.forEach((p,i)=>{p.batch=i<40?1:i<80?2:3;p.att=i%3===0?'Attended':'Pending';p.res=i%3===0?'Ready':'Not ready'});S.batchApplied=true;toast('3 batches applied');render()};
+ACT.minst=()=>{if(!S.imported)return toast('Import participants first');S.instr=true;toast('Preparation instructions sent in bulk');render()};
+ACT.mhr=()=>{S.hrView=!S.hrView;render()};
+ACT.mmove=id=>{const p=S.part.find(x=>x.id===+id);p.att='Rescheduled';const c=newCase({name:p.n,ch:'WhatsApp',type:'MCU',tag:'Corporate',msgs:[['c','Please move my MCU session.']]});toast('Participant moved session → case '+c.id+' added to Inbox (Corporate MCU)');render()};
+/* ===================== 6. REMINDERS ===================== */
+R.reminder=function(){return `<div class="grid2"><div class="pad"><h4>Automatic reminder rules</h4>${[['h1','D-1 (WhatsApp, 16:00)'],['h3','3 hours before (WhatsApp)']].map(r=>`<p><label class="tg"><input type="checkbox" data-ch="remt" data-k="${r[0]}"${S.rem[r[0]]?' checked':''}><span></span></label> ${r[1]}</p>`).join('')}<p class="note">WhatsApp buttons: Attend / Reschedule / Cancel. Only for patients with service consent.</p></div>
+ <div class="pad"><h4>Not yet confirmed</h4>${S.unconf.map((u,i)=>`<p style="margin:5px 0">${u[0]} · ${u[1]} · ${u[2]} ${btn('Call','tel',i,'','sm sec')}</p>`).join('')||'<span class="note">All confirmed.</span>'}</div></div>
+ <div class="grid2"><div class="card"><h4>No-show rate by clinic (%) <span class="bd or">illustrative</span></h4>${chart('r1','bar',['Obstetrics','Internal Medicine','Pediatrics','Cardiology','Dermatology'],[{label:'%',data:[8,11,6,9,13],backgroundColor:'#1BA39C'}])}</div><div class="card"><h4>No-show by day (%) <span class="bd or">illustrative</span></h4>${chart('r2','line',MDAYS,[{label:'%',data:[12,9,8,10,11,7],borderColor:'#E4572E',tension:.3}])}</div></div>
+ <div class="pad">Slots freed by cancellations this week: <b>14</b> · refilled from waiting list: <b>9</b> <span class="bd or">illustrative</span></div>`};
+CHG.remt=t=>{S.rem[t.dataset.k]=t.checked;toast(t.checked?'Reminder enabled':'Reminder disabled')};
+ACT.tel=i=>{const u=S.unconf.splice(+i,1)[0];newCase({name:u[0],ch:'Phone',type:'Booking',status:'Resolved',sla:0,msgs:[['a','Outbound call: patient confirmed attendance.']]});toast('Call logged as a case');render()};
+/* ===================== 7. KNOWLEDGE BASE ===================== */
+R.kb=function(){const q=S.kbq.toLowerCase(),rows=S.d.kb.filter(a=>(S.kbc==='All'||a.cat===S.kbc)&&(!q||(a.t+a.b).toLowerCase().includes(q)));
+ return `<div class="lock">Contains no medical advice.</div><div class="row"><div><label>Search</label><input type="text" id="kq" value="${S.kbq}" data-ch="kbq" placeholder="Search articles…"></div><div><label>Category</label>${sel('kc',['All',...new Set(S.d.kb.map(a=>a.cat))],S.kbc,'kbc')}</div></div><div class="g3">${rows.map(a=>`<div class="card">${bd(a.cat,'tl')}<h4 style="margin-top:6px">${a.t}</h4><p class="note">${a.b}</p>${btn('Insert into Chat','kbins',a.id,'','sm sec')}</div>`).join('')||'<p class="note">No articles found.</p>'}</div>`};
+CHG.kbq=t=>{S.kbq=t.value;render()};CHG.kbc=t=>{S.kbc=t.value;render()};
+ACT.kbins=id=>{S.draft=S.d.kb.find(a=>a.id===+id).b;S.menu='inbox';toast('Article inserted into the composer');render()};
+/* ===================== 8. COMPLAINTS ===================== */
+const CST=['Received','Verification','Investigation','Follow-up','Reporter Confirmation','Closed'],SLAD={Minor:72,Moderate:48,Severe:24};
+function newComp(o){const id='CP-0'+(++CNT.comp);const k=Object.assign({id,stage:'Received',h:SLAD[o.sev],safety:o.sev==='Severe'},o);k.h=SLAD[k.sev];S.d.comps.unshift(k);return k}
+function revToComp(r,silent){if(r.linked)return;r.linked=true;const k=newComp({who:'Reviewer '+r.src,ch:r.src,cat:'Waiting time',unit:'Outpatient Clinic',sev:r.star===1?'Moderate':'Minor',note:r.t,rid:r.id});if(!silent)toast(r.star+'-star review → complaint '+k.id+' created automatically')}
+const sevc=s=>s==='Severe'?'rd':s==='Moderate'?'yl':'gr';
+R.complaints=function(){const c=S.d.comps;
+ return `<div class="row">${vt(S.view.comp,'cmtable','cmkan','☰ Table','⬛ Kanban')}<span class="sp"></span>${btn('+ New Complaint','ncomp')}</div>`+
+ (S.view.comp==='kanban'?'<p class="note">Drag cards between stages.</p>'+kban('cp',CST,c,'stage',k=>`<b>${k.id} · ${k.who}</b><br>${bd(k.cat,'gy')} ${bd(k.sev,sevc(k.sev))}${k.safety?' '+bd('Patient Safety','rd'):''}<br><small>Unit ${k.unit} · SLA ${k.h} hrs</small>`):
+ tbl('cmp',[{k:'id',l:'ID'},{k:'who',l:'Reporter'},{k:'cat',l:'Category'},{k:'unit',l:'Unit'},{k:'sev',l:'Severity',f:r=>bd(r.sev,sevc(r.sev))},{k:'stage',l:'Stage'},{k:'h',l:'SLA left (hrs)'},{k:'_',l:'',f:r=>btn('Details','compd',r.id,'','sm sec')}],c))+
+ `<div class="pad"><b>SLA (illustrative):</b> minor 3 business days · moderate 2 days · severe 1 day + escalation to the Service Manager. Patient safety complaints are forwarded to the Quality Committee (simulation).</div>
+ <div class="grid2"><div class="card"><h4>Complaints by category</h4>${chart('k1','doughnut',['Waiting time','Staff attitude','Billing','Facilities','Cleanliness'],[{data:[9,5,4,3,2],backgroundColor:['#0E3A5B','#1BA39C','#E4572E','#E4A11B','#8aa0b0']}])}</div><div class="card"><h4>Monthly trend &amp; % within SLA <span class="bd or">illustrative</span></h4>${chart('k2','line',['Jul','Aug','Sep','Oct','Nov','Dec'],[{label:'Complaints',data:[31,28,26,24,22,19],borderColor:'#E4572E'},{label:'% within SLA',data:[72,76,81,85,89,92],borderColor:'#1BA39C'}])}</div></div>`};
+ACT.cmtable=()=>{S.view.comp='table';render()};ACT.cmkan=()=>{S.view.comp='kanban';render()};
+ACT.ncomp=()=>modal(`<h3>New Complaint</h3><div class="form"><div><label>Reporter</label><input type="text" id="kc-w"></div><div><label>Source channel</label>${sel('kc-c',['WhatsApp','Phone','Email','Instagram DM','Google Business'],'WhatsApp')}</div><div><label>Category</label>${sel('kc-k',['Waiting time','Staff attitude','Facilities','Cleanliness','Billing','Communication'],'Waiting time')}</div><div><label>Related unit</label>${sel('kc-u',['Outpatient Clinic','Inpatient','Pharmacy','Cashier','Parking'],'Outpatient Clinic')}</div><div><label>Severity</label>${sel('kc-s',['Minor','Moderate','Severe'],'Minor')}</div><div class="full"><label>Description</label><textarea id="kc-n"></textarea></div></div><p>${btn('Save Complaint','kcsave')}</p>`);
+ACT.kcsave=()=>{const w=$('#kc-w').value.trim();if(!w)return toast('Enter the reporter');const k=newComp({who:w,ch:$('#kc-c').value,cat:$('#kc-k').value,unit:$('#kc-u').value,sev:$('#kc-s').value,note:$('#kc-n').value});$('#ov').classList.remove('on');toast(k.id+' saved'+(k.sev==='Severe'?' · escalated to Service Manager':''));render()};
+ACT.compd=id=>{const k=S.d.comps.find(x=>x.id===id);modal(`<h3>${k.id} · ${k.who}</h3><p>${bd(k.cat,'gy')} ${bd(k.sev,sevc(k.sev))} Unit ${k.unit} · Stage ${bd(k.stage,'bl')}${k.safety?' '+bd('Patient Safety → Quality Committee','rd'):''}</p><p>${k.note}</p><label>Root cause</label><textarea>${k.stage==='Investigation'?'Not enough registration staff during peak hours.':''}</textarea><label>Corrective action</label><textarea>${k.stage==='Investigation'?'Add 1 registration counter on Mondays 07:00–10:00.':''}</textarea>`)};
+/* ===================== 9. REPUTATION ===================== */
+const TPL={Compliment:'Thank you for your kind words. We are glad we could help and will pass this on to the team.','Waiting Time':'Thank you for your feedback. Please contact us through our official channels so we can help.',Staff:'We apologise for the inconvenience. We will follow up with the relevant team.',Facilities:'Thank you for your feedback on our facilities. We will pass it on to the relevant unit.',Billing:'Please contact our Cashier unit through our official channels so we can help.'};
+R.reputation=function(){const rv=S.d.reviews,r=rv.find(x=>x.id===S.rv)||rv[0];const avg=(rv.reduce((s,x)=>s+x.star,0)/rv.length).toFixed(1);
+ return kp([['Average rating',avg+' ★'],['% replied',Math.round(rv.filter(x=>x.st==='Replied').length/rv.length*100)+'%'],['Average response time','3.2 hrs','illustrative','var(--mu)']])+`<div class="row">${btn('Simulate New 2⭐ Review','newrv')}</div>
+ <div class="grid2"><div>${tbl('rv',[{k:'src',l:'Platform'},{k:'loc',l:'Location'},{k:'star',l:'★',f:x=>'★'.repeat(x.star)},{k:'t',l:'Review'},{k:'st',l:'Status',f:x=>bd(x.st,x.st==='Replied'?'gr':'yl')+(x.linked?' '+bd('Complaint Case','rd'):'')},{k:'_',l:'',f:x=>btn('Reply','rvsel',x.id,'','sm sec')}],rv)}</div>
+ <div class="pad"><h4>Reply: ${r.src} · ${'★'.repeat(r.star)}</h4><p class="note">"${r.t}"</p><div class="row">${Object.keys(TPL).map(k=>btn(k,'rvtpl',k,'','sm gh')).join('')}${btn('✨ Generate AI Response','rvai','','','sm')}</div><textarea id="rvd" placeholder="Public reply draft…">${S.rvDraft}</textarea>${S.rvWarn?'<div class="warn">⚠ The draft mentions a diagnosis/procedure or confirms the reviewer is a patient. Suggested wording: <i>"Thank you for your feedback. Please contact us through our official channels so we can help."</i> '+btn('Use suggestion','rvfix','','','sm')+'</div>':''}<div class="row" style="margin-top:8px">${btn('Send Reply','rvsend','','','sm')}${r.star<=2&&!r.linked?btn('Convert to Complaint','rv2c',r.id,'','sm rd'):''}</div></div></div>
+ <div class="grid2"><div class="card"><h4>Rating by location</h4>${chart('v1','bar',['Main Hospital','Tangerang Clinic','App'],[{label:'★',data:[4.4,3.9,4.2],backgroundColor:'#1BA39C'}],{scales:{y:{min:0,max:5}}})}</div><div class="card"><h4>6-month trend <span class="bd or">illustrative</span></h4>${chart('v2','line',['Jul','Aug','Sep','Oct','Nov','Dec'],[{label:'★',data:[4,4.1,4.1,4.2,4.3,4.4],borderColor:'#0E3A5B'}],{scales:{y:{min:3,max:5}}})}<p class="note">Frequent words: <b style="font-size:18px">queue</b> · <span style="font-size:15px">friendly</span> · <b style="font-size:16px">parking</b> · app · fast</p></div></div>`};
+ACT.rvsel=id=>{S.rv=+id;S.rvDraft='';S.rvWarn=false;render()};
+ACT.rvtpl=k=>{S.rvDraft=TPL[k];S.rvWarn=false;render()};
+ACT.rvai=()=>{const r=S.d.reviews.find(x=>x.id===S.rv);S.rvDraft=r.star>=4?TPL.Compliment:'We are sorry about your experience. Thank you for your feedback; please contact us through our official channels so we can help.';S.rvWarn=false;render()};
+ACT.rvfix=()=>{S.rvDraft='Thank you for your feedback. Please contact us through our official channels so we can help.';S.rvWarn=false;render()};
+ACT.rvsend=()=>{const v=$('#rvd').value;S.rvDraft=v;if(/diagnos|surgery|operation|procedure|medication|medicine|as our patient|you were our patient|confirm that you/i.test(v)){S.rvWarn=true;render();return toast('Privacy checker: the draft needs changes')}if(!v.trim())return toast('Draft is empty');S.d.reviews.find(x=>x.id===S.rv).st='Replied';S.rvDraft='';S.rvWarn=false;toast('Public reply sent (passed privacy check)');render()};
+ACT.rv2c=id=>{revToComp(S.d.reviews.find(x=>x.id===+id));render()};
+ACT.newrv=()=>{const r={id:++CNT.rv,src:'Google Business',loc:'Main Hospital',star:2,t:'The wait at the pharmacy was very long.',st:'New',linked:false};S.d.reviews.unshift(r);revToComp(r);S.rv=r.id;render()};
+/* ===================== 10. SURVEY ===================== */
+function npsv(){const s=S.d.surveys.filter(x=>!x.pend),p=s.filter(x=>x.s>=9).length,d=s.filter(x=>x.s<=6).length;return Math.round((p-d)/s.length*100)}
+R.survey=function(){const s=S.d.surveys,done=s.filter(x=>!x.pend);
+ return kp([['NPS',npsv(),'calculated from responses'],['Average CSAT',(done.reduce((a,x)=>a+x.s,0)/done.length/2).toFixed(1)+'/5'],['Responses',done.length+'/'+s.length]])+
+ `<div class="row">${btn('Send Survey (WhatsApp, simulation)','sendsv')}<span class="note">Sent only when service consent is active; triggered after outpatient visits, MCU, or resolved cases.</span></div>`+tbl('sv',[{k:'c',l:'Patient'},{k:'poli',l:'Service'},{k:'s',l:'Score',f:x=>x.pend?bd('awaiting','yl'):bd(x.s,x.s>=9?'gr':x.s>=7?'yl':'rd')},{k:'v',l:'Verbatim'},{k:'_',l:'',f:x=>x.s<=6&&!x.pend?btn('Create Follow-up Case','svf',x.c,'','sm rd'):''}],s)+
+ `<div class="card"><h4>CSAT by clinic</h4>${chart('s1','bar',['Obstetrics','Pediatrics','Cardiology','Dermatology','Internal Medicine'],[{label:'CSAT',data:[4.8,3.9,4.2,4.6,4.3],backgroundColor:'#1BA39C'}],{scales:{y:{min:0,max:5}}})}</div>`};
+ACT.sendsv=()=>{const p=S.d.patients.filter(x=>x.svc);const x=p[Math.floor(Math.random()*p.length)];S.d.surveys.unshift({c:x.name,poli:x.visits[0][1],s:[10,9,8,5][Math.floor(Math.random()*4)],v:'(simulated response)'});toast('Survey sent to '+x.name+'; response received → NPS '+npsv());render()};
+ACT.svf=n=>{const c=newCase({name:n,ch:'WhatsApp',type:'Complaint',prio:'High',msgs:[['c','Follow-up on a low survey score.']]});toast('Follow-up case '+c.id+' created');render()};
+/* ===================== 11. SLA ===================== */
+R.sla=function(){return `<div class="row">${btn('Simulate Breach','breach','','','rd')}</div>${tbl('sla',[{k:0,l:'Channel / type'},{k:1,l:'SLA target (illustrative)'}],S.d.sla)}
+ <div class="grid2"><div class="pad"><h4>Tiered escalation</h4><p>${bd('Agent','bl')} → ${bd('Supervisor (+5 min)','yl')} → ${bd('Manager (+15 min)','rd')}</p><p class="note">Red Flag goes straight to clinical staff.</p></div><div class="pad"><h4>Escalation log</h4><div class="log">${S.esc.map(e=>`${e.at} · ${e.c} · ${e.l}`).join('<br>')||'No escalations yet.'}</div></div></div>`};
+ACT.breach=()=>{const c=S.d.cases.find(x=>x.status==='Open');if(!c)return toast('No open cases');c.sla=0;c.prio='High';S.esc.unshift({at:nowT(),c:c.id,l:'SLA BREACH → Supervisor (Agent '+c.agent+')'},{at:nowT(),c:c.id,l:'No response → Manager'});toast('SLA breach on '+c.id+', escalated');render()};
+/* ===================== 13. WFM ===================== */
+function wfmHtml(){const w=S.wfm;return `<div class="kpis">${[['FRT WhatsApp',w.frt.WhatsApp.toFixed(1)+' min','target 3'],['FRT Web Chat',w.frt['Web Chat'].toFixed(1)+' min','target 2'],['FRT Email',Math.round(w.frt.Email)+' min','target 240'],['ASA Phone',Math.round(w.asa)+' sec','target 30'],['AHT',mmss(w.aht),'talk+hold+ACW'],['Abandoned',w.ab.toFixed(1)+'%','alert >10%'],['Occupancy',Math.round(w.occ)+'%'],['Concurrency',w.conc.toFixed(1)],['Adherence',Math.round(w.adh)+'%'],['SLA',Math.round(w.sla)+'%'],['Backlog',w.backlog],['CSAT',w.csat.toFixed(1)],['Bot deflection',Math.round(S.defl/S.botTotal*100)+'%']].map(k=>`<div class="kpi"><small>${k[0]}</small><b>${k[1]}</b><span style="color:var(--mu)">${k[2]||''}</span></div>`).join('')}</div>`}
+R.wfm=function(){const A=S.d.agents,hm=[];
+ for(let d=0;d<6;d++){let r='<tr><td class="u">'+MDAYS[d]+'</td>';for(let h=7;h<=18;h++){const v=(d===0&&h>=7&&h<=10)?5:(h>=8&&h<=11?3:(h*d+3)%3+1);r+=`<td><span class="c" style="background:rgba(228,87,46,${v/6});cursor:default;width:34px" title="Volume ${v*20}">${v*20}</span></td>`}hm.push(r+'</tr>')}
+ return `<div id="wk">${wfmHtml()}</div><div class="row">${btn('Staffing Recommendation','staff')}${btn('Simulate Alert','walert','','','gh')}</div><div id="stf"></div>
+ <div class="grid2"><div class="card"><h4>FRT &amp; AHT trend by hour</h4>${chart('w1','line',['07','08','09','10','11','12','13','14'],[{label:'FRT (min)',data:[2.1,3.4,3.9,3.1,2.4,2.2,2.0,2.3],borderColor:'#1BA39C'},{label:'AHT (min)',data:[4.9,5.4,5.8,5.3,5.1,4.8,4.7,5],borderColor:'#0E3A5B'}])}</div><div class="card"><h4>AUX by reason code (minutes)</h4>${chart('w2','doughnut',Object.keys(S.aux),[{data:Object.values(S.aux),backgroundColor:['#1BA39C','#0E3A5B','#E4A11B','#6C5CE7','#8aa0b0','#E4572E']}])}</div></div>
+ <div class="card"><h4>Volume by channel</h4>${chart('w3','bar',['WhatsApp','Phone','Web Chat','App','Email','IG/FB'],[{label:'Messages today',data:[212,148,96,74,52,38],backgroundColor:'#1BA39C'}])}</div>
+ <h4 style="margin-top:12px">Volume heatmap hour × day <span class="bd or">illustrative</span></h4><div class="mxw"><table><tr><th></th>${[...Array(12)].map((_,i)=>`<th style="cursor:default">${7+i}</th>`).join('')}</tr>${hm.join('')}</table></div>
+ <h4>Shifts (24-hour call center)</h4><div class="tw"><table><tr><th>Shift</th><th>Hours</th><th>Agents</th><th>Forecast volume</th></tr><tr><td>Morning</td><td>07–15</td><td>Rina, Dewi, Anto</td><td>${bd('High','rd')}</td></tr><tr><td>Afternoon</td><td>15–23</td><td>Siska, Joko</td><td>${bd('Medium','yl')}</td></tr><tr><td>Night</td><td>23–07</td><td>Night staff (2)</td><td>${bd('Low','gr')}</td></tr></table></div>
+ <h4>Agents (click for details)</h4>${tbl('wa',[{k:'n',l:'Agent'},{k:'st',l:'Status',f:a=>bd(a.st,a.st==='Online'?'gr':a.st==='Busy'?'yl':'gy')},{k:'load',l:'Cases'},{k:'aht',l:'AHT',f:a=>mmss(a.aht)},{k:'csat',l:'CSAT'},{k:'_',l:'',f:a=>btn('Details','agd',a.n,'','sm sec')}],A)}`};
+ACT.staff=()=>{$('#stf').innerHTML='<div class="warn"><b>Recommendation:</b> Add 2 WhatsApp agents on Mondays 07:00–10:00; move Joko from the afternoon shift to the morning shift. <span class="bd or">illustrative</span></div>';toast('Staffing recommendation generated')};
+ACT.walert=()=>{S.wfm.frt.WhatsApp=4.6;S.wfm.ab=11.2;S.aux.Break+=15;toast('⚠ Alert: WhatsApp FRT breach, abandoned rate >10%, AUX >30 minutes (Anto)');S.esc.unshift({at:nowT(),c:'-',l:'WFM alert: FRT breach'});$('#wk').innerHTML=wfmHtml()};
+ACT.agd=n=>{const a=S.d.agents.find(x=>x.n===n);modal(`<h3>${a.n} – today</h3><p>${bd(a.st,'gr')} Cases ${a.load}/${a.cap} · AHT ${mmss(a.aht)} · CSAT ${a.csat}</p><p>AUX: Break 18 min · Prayer 12 min · Briefing 10 min</p><p>Cases: ${S.d.cases.filter(c=>c.agent===n).map(c=>c.id).join(', ')||'-'}</p>`)};
+/* ===================== 14. REPORT ENGINE ===================== */
+const AGG={count:'Count',sum:'Sum',avg:'Average',min:'Min',max:'Max'};
+const VIS={bar:'Bar chart',hbar:'Horizontal bar',line:'Line chart',doughnut:'Doughnut',table:'Summary table',kpi:'KPI number'};
+const PAL=['#1BA39C','#0E3A5B','#E4572E','#E4A11B','#6C5CE7','#8aa0b0','#25D366','#D6249F','#4285F4','#34A853'];
+const SLBL={g:'Available',r:'Booked',y:'Hold',x:'Closed',b:'Held by other agent',j:'JKN quota'};
+const RSRC={
+ cases:{l:'Cases',rows:()=>S.d.cases,f:[{k:'id',l:'Case ID'},{k:'name',l:'Name'},{k:'ch',l:'Channel',c:1},{k:'type',l:'Type',c:1},{k:'status',l:'Status',c:1},{k:'prio',l:'Priority',c:1},{k:'agent',l:'Agent',c:1},{k:'tag',l:'Tag',c:1},{k:'sla',l:'SLA left (sec)',n:1}]},
+ comps:{l:'Complaints',rows:()=>S.d.comps,f:[{k:'id',l:'ID'},{k:'who',l:'Reporter'},{k:'ch',l:'Channel',c:1},{k:'cat',l:'Category',c:1},{k:'unit',l:'Unit',c:1},{k:'sev',l:'Severity',c:1},{k:'stage',l:'Stage',c:1},{k:'h',l:'SLA left (hrs)',n:1}]},
+ reviews:{l:'Reviews',rows:()=>S.d.reviews,f:[{k:'src',l:'Platform',c:1},{k:'loc',l:'Location',c:1},{k:'st',l:'Status',c:1},{k:'t',l:'Review'},{k:'star',l:'Stars',n:1}]},
+ surveys:{l:'Surveys',rows:()=>S.d.surveys.filter(x=>!x.pend).map(x=>Object.assign({},x,{band:x.s>=9?'Promoter':x.s>=7?'Passive':'Detractor'})),f:[{k:'c',l:'Patient'},{k:'poli',l:'Service',c:1},{k:'band',l:'NPS group',c:1},{k:'v',l:'Verbatim'},{k:'s',l:'Score',n:1}]},
+ agents:{l:'Agents',rows:()=>S.d.agents.map(a=>Object.assign({},a,{skills:a.skill.join(', ')})),f:[{k:'n',l:'Agent',c:1},{k:'st',l:'Status',c:1},{k:'skills',l:'Skills'},{k:'load',l:'Open cases',n:1},{k:'cap',l:'Capacity',n:1},{k:'aht',l:'AHT (sec)',n:1},{k:'csat',l:'CSAT',n:1}]},
+ bookings:{l:'Booking slots',rows:()=>Object.entries(S.slots).map(([k,v])=>{const p=k.split('|'),dc=S.d.doctors.find(x=>x.id===p[0]);return {doc:dc.n,poli:dc.poli,day:DAYS[+p[1]].l,time:SLOTS[+p[2]],st:SLBL[v.st],src:v.src||'-',booked:v.st==='r'?1:0}}),f:[{k:'doc',l:'Doctor',c:1},{k:'poli',l:'Clinic',c:1},{k:'day',l:'Day',c:1},{k:'time',l:'Time',c:1},{k:'st',l:'Slot status',c:1},{k:'src',l:'Booking source',c:1},{k:'booked',l:'Booked (1/0)',n:1}]}
+};
+const fLab=(src,k)=>(RSRC[src].f.find(x=>x.k===k)||{l:k}).l;
+const mLabel=g=>g.agg==='count'?'Number of records':AGG[g.agg]+' of '+fLab(g.src,g.mf);
+function rbDefault(src){const f=RSRC[src].f;return {name:'',src,cols:f.slice(0,5).map(x=>x.k),flt:{},group:(f.find(x=>x.c)||{}).k||'',agg:'count',mf:(f.find(x=>x.n)||{}).k||'',vis:'bar',sort:'desc',top:0}}
+function fromTpl(i){return Object.assign(rbDefault(S.d.reportTemplates[i].src),clone(S.d.reportTemplates[i]))}
+function dashDef(){S.kpiSel=clone(S.d.dashDefault.kpis);S.widgets=S.d.dashDefault.widgets.map(i=>Object.assign(fromTpl(i),{wid:++CNT.wg,size:'half'}))}
+function runReport(g){let rows=RSRC[g.src].rows().filter(r=>Object.entries(g.flt||{}).every(([k,v])=>v==='All'||String(r[k])===v));
+ const groups={};rows.forEach(r=>{const key=g.group?String(r[g.group]):'All';(groups[key]=groups[key]||[]).push(r)});
+ const val=a=>{if(g.agg==='count')return a.length;const v=a.map(r=>+r[g.mf]||0);if(!v.length)return 0;const s=v.reduce((x,y)=>x+y,0);return g.agg==='sum'?s:g.agg==='avg'?Math.round(s/v.length*100)/100:g.agg==='min'?Math.min(...v):Math.max(...v)};
+ let out=Object.entries(groups).map(([k,a])=>[k,val(a)]);
+ out.sort(g.sort==='asc'?(a,b)=>a[1]-b[1]:g.sort==='label'?(a,b)=>a[0].localeCompare(b[0]):(a,b)=>b[1]-a[1]);
+ if(+g.top>0)out=out.slice(0,+g.top);
+ return {rows,out,total:rows.length?val(rows):0}}
+function repVis(id,g,res){if(!res.rows.length)return '<p class="note">No data matches the filters.</p>';
+ if(g.vis==='kpi')return `<div class="bign">${res.total}</div><p class="note" style="text-align:center">${mLabel(g)} · ${res.rows.length} records</p>`;
+ if(g.vis==='table')return '<div class="tw"><table><tr><th>'+(g.group?fLab(g.src,g.group):'Group')+'</th><th>'+mLabel(g)+'</th></tr>'+res.out.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')+'</table></div>';
+ const t=g.vis==='hbar'?'bar':g.vis;
+ return chart(id,t,res.out.map(x=>x[0]),[{label:mLabel(g),data:res.out.map(x=>x[1]),backgroundColor:t==='doughnut'?PAL:t==='line'?'rgba(27,163,156,.15)':'#1BA39C',borderColor:t==='line'?'#1BA39C':undefined,fill:t==='line',tension:.3}],g.vis==='hbar'?{indexAxis:'y'}:{})}
+/* ===================== 14a. SERVICE DASHBOARD (customisable) ===================== */
+const KPIS={open:['Open cases',()=>S.d.cases.filter(x=>x.status==='Open').length],today:['Cases today',()=>S.d.cases.length+14],frt:['FRT WhatsApp',()=>S.wfm.frt.WhatsApp.toFixed(1)+' min'],sla:['SLA compliance',()=>Math.round(S.wfm.sla)+'%'],comp:['Open complaints',()=>S.d.comps.filter(k=>k.stage!=='Closed').length],rating:['Review rating',()=>(S.d.reviews.reduce((s,x)=>s+x.star,0)/S.d.reviews.length).toFixed(1)+' ★'],nps:['NPS',()=>npsv()],noshow:['No-show rate',()=>'9.4%',1],aht:['AHT',()=>mmss(S.wfm.aht)],ab:['Abandoned',()=>S.wfm.ab.toFixed(1)+'%'],csat:['CSAT',()=>S.wfm.csat.toFixed(1)],defl:['Bot deflection',()=>Math.round(S.defl/S.botTotal*100)+'%']};
+R.dash=function(){const kk=S.kpiSel.filter(k=>KPIS[k]);
+ let h=`<div class="row"><span class="note">Your dashboard: choose the KPI cards and pin any report as a widget.</span><span class="sp"></span>${btn('⚙ Customize KPIs','kpicfg','','','sm gh')}${btn('+ Add Widget (Report Builder)','addwg','','','sm')}${btn('↺ Default layout','dashdef','','','sm sec')}</div>`;
+ if(S.kpiOpen)h+=`<div class="pad"><b>KPI cards shown</b><div class="chk" style="margin-top:6px">${Object.entries(KPIS).map(([k,v])=>`<label><input type="checkbox" data-ch="kpit" data-k="${k}"${S.kpiSel.includes(k)?' checked':''}> ${v[0]}</label>`).join('')}</div></div>`;
+ h+=kk.length?kp(kk.map(k=>[KPIS[k][0],KPIS[k][1](),KPIS[k][2]?'illustrative':'',KPIS[k][2]?'var(--mu)':''])):'<p class="note">No KPI cards selected.</p>';
+ h+='<div class="wgrid">'+(S.widgets.map((w,i)=>{const res=runReport(w),nf=Object.values(w.flt||{}).filter(v=>v!=='All').length;return `<div class="card wg${w.size==='full'?' full':''}"><div class="wgh"><h4 style="margin:0">${w.name}</h4><span>${btn('←','wgmv',i,-1,'sm gh')}${btn('→','wgmv',i,1,'sm gh')}${btn(w.size==='full'?'⇲ Half':'⇱ Full','wgsz',i,'','sm gh')}${btn('✎ Edit','wged',i,'','sm gh')}${btn('✕','wgdel',i,'','sm gh')}</span></div><p class="note" style="margin:2px 0 6px">${RSRC[w.src].l} · ${res.rows.length} records${nf?' · '+nf+' filter(s)':''} · live data</p>${repVis('wg'+w.wid,w,res)}</div>`}).join('')||'<p class="note">No widgets yet. Click "+ Add Widget".</p>')+'</div>';
+ return h};
+ACT.wgmv=(i,d)=>{i=+i;const j=i+(+d);if(j<0||j>=S.widgets.length)return;[S.widgets[i],S.widgets[j]]=[S.widgets[j],S.widgets[i]];render()};
+ACT.wgsz=i=>{const w=S.widgets[+i];w.size=w.size==='full'?'half':'full';render()};
+ACT.wged=i=>{const w=S.widgets[+i];S.rb=clone(w);delete S.rb.wid;delete S.rb.size;S.rbEdit=w.wid;go('reports')};
+ACT.wgdel=i=>{const w=S.widgets.splice(+i,1)[0];addAudit(S.persona,'Removed dashboard widget',w.name);toast('Widget removed: '+w.name);render()};
+ACT.kpicfg=()=>{S.kpiOpen=!S.kpiOpen;render()};
+CHG.kpit=t=>{const k=t.dataset.k;S.kpiSel=t.checked?Object.keys(KPIS).filter(x=>S.kpiSel.includes(x)||x===k):S.kpiSel.filter(x=>x!==k);render()};
+ACT.addwg=()=>{S.rb=rbDefault('cases');S.rbEdit=null;go('reports')};
+ACT.dashdef=()=>{dashDef();toast('Default dashboard layout restored');render()};
+/* ===================== 14b. REPORT BUILDER ===================== */
+R.reports=function(){const g=S.rb,src=RSRC[g.src],res=runReport(g),cats=src.f.filter(x=>x.c),nums=src.f.filter(x=>x.n),all=src.rows();
+ const opt=(arr,val)=>arr.map(o=>`<option value="${o[0]}"${String(o[0])===String(val)?' selected':''}>${o[1]}</option>`).join('');
+ const sk=(k,arr,val)=>`<select data-ch="rb" data-k="${k}">${opt(arr,val)}</select>`;
+ return `<div class="row">${S.rbEdit?bd('Editing a dashboard widget','or'):''}<div><label>Quick start from a template</label><select data-ch="rbtpl"><option value="">— Choose a template —</option>${S.d.reportTemplates.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('')}</select></div><span class="sp"></span>${btn('↺ New blank report','rbnew','','','sm gh')}${btn('← Back to Dashboard','menu','dash','','sm sec')}</div>
+ <div class="rbl"><div class="pad">
+  <h4>1 · Data source</h4>${sk('src',Object.entries(RSRC).map(([k,v])=>[k,v.l]),g.src)}
+  <h4 style="margin-top:12px">2 · Columns in detail table</h4><div class="chk">${src.f.map(x=>`<label><input type="checkbox" data-ch="rbcol" data-k="${x.k}"${g.cols.includes(x.k)?' checked':''}> ${x.l}</label>`).join('')}</div>
+  <h4 style="margin-top:12px">3 · Filters</h4>${cats.map(x=>`<div style="margin-bottom:6px"><label>${x.l}</label><select data-ch="rbf" data-k="${x.k}">${opt([['All','All'],...[...new Set(all.map(r=>String(r[x.k])))].sort().map(v=>[v,v])],g.flt[x.k]||'All')}</select></div>`).join('')}
+  <h4 style="margin-top:12px">4 · Group &amp; measure</h4>
+  <label>Group by</label>${sk('group',[['','(no grouping)'],...cats.map(x=>[x.k,x.l])],g.group)}
+  <label style="margin-top:6px">Metric</label>${sk('agg',Object.entries(AGG).filter(a=>a[0]==='count'||nums.length),g.agg)}
+  ${g.agg!=='count'?`<label style="margin-top:6px">Measure field</label>${sk('mf',nums.map(x=>[x.k,x.l]),g.mf)}`:''}
+  <label style="margin-top:6px">Sort</label>${sk('sort',[['desc','Value: high → low'],['asc','Value: low → high'],['label','Label: A → Z']],g.sort)}
+  <label style="margin-top:6px">Show</label>${sk('top',[[0,'All groups'],[3,'Top 3'],[5,'Top 5'],[10,'Top 10']],g.top)}
+  <h4 style="margin-top:12px">5 · Visualisation</h4>${sk('vis',Object.entries(VIS),g.vis)}
+  <h4 style="margin-top:12px">6 · Save &amp; share</h4><input type="text" id="rbname" data-ch="rbname" placeholder="Report name" value="${g.name||''}" style="width:100%">
+  <div class="row" style="margin-top:8px">${S.rbEdit?btn('✔ Update Widget','rbupd','','','sm'):btn('📌 Pin to Dashboard','rbpin','','','sm')}${btn('💾 Save Report','rbsave','','','sm sec')}${btn('⬇ Export CSV','rbcsv','','','sm gh')}</div>
+ </div><div>
+  <div class="pad"><div class="wgh"><h4 style="margin:0">${g.name||'Untitled report'} <span class="syn">Live preview</span></h4><span class="note">${src.l} · ${res.rows.length} records · ${mLabel(g)}${g.group?' by '+fLab(g.src,g.group):''}</span></div>${repVis('rbp',g,res)}</div>
+  <div class="pad"><h4>Detail records (${Math.min(res.rows.length,50)} of ${res.rows.length})</h4><div class="tw" style="max-height:250px;overflow:auto"><table><tr>${g.cols.map(k=>`<th style="cursor:default">${fLab(g.src,k)}</th>`).join('')}</tr>${res.rows.slice(0,50).map(r=>'<tr>'+g.cols.map(k=>`<td>${r[k]}</td>`).join('')+'</tr>').join('')}</table></div></div>
+  <div class="pad"><h4>Saved reports (${S.saved.length})</h4>${S.saved.map((s,i)=>`<p style="margin:4px 0">${bd(RSRC[s.src].l,'tl')} <b>${s.name}</b> · ${VIS[s.vis]} ${btn('Open','rbload',i,'','sm sec')} ${btn('📌 Pin','rbpins',i,'','sm gh')} ${btn('✕','rbdel',i,'','sm gh')}</p>`).join('')||'<span class="note">No saved reports yet.</span>'}</div>
+ </div></div>`};
+CHG.rb=t=>{const k=t.dataset.k,v=t.value,g=S.rb;if(k==='src')S.rb=Object.assign(rbDefault(v),{name:g.name});else if(k==='top')g.top=+v;else g[k]=v;render()};
+CHG.rbcol=t=>{const k=t.dataset.k,g=S.rb;if(!t.checked&&g.cols.length===1){t.checked=true;return toast('Keep at least one column')}g.cols=t.checked?RSRC[g.src].f.map(x=>x.k).filter(x=>g.cols.includes(x)||x===k):g.cols.filter(x=>x!==k);render()};
+CHG.rbf=t=>{S.rb.flt[t.dataset.k]=t.value;render()};
+CHG.rbname=t=>{S.rb.name=t.value};
+CHG.rbtpl=t=>{if(t.value==='')return;S.rb=fromTpl(+t.value);S.rbEdit=null;toast('Template loaded: '+S.rb.name);render()};
+ACT.rbnew=()=>{S.rb=rbDefault('cases');S.rbEdit=null;render()};
+const rbName=()=>{const e=$('#rbname');if(e)S.rb.name=e.value.trim();if(!S.rb.name)S.rb.name=mLabel(S.rb)+(S.rb.group?' by '+fLab(S.rb.src,S.rb.group):'')+' – '+RSRC[S.rb.src].l};
+ACT.rbsave=()=>{rbName();S.saved.unshift(clone(S.rb));addAudit(S.persona,'Saved report',S.rb.name);toast('Report saved: '+S.rb.name);render()};
+ACT.rbpin=()=>{rbName();S.widgets.push(Object.assign(clone(S.rb),{wid:++CNT.wg,size:'half'}));addAudit(S.persona,'Pinned report to dashboard',S.rb.name);toast('Pinned to Service Dashboard: '+S.rb.name);render()};
+ACT.rbupd=()=>{rbName();const i=S.widgets.findIndex(w=>w.wid===S.rbEdit);if(i>-1)S.widgets[i]=Object.assign(clone(S.rb),{wid:S.rbEdit,size:S.widgets[i].size});S.rbEdit=null;toast('Widget updated');go('dash')};
+ACT.rbload=i=>{S.rb=clone(S.saved[+i]);S.rbEdit=null;render()};
+ACT.rbpins=i=>{S.widgets.push(Object.assign(clone(S.saved[+i]),{wid:++CNT.wg,size:'half'}));toast('Pinned to Service Dashboard');render()};
+ACT.rbdel=i=>{S.saved.splice(+i,1);render()};
+ACT.rbcsv=()=>{const g=S.rb,res=runReport(g),q=v=>'"'+String(v).replace(/"/g,'""')+'"';const csv=[g.cols.map(k=>q(fLab(g.src,k))).join(','),...res.rows.map(r=>g.cols.map(k=>q(r[k])).join(','))].join('\n');try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=(g.name||'report').replace(/[^\w-]+/g,'_')+'.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){}addAudit(S.persona,'Exported report (CSV)',g.name||RSRC[g.src].l);toast('CSV exported: '+res.rows.length+' rows (logged in Audit Log)')};
+/* ===================== 15. AUDIT ===================== */
+R.audit=function(){const f=S.auf,rows=S.audit.filter(a=>f==='All'||a.a===f);
+ return `<div class="row"><span class="bd tl">Aligned with PDP Law principles (illustrative)</span><div><label>Filter by action</label>${sel('auf',['All',...new Set(S.audit.map(a=>a.a))],f,'auf')}</div>${btn('Export Log (simulation)','aexp','','','sm sec')}</div>`+tbl('au',[{k:'at',l:'Time'},{k:'u',l:'User'},{k:'a',l:'Action'},{k:'t',l:'Object'},{k:'why',l:'Reason'}],rows)};
+CHG.auf=t=>{S.auf=t.value;render()};ACT.aexp=()=>{addAudit(S.persona,'Exported audit log','-');toast('Export recorded in the Audit Log');render()};
+/* ===================== GLOBAL EVENTS ===================== */
+ACT.menu=m=>{go(m)};ACT.mclose=()=>$('#ov').classList.remove('on');ACT.bell=()=>toast('Notifications: '+S.d.cases.filter(c=>c.status==='Open').length+' open cases, 1 complaint awaiting verification.');
+ACT.sort=(id,k)=>{const o=S.sort[id];S.sort[id]=o&&o.k===k?{k,d:-o.d}:{k,d:1};render()};
+ACT.reset=()=>{init();$('#persona').value=S.persona;toast('Demo reset');go('inbox');firstMsg()};
+ACT.node=i=>{const n=NODES[i];$$('.chip').forEach((c,j)=>c.classList.toggle('on',j==i));$('#intP').innerHTML=`<h4>${n[0]}</h4><p>${n[1]}</p><p><b>Data in/out:</b> ${n[2]}</p><p><b>Sync frequency:</b> ${n[3]} · <b>Roles allowed to view:</b> ${n[4]}</p>`};
+CHG.persona=t=>{S.persona=t.value;S.menu=pm().m;toast('Persona: '+t.value+' – menus & masking updated');render()};
+CHG.gsearch=t=>{const q=t.value.trim().toLowerCase();if(!q)return;const m=S.d.cases.filter(c=>(c.id+c.name).toLowerCase().includes(q)),p=S.d.patients.filter(x=>(x.name+x.rm).toLowerCase().includes(q));modal(`<h3>Search results for "${t.value}"</h3>${m.map(c=>`<p>${c.id} · ${c.name} · ${c.type} ${btn('Open','pick',c.id,'','sm sec')}</p>`).join('')}${p.map(x=>`<p>Patient (synthetic): ${x.name.split(' ')[0]} *** · ${x.rm.slice(0,4)}•••</p>`).join('')}${!m.length&&!p.length?'<p class="note">No results.</p>':''}`)};
+const _pick=ACT.pick;ACT.pick=id=>{$('#ov').classList.remove('on');S.menu='inbox';_pick(id)};
+$('#ctaForm').addEventListener('submit',e=>{e.preventDefault();$('#ctaBox').innerHTML='<div class="ok">✔ Thank you! Our team will contact you to schedule a presentation. (simulation, no backend)</div>'});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;e.preventDefault();const f=ACT[t.dataset.act];if(f)f(t.dataset.a,t.dataset.b,t)});
+document.addEventListener('change',e=>{const t=e.target.closest('[data-ch]');if(t&&CHG[t.dataset.ch])CHG[t.dataset.ch](t)});
+document.addEventListener('dragstart',e=>{const k=e.target.closest&&e.target.closest('.kcard');if(k)e.dataTransfer.setData('text',k.dataset.kb+'|'+k.dataset.id)});
+document.addEventListener('dragover',e=>{const c=e.target.closest&&e.target.closest('.kcol');if(c){e.preventDefault();c.classList.add('ov')}});
+document.addEventListener('dragleave',e=>{const c=e.target.closest&&e.target.closest('.kcol');if(c)c.classList.remove('ov')});
+document.addEventListener('drop',e=>{const c=e.target.closest&&e.target.closest('.kcol');if(!c)return;e.preventDefault();const [n,id]=e.dataTransfer.getData('text').split('|');const kb=KBS[n];if(!kb||n!==c.dataset.kb)return;const it=kb.items.find(x=>String(x.id)===id);if(!it)return;it[kb.field]=c.dataset.stage;toast(id+' → '+c.dataset.stage);if(c.dataset.stage==='Resolved'&&n==='cs')toast('Case resolved → survey sent (simulation)');render()});
+/* ===================== TICKERS ===================== */
+setInterval(()=>{S.d.cases.forEach(c=>{if(c.status!=='Resolved'&&c.sla>0)c.sla--});$$('.slat').forEach(e=>{const c=C(e.dataset.id);if(c)e.textContent=slaTxt(c)});
+ const sy=$('#sync');if(sy)sy.textContent=(+sy.textContent+1)%30;
+ if(S.hold){const left=(S.hold.until-Date.now())/1000;if(left<=0){releaseHold();toast('Hold expired: slot released automatically');if(S.menu==='booking')render()}else{const h=$('#holdT');if(h)h.textContent=mmss(left)}}
+ if(S.menu==='wfm'&&$('#wk')){const w=S.wfm,j=(v,a,lo,hi)=>Math.min(hi,Math.max(lo,v+(Math.random()-.5)*a));w.frt.WhatsApp=j(w.frt.WhatsApp,.4,1.5,5);w.frt['Web Chat']=j(w.frt['Web Chat'],.3,1,3);w.frt.Email=j(w.frt.Email,8,90,200);w.asa=j(w.asa,3,15,45);w.aht=j(w.aht,6,280,350);w.ab=j(w.ab,.6,4,12);w.occ=j(w.occ,2,65,90);w.adh=j(w.adh,1,85,96);w.sla=j(w.sla,1,88,98);w.backlog=Math.round(j(w.backlog,3,4,25));$('#wk').innerHTML=wfmHtml()}
+},1000);
+/* ===================== GUIDED TOUR ===================== */
+const setP=p=>{S.persona=p;$('#persona').value=p};
+const TOUR=[['1/9 Inbox','A WhatsApp message arrives: "I need to move my appointment with Dr. Anita tomorrow. Could it be Thursday instead?" The bot detects a Reschedule intent.',()=>{setP('CS Agent');S.sel='C-101';go('inbox')}],
+['2/9 Round Robin','Cases tagged Booking are routed to the next Online agent with the Booking skill.',()=>{setP('Contact Center Supervisor');go('rr');setTimeout(()=>ACT.rr5(),400)}],
+['3/9 Verification','The agent runs the identity checklist; the context panel opens.',()=>{setP('CS Agent');S.sel='C-101';S.verified['C-101']=true;go('inbox')}],
+['4/9 Booking Hub','One Thursday slot is held by another agent (conflict). Pick another slot → Hold → Confirm → sync to HIS + queue + WhatsApp; the old slot is offered to the waiting list.',()=>{S.bd=5;S.bt='poli';S.resch={cid:'C-101',old:'D1|4|3'};S.selSlot='D1|5|4';go('booking');setTimeout(()=>{ACT.conflict();ACT.slot('D1|5|5');ACT.hold();setTimeout(()=>ACT.confirm(),600)},700)}],
+['5/9 Red Flag','Emergency message → red banner, ER/119 auto-reply, clinical staff notified, excluded from rotation.',()=>{ACT.simrf()}],
+['6/9 Corporate MCU','HR at PT Sinar Pangan wants 120 participants on Saturday morning → Treadmill capacity is short → 3 batches → instructions sent.',()=>{setP('Corporate Client Service (MCU)');S.imported=true;ACT.mbatch();S.instr=true;go('mcu')}],
+['7/9 Complaints & Reputation','A 2-star Google review about waiting time becomes a Complaint case automatically; the public reply passes the privacy checker.',()=>{setP('Complaint Officer');S.rv=2;S.rvDraft='Thank you for your feedback. Please contact us through our official channels so we can help.';go('reputation')}],
+['8/9 Survey','The patient receives a survey after the case is resolved; NPS is recorded.',()=>{go('survey');setTimeout(()=>ACT.sendsv(),500)}],
+['9/9 Supervisor','Open WFM: FRT, AHT, AUX, ASA, abandoned rate → click Staffing Recommendation.',()=>{setP('Contact Center Supervisor');go('wfm');setTimeout(()=>ACT.staff(),500)}]];
+function tourShow(){const s=TOUR[tourI];$('#tour').classList.add('on');$('#tourT').textContent=s[0];$('#tourD').textContent=s[1];$('#tourN').textContent=(tourI+1)+' / '+TOUR.length;s[2]()}
+ACT.tour=()=>{tourI=0;document.getElementById('demo').scrollIntoView();tourShow()};
+ACT.tourn=()=>{if(tourI<TOUR.length-1){tourI++;tourShow()}else ACT.tourx()};ACT.tourp=()=>{if(tourI>0){tourI--;tourShow()}};ACT.tourx=()=>{$('#tour').classList.remove('on');tourI=-1};
+/* ===================== START ===================== */
+function firstMsg(){setTimeout(()=>{if(S.menu!=='inbox'||S.fresh)return;S.fresh=true;const c=newCase({name:'Sari Wulandari',pid:'P1',ch:'WhatsApp',type:'Booking',tag:'Returning Patient',agent:'Rina',msgs:[['c','Hi, could you confirm my follow-up appointment?']]});c.agent='Rina';S.sel=c.id;toast('💬 1 new message from Sari Wulandari (WhatsApp)');render()},1400)}
+init();render();firstMsg();
+$('#ctaDemo').addEventListener('click',()=>{S.menu='inbox';render()});
+</script>
+</body></html>

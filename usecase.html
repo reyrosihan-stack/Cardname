@@ -57,7 +57,7 @@
 const INDUSTRIES = [
   { key:'hospitality', label:'Hospitality', url:'hospitality.html' },
   { key:'logistik',    label:'Logistics',   url:'logistik.html' },
-  { key:'healthcare',  label:'Healthcare',  soon:true },
+  { key:'healthcare',  label:'Healthcare',  url:'healthcare.html' },
   { key:'property',    label:'Property',    soon:true },
   { key:'education',   label:'Education',   soon:true },
   { key:'automotive',  label:'Automotive',  soon:true }
@@ -69,7 +69,7 @@ const tabsEl = document.getElementById('tabs');
 const stage  = document.getElementById('stage');
 const msg    = document.getElementById('msg');
 const msgBox = document.getElementById('msgBox');
-const frames = {};          // key -> { el, loaded }
+const frames = {};          // key -> { el, loaded, missing }
 let current = null;
 
 function showMsg(html, loading){
@@ -77,6 +77,10 @@ function showMsg(html, loading){
   msg.classList.add('on');
 }
 function hideMsg(){ msg.classList.remove('on'); }
+function missingMsg(ind){
+  showMsg('<h3>' + ind.label + ' demo not found</h3><p>Upload <code>' + ind.url +
+          '</code> to the same folder as <code>usecase.html</code>.</p>', false);
+}
 
 INDUSTRIES.forEach(ind => {
   const b = document.createElement('button');
@@ -99,33 +103,57 @@ function show(key){
   current = ind.key;
 
   tabsEl.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.key === ind.key));
-  Object.values(frames).forEach(f => f.el.classList.remove('on'));
+  Object.values(frames).forEach(f => { if (f.el) f.el.classList.remove('on'); });
 
   if (location.hash !== '#' + ind.key) history.replaceState(null, '', '#' + ind.key);
 
   const entry = frames[ind.key];
-  if (entry && entry.loaded){ hideMsg(); entry.el.classList.add('on'); }
+  if (entry && entry.missing){ delete frames[ind.key]; load(ind); }   // retry, e.g. after uploading the file
+  else if (entry && entry.loaded){ hideMsg(); entry.el.classList.add('on'); }
   else if (entry){ showMsg('<h3>Loading ' + ind.label + ' demo…</h3>', true); }
   else { load(ind); }
 }
 
-function load(ind){
-  showMsg('<h3>Loading ' + ind.label + ' demo…</h3>', true);
+async function exists(url){
+  try{
+    const r = await fetch(url, {method:'HEAD', cache:'no-store'});
+    return r.ok;                       // 404 => missing
+  }catch(_){ return true; }            // file:// or blocked: let the iframe try
+}
 
+function openFrame(ind){
+  const slot = frames[ind.key];
   const f = document.createElement('iframe');
   f.title = ind.label + ' CRM demo';
-  frames[ind.key] = { el:f, loaded:false };
+  slot.el = f;
+  const timer = setTimeout(() => {
+    if (!slot.loaded && current === ind.key)
+      showMsg('<h3>' + ind.label + ' demo is taking long to load</h3><p>Check your connection, then click the tab again.</p>', false);
+  }, 15000);
   f.addEventListener('load', () => {
-    frames[ind.key].loaded = true;
+    clearTimeout(timer);
+    slot.loaded = true;
     if (current === ind.key){ hideMsg(); f.classList.add('on'); }
   });
   stage.appendChild(f);
   f.src = ind.url;
 }
 
+async function load(ind){
+  showMsg('<h3>Loading ' + ind.label + ' demo…</h3>', true);
+  const slot = frames[ind.key] = { el:null, loaded:false, missing:false };
+  if (!(await exists(ind.url))){
+    slot.missing = true;
+    if (current === ind.key) missingMsg(ind);
+    return;
+  }
+  openFrame(ind);
+}
+
 // a demo can switch tabs with: parent.postMessage({industry:'logistik'}, '*')
 window.addEventListener('message', e => {
-  if (e.data && typeof e.data.industry === 'string') show(e.data.industry);
+  const fromDemo = Object.values(frames).some(f => f.el && f.el.contentWindow === e.source);
+  if (fromDemo && e.data && typeof e.data.industry === 'string') show(e.data.industry);
 });
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
 
